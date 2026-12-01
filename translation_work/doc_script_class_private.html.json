@@ -1,0 +1,14 @@
+[
+  {
+    "id": 0,
+    "html": "Protected and private class members "
+  },
+  {
+    "id": 1,
+    "html": "Class members can be declared as protected or private to control where they can be accessed from. Protected members cannot be accessed from outside the class. Private members additionally cannot be accessed by derived classes."
+  },
+  {
+    "id": 2,
+    "html": "This can be useful in large programs where you wish to avoid programmer errors where properties or methods are inappropriately used."
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "id": 0,
+    "html": "您的第一个脚本 "
+  },
+  {
+    "id": 1,
+    "html": "本教程介绍如何配置引擎、编译脚本并执行脚本的基本步骤。文中的代码并不完整，只包含说明脚本库基本使用结构所需的部分。完整源代码请参阅 SDK 附带的<a class=\"el\" href=\"doc_samples.html\">示例</a>。"
+  },
+  {
+    "id": 2,
+    "html": "本教程使用了几个扩展库来简化代码。您的宿主应用程序不一定要使用它们，但它们很可能帮助您更快地让项目运行起来。之后不妨浏览其他<a class=\"el\" href=\"doc_addon.html\">扩展库</a>，看看还有哪些适合您的项目。"
+  },
+  {
+    "id": 3,
+    "html": "作为嵌入式脚本库，AngelScript 本身并未赋予脚本多少独立执行操作的能力。因此，宿主应用程序首先必须<a class=\"el\" href=\"doc_register_api.html\">注册接口</a>，让脚本能够与之交互。接口可以包含函数、变量，甚至完整的类。"
+  },
+  {
+    "id": 4,
+    "html": "请特别注意：引擎创建后，紧接着就注册了<a class=\"el\" href=\"doc_compile_script.html#doc_compile_script_msg\">消息回调</a>。当某些操作未按预期工作时，例如注册不正确，或脚本包含导致编译失败的错误，引擎会通过消息回调给出便于阅读的错误信息。虽然仍需检查返回码，但消息回调提供的有用信息能帮助您轻松找出问题。"
+  },
+  {
+    "id": 5,
+    "html": "引擎配置完成后，下一步是编译需要执行的脚本。"
+  },
+  {
+    "id": 6,
+    "html": "下面的脚本会调用已注册的 <span class=\"tt\">print</span> 函数，向标准输出流写入 <span class=\"tt\">Hello world</span>。假设它保存在 <span class=\"tt\">test.as</span> 文件中。"
+  },
+  {
+    "id": 7,
+    "html": "下面是加载并编译脚本文件的代码。AngelScript 引擎本身不能访问文件系统，因此必须由宿主应用程序加载文件。这里使用<a class=\"el\" href=\"doc_addon_build.html\">脚本构建器</a>扩展库，由它加载脚本文件并完成一些预处理，例如处理 #include 指令。"
+  },
+  {
+    "id": 8,
+    "html": "最后一步是找到要调用的函数，并准备执行它所需的上下文。"
+  },
+  {
+    "id": 9,
+    "html": "上面的异常处理非常基础。如有需要，宿主应用程序还可以获取行号、函数、调用栈，甚至局部变量和全局变量的值。"
+  },
+  {
+    "id": 10,
+    "html": "使用完引擎后，不要忘记清理资源。"
+  },
+  {
+    "id": 11,
+    "html": "<a class=\"anchor\" id=\"doc_hello_world_1\"></a>\n辅助函数"
+  },
+  {
+    "id": 12,
+    "html": "print 函数只是对 printf 函数的一层简单包装。"
+  },
+  {
+    "id": 13,
+    "html": "另请参阅"
+  },
+  {
+    "id": 14,
+    "html": "<a class=\"el\" href=\"doc_compile_script.html#doc_compile_script_msg\">消息回调</a>、<a class=\"el\" href=\"doc_addon_build.html\">脚本构建器</a>、<a class=\"el\" href=\"doc_addon_std_string.html\">string 对象</a>、<a class=\"el\" href=\"doc_samples.html\">示例</a> "
+  }
+]

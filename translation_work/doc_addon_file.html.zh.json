@@ -1,0 +1,38 @@
+[
+  {
+    "id": 0,
+    "html": "file 对象 "
+  },
+  {
+    "id": 1,
+    "html": "<b>路径：</b> /sdk/add_on/scriptfile/"
+  },
+  {
+    "id": 2,
+    "html": "此对象提供文件读写支持。"
+  },
+  {
+    "id": 3,
+    "html": "使用 <code>RegisterScriptFile(asIScriptEngine*)</code> 注册。"
+  },
+  {
+    "id": 4,
+    "html": "如果不希望脚本具有写入权限，可以在编译此扩展库时将 AS_WRITE_OPS 定义为 0，以禁用写入支持。此宏既可在项目设置中定义，也可直接在头文件中定义。"
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"anchor\" id=\"doc_addon_file_1\"></a>\n公共 C++ 接口"
+  },
+  {
+    "id": 6,
+    "html": "<a class=\"anchor\" id=\"doc_addon_file_2\"></a>\n公共脚本接口"
+  },
+  {
+    "id": 7,
+    "html": "另请参阅"
+  },
+  {
+    "id": 8,
+    "html": "<a class=\"el\" href=\"doc_script_stdlib_file.html\">file</a> "
+  }
+]

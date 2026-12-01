@@ -1,0 +1,26 @@
+[
+  {
+    "id": 0,
+    "html": "脚本类概述 "
+  },
+  {
+    "id": 1,
+    "html": "使用类可以定义新的数据类型，将一组属性以及操作这些属性的<a class=\"el\" href=\"doc_script_class_methods.html\">方法</a>封装在一起。"
+  },
+  {
+    "id": 2,
+    "html": "脚本类是引用类型：同一个对象实例可以有多个引用或<a class=\"el\" href=\"doc_script_handle.html\">句柄</a>指向它。对象的内存由系统自动管理，只有最后一个引用被清除后，实例才会销毁。"
+  },
+  {
+    "id": 3,
+    "html": "类可以通过实现特定方法来<a class=\"el\" href=\"doc_script_class_ops.html\">重载运算符</a>，让对象在表达式中的用法更简洁，不必每次都显式调用方法。例如，实现 opAdd 后就可以使用 + 运算符。"
+  },
+  {
+    "id": 4,
+    "html": "类还可以实现<a class=\"el\" href=\"doc_script_class_prop.html\">属性访问器</a>。它既能提供用起来像属性、实际由方法实现的虚拟属性，也能在每次读写属性时执行特定逻辑。"
+  },
+  {
+    "id": 5,
+    "html": "脚本类还可以<a class=\"el\" href=\"doc_script_class_inheritance.html\">继承</a>其他类，并实现<a class=\"el\" href=\"doc_global_interface.html\">接口</a>。 "
+  }
+]

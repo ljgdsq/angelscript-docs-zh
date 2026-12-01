@@ -1,0 +1,38 @@
+[
+  {
+    "id": 0,
+    "html": "Mixin class "
+  },
+  {
+    "id": 1,
+    "html": "As <a class=\"el\" href=\"doc_script_class_inheritance.html\">multiple inheritance</a> is not available, it may sometimes be necessary to implement identical code in multiple classes. When this is necessary it is recommended to use mixin classes to avoid writing the identical code in multiple places."
+  },
+  {
+    "id": 2,
+    "html": "Mixin classes allows a script to declare a partial class structure that will be included into multiple different class declarations. The mixin classes themselves are not real types and cannot be instanciated."
+  },
+  {
+    "id": 3,
+    "html": "When a mixin class is included into a class declaration, the properties and methods that were declared in the mixin class will be automatically replicated into the class."
+  },
+  {
+    "id": 4,
+    "html": "Properties and methods that have already been explicitly declared in the class will not be included again. This way the mixin class can provide a default implementation that can be overridden by the class that includes the mixin."
+  },
+  {
+    "id": 5,
+    "html": "The class methods included from a mixin class will be compiled in the context of the class that included it, so it is possible for a mixin class method to refer to properties and other methods that are not declared in the mixin class if the class that includes the mixin class provides those."
+  },
+  {
+    "id": 6,
+    "html": "Mixin class methods override inherited methods from base classes, just as if the included method had been implemented in the derived class directly. Mixin class properties on the other hand are not included if the property is already inherited from a base class."
+  },
+  {
+    "id": 7,
+    "html": "A mixin class can inform a list of interfaces that has to be implemented by the script class that includes the mixin class. In this case the methods for the interfaces can optionally be provided by the mixin class itself, or left out to be implemented by the script class directly."
+  },
+  {
+    "id": 8,
+    "html": "A mixin class cannot inherit from other classes."
+  }
+]

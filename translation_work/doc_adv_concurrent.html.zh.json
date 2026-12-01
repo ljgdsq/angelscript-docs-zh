@@ -1,0 +1,50 @@
+[
+  {
+    "id": 0,
+    "html": "并发脚本 "
+  },
+  {
+    "id": 1,
+    "html": "脚本引擎可以并发运行多个脚本。使用<a class=\"el\" href=\"doc_adv_multithread.html\">多线程</a>，让每个线程运行自己的脚本上下文，可以轻松实现这一点；不过，本文将说明如何在不使用多线程的情况下实现并发。"
+  },
+  {
+    "id": 2,
+    "html": "要并发执行多个脚本，每个脚本都必须拥有自己的 <a class=\"el\" href=\"classas_i_script_context.html\">asIScriptContext</a>，并按照<a class=\"el\" href=\"doc_call_script_func.html\">普通函数调用</a>的方式设置该上下文。随后，宿主应用程序需要为每个上下文设置超时限制。达到超时限制时，应<a class=\"el\" href=\"classas_i_script_context.html#ad4ac8be3586c46069b5870e40c86544a\">挂起</a>该上下文，让下一个上下文执行一段时间。"
+  },
+  {
+    "id": 3,
+    "html": "下面是一个非常简单的实现示例："
+  },
+  {
+    "id": 4,
+    "html": "宿主应用程序可以使用简单的轮转调度方式管理脚本执行，让每个脚本获得相同的执行时间；也可以构建更复杂的调度算法，例如为高优先级脚本分配更多执行时间。"
+  },
+  {
+    "id": 5,
+    "html": "超时函数，也就是上例中的 SetTimeoutForContext，可以通过两种方式实现。一种是使用<a class=\"el\" href=\"classas_i_script_context.html#a068e4cd2efd717a19f484174599150da\">行回调</a>，上下文会在每条脚本语句处调用该回调。回调随后检查是否已达到超时限制，并挂起上下文。"
+  },
+  {
+    "id": 6,
+    "html": "另一种方式是使用超时线程：线程只需休眠到超时限制到达时，醒来后便挂起上下文（如果上下文仍在运行）。"
+  },
+  {
+    "id": 7,
+    "html": "超时线程可能最容易实现，对性能的影响也小于行回调。不过，如果目标操作系统不支持多线程，可能仍然必须使用行回调。"
+  },
+  {
+    "id": 8,
+    "html": "下面是使用独立线程实现超时函数的简单示例："
+  },
+  {
+    "id": 9,
+    "html": "请注意，不同目标系统提供的多线程例程通常差别很大。以上代码适用于 Windows，若要在其他系统上运行，很可能需要调整。"
+  },
+  {
+    "id": 10,
+    "html": "另请参阅"
+  },
+  {
+    "id": 11,
+    "html": "<a class=\"el\" href=\"doc_addon_ctxmgr.html\">上下文管理器</a>、<a class=\"el\" href=\"doc_samples_concurrent.html\">并发脚本</a>、<a class=\"el\" href=\"doc_adv_coroutine.html\">协程</a> "
+  }
+]

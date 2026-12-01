@@ -1,0 +1,674 @@
+[
+  {
+    "id": 0,
+    "html": "Operator overloads "
+  },
+  {
+    "id": 1,
+    "html": "It is possible to define what should be done when an operator is used with a script class. While not necessary in most scripts it can be useful to improve readability of the code."
+  },
+  {
+    "id": 2,
+    "html": "This is called operator overloading, and is done by implementing specific class methods. The compiler will recognize and use these <br>\n methods when it compiles expressions involving the overloaded operators and the script class."
+  },
+  {
+    "id": 3,
+    "html": "<a class=\"anchor\" id=\"doc_script_class_unary_ops\"></a>\nPrefixed unary operators"
+  },
+  {
+    "id": 4,
+    "html": "<b>op</b>"
+  },
+  {
+    "id": 5,
+    "html": "<b>opfunc</b>"
+  },
+  {
+    "id": 6,
+    "html": "-"
+  },
+  {
+    "id": 7,
+    "html": "opNeg"
+  },
+  {
+    "id": 8,
+    "html": "~"
+  },
+  {
+    "id": 9,
+    "html": "opCom"
+  },
+  {
+    "id": 10,
+    "html": "++"
+  },
+  {
+    "id": 11,
+    "html": "opPreInc"
+  },
+  {
+    "id": 12,
+    "html": "--"
+  },
+  {
+    "id": 13,
+    "html": "opPreDec"
+  },
+  {
+    "id": 14,
+    "html": "When the expression <span class=\"tt\"><em>op</em> a</span> is compiled, the compiler will rewrite it as <span class=\"tt\">a.<em>opfunc</em>()</span> and compile that instead."
+  },
+  {
+    "id": 15,
+    "html": "<a class=\"anchor\" id=\"doc_script_class_unary2_ops\"></a>\nPostfixed unary operators"
+  },
+  {
+    "id": 16,
+    "html": "<b>op</b>"
+  },
+  {
+    "id": 17,
+    "html": "<b>opfunc</b>"
+  },
+  {
+    "id": 18,
+    "html": "++"
+  },
+  {
+    "id": 19,
+    "html": "opPostInc"
+  },
+  {
+    "id": 20,
+    "html": "--"
+  },
+  {
+    "id": 21,
+    "html": "opPostDec"
+  },
+  {
+    "id": 22,
+    "html": "When the expression <span class=\"tt\">a <em>op</em></span> is compiled, the compiler will rewrite it as <span class=\"tt\">a.<em>opfunc</em>()</span> and compile that instead."
+  },
+  {
+    "id": 23,
+    "html": "<a class=\"anchor\" id=\"doc_script_class_cmp_ops\"></a>\nComparison operators"
+  },
+  {
+    "id": 24,
+    "html": "<b>op</b>"
+  },
+  {
+    "id": 25,
+    "html": "<b>opfunc</b>"
+  },
+  {
+    "id": 26,
+    "html": "=="
+  },
+  {
+    "id": 27,
+    "html": "opEquals"
+  },
+  {
+    "id": 28,
+    "html": "!="
+  },
+  {
+    "id": 29,
+    "html": "opEquals"
+  },
+  {
+    "id": 30,
+    "html": "<"
+  },
+  {
+    "id": 31,
+    "html": "opCmp"
+  },
+  {
+    "id": 32,
+    "html": "<="
+  },
+  {
+    "id": 33,
+    "html": "opCmp"
+  },
+  {
+    "id": 34,
+    "html": ">"
+  },
+  {
+    "id": 35,
+    "html": "opCmp"
+  },
+  {
+    "id": 36,
+    "html": ">="
+  },
+  {
+    "id": 37,
+    "html": "opCmp"
+  },
+  {
+    "id": 38,
+    "html": "is"
+  },
+  {
+    "id": 39,
+    "html": "opEquals"
+  },
+  {
+    "id": 40,
+    "html": "!is"
+  },
+  {
+    "id": 41,
+    "html": "opEquals"
+  },
+  {
+    "id": 42,
+    "html": "The <span class=\"tt\">a == b</span> expression will be rewritten as <span class=\"tt\">a.opEquals(b)</span> and <span class=\"tt\">b.opEquals(a)</span> and then the best match will be used. <span class=\"tt\">!=</span> is treated similarly, except that the result is negated. The opEquals method must be implemented to return a <span class=\"tt\">bool</span> in order to be considered by the compiler."
+  },
+  {
+    "id": 43,
+    "html": "The comparison operators are rewritten as <span class=\"tt\">a.opCmp(b) <em>op</em> 0</span> and <span class=\"tt\">0 <em>op</em> b.opCmp(a)</span> and then the best match is used. The opCmp method must be implemented to return a <span class=\"tt\">int</span> in order to be considered by the compiler. If the method argument is to be considered larger than the object then the method should return a negative value. If they are supposed to be equal the return value should be 0."
+  },
+  {
+    "id": 44,
+    "html": "If an equality check is made and the opEquals method is not available the compiler looks for the opCmp method instead. So if the opCmp method is available it is really not necesary to implement the opEquals method, except for optimization reasons."
+  },
+  {
+    "id": 45,
+    "html": "The identity operator, <span class=\"tt\">is</span>, expects opEquals to take a handle, <span class=\"tt\">@</span>, so the addresses can be compared to be able to return if it is the same object, in contrast two different objects that have the same value."
+  },
+  {
+    "id": 46,
+    "html": "<a class=\"anchor\" id=\"doc_script_class_assign_ops\"></a>\nAssignment operators"
+  },
+  {
+    "id": 47,
+    "html": "<b>op</b>"
+  },
+  {
+    "id": 48,
+    "html": "<b>opfunc</b>"
+  },
+  {
+    "id": 49,
+    "html": "="
+  },
+  {
+    "id": 50,
+    "html": "opAssign"
+  },
+  {
+    "id": 51,
+    "html": "+="
+  },
+  {
+    "id": 52,
+    "html": "opAddAssign"
+  },
+  {
+    "id": 53,
+    "html": "-="
+  },
+  {
+    "id": 54,
+    "html": "opSubAssign"
+  },
+  {
+    "id": 55,
+    "html": "*="
+  },
+  {
+    "id": 56,
+    "html": "opMulAssign"
+  },
+  {
+    "id": 57,
+    "html": "/="
+  },
+  {
+    "id": 58,
+    "html": "opDivAssign"
+  },
+  {
+    "id": 59,
+    "html": "%="
+  },
+  {
+    "id": 60,
+    "html": "opModAssign"
+  },
+  {
+    "id": 61,
+    "html": "**="
+  },
+  {
+    "id": 62,
+    "html": "opPowAssign"
+  },
+  {
+    "id": 63,
+    "html": "&="
+  },
+  {
+    "id": 64,
+    "html": "opAndAssign"
+  },
+  {
+    "id": 65,
+    "html": "|="
+  },
+  {
+    "id": 66,
+    "html": "opOrAssign"
+  },
+  {
+    "id": 67,
+    "html": "^="
+  },
+  {
+    "id": 68,
+    "html": "opXorAssign"
+  },
+  {
+    "id": 69,
+    "html": "<<="
+  },
+  {
+    "id": 70,
+    "html": "opShlAssign"
+  },
+  {
+    "id": 71,
+    "html": ">>="
+  },
+  {
+    "id": 72,
+    "html": "opShrAssign"
+  },
+  {
+    "id": 73,
+    "html": ">>>="
+  },
+  {
+    "id": 74,
+    "html": "opUShrAssign"
+  },
+  {
+    "id": 75,
+    "html": "The assignment expressions <span class=\"tt\">a <em>op</em> b</span> are rewritten as <span class=\"tt\">a.<em>opfunc</em>(b)</span> and then the best matching method is used. An assignment operator can for example be implemented like this:"
+  },
+  {
+    "id": 76,
+    "html": "<a class=\"anchor\" id=\"doc_script_class_assign_ops_auto\"></a>\nAuto-generated assignment operator"
+  },
+  {
+    "id": 77,
+    "html": "The compiler will automatically generate an opAssign to copy the content of an instance of the same type in case no opAssign method with a single parameter is explicitly declared. The generated opAssign will simply copy each member."
+  },
+  {
+    "id": 78,
+    "html": "If the auto generated opAssign is not desired, then it can be explicitly excluded by flagging it as deleted."
+  },
+  {
+    "id": 79,
+    "html": "<a class=\"anchor\" id=\"doc_script_class_binary_ops\"></a>\nBinary operators"
+  },
+  {
+    "id": 80,
+    "html": "<b>op</b>"
+  },
+  {
+    "id": 81,
+    "html": "<b>opfunc</b>"
+  },
+  {
+    "id": 82,
+    "html": "<b>opfunc_r</b>"
+  },
+  {
+    "id": 83,
+    "html": "+"
+  },
+  {
+    "id": 84,
+    "html": "opAdd"
+  },
+  {
+    "id": 85,
+    "html": "opAdd_r"
+  },
+  {
+    "id": 86,
+    "html": "-"
+  },
+  {
+    "id": 87,
+    "html": "opSub"
+  },
+  {
+    "id": 88,
+    "html": "opSub_r"
+  },
+  {
+    "id": 89,
+    "html": "*"
+  },
+  {
+    "id": 90,
+    "html": "opMul"
+  },
+  {
+    "id": 91,
+    "html": "opMul_r"
+  },
+  {
+    "id": 92,
+    "html": "/"
+  },
+  {
+    "id": 93,
+    "html": "opDiv"
+  },
+  {
+    "id": 94,
+    "html": "opDiv_r"
+  },
+  {
+    "id": 95,
+    "html": "%"
+  },
+  {
+    "id": 96,
+    "html": "opMod"
+  },
+  {
+    "id": 97,
+    "html": "opMod_r"
+  },
+  {
+    "id": 98,
+    "html": "**"
+  },
+  {
+    "id": 99,
+    "html": "opPow"
+  },
+  {
+    "id": 100,
+    "html": "opPow_r"
+  },
+  {
+    "id": 101,
+    "html": "&"
+  },
+  {
+    "id": 102,
+    "html": "opAnd"
+  },
+  {
+    "id": 103,
+    "html": "opAnd_r"
+  },
+  {
+    "id": 104,
+    "html": "|"
+  },
+  {
+    "id": 105,
+    "html": "opOr"
+  },
+  {
+    "id": 106,
+    "html": "opOr_r"
+  },
+  {
+    "id": 107,
+    "html": "^"
+  },
+  {
+    "id": 108,
+    "html": "opXor"
+  },
+  {
+    "id": 109,
+    "html": "opXor_r"
+  },
+  {
+    "id": 110,
+    "html": "<<"
+  },
+  {
+    "id": 111,
+    "html": "opShl"
+  },
+  {
+    "id": 112,
+    "html": "opShl_r"
+  },
+  {
+    "id": 113,
+    "html": ">>"
+  },
+  {
+    "id": 114,
+    "html": "opShr"
+  },
+  {
+    "id": 115,
+    "html": "opShr_r"
+  },
+  {
+    "id": 116,
+    "html": ">>>"
+  },
+  {
+    "id": 117,
+    "html": "opUShr"
+  },
+  {
+    "id": 118,
+    "html": "opUShr_r"
+  },
+  {
+    "id": 119,
+    "html": "The expressions with binary operators <span class=\"tt\">a <em>op</em> b</span> will be rewritten as <span class=\"tt\">a.<em>opfunc</em>(b)</span> and <span class=\"tt\">b.<em>opfunc_r</em>(a)</span> and then the best match will be used."
+  },
+  {
+    "id": 120,
+    "html": "<a class=\"anchor\" id=\"doc_script_class_index_op\"></a>\nIndex operators"
+  },
+  {
+    "id": 121,
+    "html": "<b>op</b>"
+  },
+  {
+    "id": 122,
+    "html": "<b>opfunc</b>"
+  },
+  {
+    "id": 123,
+    "html": "[]"
+  },
+  {
+    "id": 124,
+    "html": "opIndex"
+  },
+  {
+    "id": 125,
+    "html": "When the expression <span class=\"tt\">a[i]</span> is compiled, the compiler will rewrite it as <span class=\"tt\">a.opIndex(i)</span> and compile that instead. Multiple arguments between the brackets is also supported."
+  },
+  {
+    "id": 126,
+    "html": "The index operator can also be formed similarly to <a class=\"el\" href=\"doc_script_class_prop.html\">property accessors</a>. The get accessor should then be named <span class=\"tt\">get_opIndex</span> and have one parameter for the indexing. The set accessor should be named <span class=\"tt\">set_opIndex</span> and have two parameters, the first is for the indexing, and the second for the new value."
+  },
+  {
+    "id": 127,
+    "html": "When the expression <span class=\"tt\">a[i]</span> is used to retrieve the value, the compiler will rewrite it as <span class=\"tt\">a.get_opIndex(i)</span>. When the expression is used to set the value, the compiler will rewrite it as <span class=\"tt\">a.set_opIndex(i, expr)</span>."
+  },
+  {
+    "id": 128,
+    "html": "<a class=\"anchor\" id=\"doc_script_class_call\"></a>\nFunctor operator"
+  },
+  {
+    "id": 129,
+    "html": "<b>op</b>"
+  },
+  {
+    "id": 130,
+    "html": "<b>opfunc</b>"
+  },
+  {
+    "id": 131,
+    "html": "()"
+  },
+  {
+    "id": 132,
+    "html": "opCall"
+  },
+  {
+    "id": 133,
+    "html": "When the expression <span class=\"tt\">expr(arglist)</span> is compiled and expr evaluates to an object, the compiler will rewrite it as <span class=\"tt\">expr.opCall(arglist)</span> and compile that instead."
+  },
+  {
+    "id": 134,
+    "html": "<a class=\"anchor\" id=\"doc_script_class_conv\"></a>\nType conversion operators"
+  },
+  {
+    "id": 135,
+    "html": "<b>op</b>"
+  },
+  {
+    "id": 136,
+    "html": "<b>opfunc</b>"
+  },
+  {
+    "id": 137,
+    "html": "<em>type</em>(<em>expr</em>)"
+  },
+  {
+    "id": 138,
+    "html": "<em>constructor</em>, opConv, opImplConv"
+  },
+  {
+    "id": 139,
+    "html": "cast<<em>type</em>&gt;(<em>expr</em>)"
+  },
+  {
+    "id": 140,
+    "html": "opCast, opImplCast"
+  },
+  {
+    "id": 141,
+    "html": "When the expression <span class=\"tt\">type(expr)</span> is compiled and type doesn't have a <a class=\"el\" href=\"doc_script_class_construct.html\">conversion constructor</a> that take an argument with the type of the expression, the compiler will try to rewrite it as <span class=\"tt\">expr.opConv()</span>. The compiler will then chose the opConv that returns the desired type."
+  },
+  {
+    "id": 142,
+    "html": "For implicit conversions, the compiler will look for a conversion constructor of the target type that take a matching argument, and isn't flagged as explicit. If it doesn't find one, it will try to call the opImplConv on the source type that returns the target type."
+  },
+  {
+    "id": 143,
+    "html": "This should only be used for value conversions and not reference casts. That is, the methods are expected to return a new instance of the value with the new type."
+  },
+  {
+    "id": 144,
+    "html": "Note"
+  },
+  {
+    "id": 145,
+    "html": "When compiling the boolean expressions in conditions the compiler will not use the <span class=\"tt\">bool opImplConv</span> on reference types even if the class method is implemented. This is because it is ambigous if it is the handle that is verified or the actual object."
+  },
+  {
+    "id": 146,
+    "html": "If a reference cast is desired, i.e. a different type of handle to the same object instance, then the opCast method should be implemented instead. The compiler will attempt to rewrite an expression <span class=\"tt\">cast&lt;type&gt;(expr)</span> as <span class=\"tt\">expr.opCast()</span>, and chose the opCast overload that returns a handle of the desired type. Here too the opImplCast can be implemented instead if the reference cast is allowed to be performed implicitly by the compiler."
+  },
+  {
+    "id": 147,
+    "html": "An example where the opCast/opImplCast operator overloads come in handy is when extending a type without directly <a class=\"el\" href=\"doc_script_class_inheritance.html\">inheriting</a> from it."
+  },
+  {
+    "id": 148,
+    "html": "See also"
+  },
+  {
+    "id": 149,
+    "html": "<a class=\"el\" href=\"doc_expressions.html#conversion\">Type conversions</a>, <a class=\"el\" href=\"doc_adv_inheritappclass.html\">Inheriting from application registered class</a>"
+  },
+  {
+    "id": 150,
+    "html": "<a class=\"anchor\" id=\"doc_script_class_foreach_ops\"></a>\nForeach loop operators"
+  },
+  {
+    "id": 151,
+    "html": "<b>op</b>"
+  },
+  {
+    "id": 152,
+    "html": "<b>opfunc</b>"
+  },
+  {
+    "id": 153,
+    "html": "<em>begin foreach</em>"
+  },
+  {
+    "id": 154,
+    "html": "opForBegin"
+  },
+  {
+    "id": 155,
+    "html": "<em>end foreach</em>"
+  },
+  {
+    "id": 156,
+    "html": "opForEnd"
+  },
+  {
+    "id": 157,
+    "html": "<em>next foreach iteration</em>"
+  },
+  {
+    "id": 158,
+    "html": "opForNext"
+  },
+  {
+    "id": 159,
+    "html": "<em>foreach value</em>"
+  },
+  {
+    "id": 160,
+    "html": "opForValue, opForValue0, opForValue1, opForValue2..."
+  },
+  {
+    "id": 161,
+    "html": "When the compiler tries to compile a <code>foreach</code> loop it will need a use a set of methods on the container type."
+  },
+  {
+    "id": 162,
+    "html": "The above will be compiled as if it was written as"
+  },
+  {
+    "id": 163,
+    "html": "Where the types support handles the compiler will use handle assignments, otherwise it will use value assignments."
+  },
+  {
+    "id": 164,
+    "html": "The iterator type returned by <code>opForBegin</code>, can be a simple integer for indexing, or an iterator class if more complex operations are needed for keeping track of the iterations."
+  },
+  {
+    "id": 165,
+    "html": "If the container only supports a single value, then the operator <code>opForValue</code> can be used, otherwise multiple numbered <code>opForValue#</code> operators must be used."
+  },
+  {
+    "id": 166,
+    "html": "See also"
+  },
+  {
+    "id": 167,
+    "html": "<a class=\"el\" href=\"doc_script_statements.html#while\">Loops: while / do-while / for / foreach</a> "
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "id": 0,
+    "html": "注册通用句柄类型 "
+  },
+  {
+    "id": 1,
+    "html": "有时，希望能够引用一个对象，而不强制该对象采用特定的实现方式，例如向脚本提供通用存储类或通用消息系统时。"
+  },
+  {
+    "id": 2,
+    "html": "AngelScript 中不存在适用于所有对象类型的共同基类，因为脚本类与宿主应用程序注册的类在实现上完全不同，无法统一归入同一个超类。"
+  },
+  {
+    "id": 3,
+    "html": "为此，AngelScript 提供了另一种办法：允许宿主应用程序注册通用句柄类型。此类型可以根据宿主应用程序的需求实现，但在脚本看来，它就像一个能够引用任意引用类型的通用<a class=\"el\" href=\"doc_script_handle.html\">句柄</a>。因此，该类型能够持有对象、<a class=\"el\" href=\"doc_datatypes_funcptr.html\">函数</a>和<a class=\"el\" href=\"doc_addon_array.html\">数组</a>。"
+  },
+  {
+    "id": 4,
+    "html": "注册通用句柄类型时，宿主应用程序应遵循与注册<a class=\"el\" href=\"doc_register_val_type.html\">值类型</a>相同的原则，只有少数细节有所不同，下面将逐一说明。"
+  },
+  {
+    "id": 5,
+    "html": "注册此类型时必须额外指定 <a class=\"el\" href=\"angelscript_8h.html#a9b57110d25931a3d200db71615eaf45cadf3d1f30658e593f48c5c5f542ac4845\">asOBJ_ASHANDLE</a> 标志。此标志告诉 AngelScript，该类型模拟通用句柄。"
+  },
+  {
+    "id": 6,
+    "html": "为了允许将任意句柄赋给该类型，注册 <a class=\"el\" href=\"doc_script_class_ops.html\">opHndlAssign</a> 方法时必须使用<a class=\"el\" href=\"doc_adv_var_type.html\">可变形参类型</a>，例如 'ref &amp;opHndlAssign(const ?&amp;in)'。"
+  },
+  {
+    "id": 7,
+    "html": "注册 <a class=\"el\" href=\"doc_script_class_ops.html\">opEquals</a> 方法时也必须使用<a class=\"el\" href=\"doc_adv_var_type.html\">可变形参类型</a>，使 is 和 !is 运算符具有句柄所预期的行为，例如 'bool opEquals(const ?&amp;in)'。"
+  },
+  {
+    "id": 8,
+    "html": "最后，必须以签名 'void opCast(?&amp;out)' 注册 <a class=\"el\" href=\"doc_script_class_ops.html\">opCast</a>，以允许动态转换为任意其他类型。"
+  },
+  {
+    "id": 9,
+    "html": "由于这种类型十分有用，而且几乎不需要定制，SDK 已提供包含这一实现的标准扩展库。"
+  },
+  {
+    "id": 10,
+    "html": "另请参阅"
+  },
+  {
+    "id": 11,
+    "html": "<a class=\"el\" href=\"doc_addon_handle.html\">ref 对象</a> "
+  }
+]

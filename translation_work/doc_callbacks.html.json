@@ -1,0 +1,54 @@
+[
+  {
+    "id": 0,
+    "html": "Funcdefs and script callback functions "
+  },
+  {
+    "id": 1,
+    "html": "<a class=\"el\" href=\"doc_global_funcdef.html\">Funcdefs</a> are used to define a function signature for callbacks. This funcdef is then used to declare variables or function parameters that can hold handles to functions of matching signature."
+  },
+  {
+    "id": 2,
+    "html": "The application can also <a class=\"el\" href=\"classas_i_script_engine.html#a03c1a2cc23ae4b742c927f3472a1a4f7\">register funcdefs</a> as part of the application interface if the intention is for the script to set callbacks that will be called from the application. Once this is done, the application can receive the function handles as an <a class=\"el\" href=\"classas_i_script_function.html\" title=\"The interface for a script function description.\">asIScriptFunction</a> pointer which can then be <a class=\"el\" href=\"doc_call_script_func.html\">executed</a> normally."
+  },
+  {
+    "id": 3,
+    "html": "<a class=\"anchor\" id=\"doc_callbacks_example\"></a>\nAn example"
+  },
+  {
+    "id": 4,
+    "html": "Let's say the application needs to allow the script to set a callback that will then be called at some event. To do this the application would first register the funcdef that defines the signature of the callback. Then it needs to register the function that will be used to set the callback from the script."
+  },
+  {
+    "id": 5,
+    "html": "With this interface, the script would be able to inform the callback like this:"
+  },
+  {
+    "id": 6,
+    "html": "The implementation for the SetCallback function might look something like this."
+  },
+  {
+    "id": 7,
+    "html": "To call the actual callback when it is time, the application uses the script context just like for any other <a class=\"el\" href=\"doc_call_script_func.html\">call to a script function</a>."
+  },
+  {
+    "id": 8,
+    "html": "<a class=\"anchor\" id=\"doc_callbacks_delegate\"></a>\nDelegates"
+  },
+  {
+    "id": 9,
+    "html": "Of course, callbacks can be used with <a class=\"el\" href=\"doc_datatypes_funcptr.html\">delegates</a> as well. Delegates are special function objects that holds a reference to an object and the method it should call on it. If this is exactly how the application should treat them, then the above example will work exactly the same and the application never needs to worry about whether the callback is actually a global function or a delegate object."
+  },
+  {
+    "id": 10,
+    "html": "Sometimes however, it may be beneficial to break up the delegate, and have the application store the actual object and method separately, for example if the application should use a <a class=\"el\" href=\"doc_adv_weakref.html\">weak reference</a> to avoid keeping the object alive longer than desired. The following shows how to retrieve the internals of the delegate:"
+  },
+  {
+    "id": 11,
+    "html": "Note"
+  },
+  {
+    "id": 12,
+    "html": "Although delegates use the <a class=\"el\" href=\"classas_i_script_function.html\" title=\"The interface for a script function description.\">asIScriptFunction</a> interface, they are not actual functions. Because of this they are not owned by any module, i.e. <a class=\"el\" href=\"classas_i_script_function.html#af984c26f8515e016065feb6db17aea69\">GetModule</a> will always return null. Likewise they do not have a specific function id, i.e. <a class=\"el\" href=\"classas_i_script_function.html#a7aca255486dd77b8846f545495128cac\">GetId</a> will return 0. "
+  }
+]

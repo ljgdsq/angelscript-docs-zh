@@ -1,0 +1,178 @@
+[
+  {
+    "id": 0,
+    "html": "dictionary "
+  },
+  {
+    "id": 1,
+    "html": "Note"
+  },
+  {
+    "id": 2,
+    "html": "Dictionaries are only available in the scripts if the application <a class=\"el\" href=\"doc_addon_dict.html\">registers the support for them</a>. The syntax for using dictionaries may differ for the application you're working with so consult the application's manual for more details."
+  },
+  {
+    "id": 3,
+    "html": "The dictionary stores key-value pairs, where the key is a string, and the value can be of any type. Key-value pairs can be added or removed dynamically, making the dictionary a good general purpose container object."
+  },
+  {
+    "id": 4,
+    "html": "Dictionary values can also be accessed or added by using the index operator."
+  },
+  {
+    "id": 5,
+    "html": "Dictionaries can also be created and initialized within expressions as <a class=\"el\" href=\"doc_expressions.html#anonobj\">anonymous objects</a>."
+  },
+  {
+    "id": 6,
+    "html": "Dictionaries of dictionaries are created using <a class=\"el\" href=\"doc_expressions.html#anonobj\">anonymous objects</a> as well."
+  },
+  {
+    "id": 7,
+    "html": "The dictionary object supports <a class=\"el\" href=\"doc_script_statements.html#while\">foreach loops</a> to easily iterate over all contained elements."
+  },
+  {
+    "id": 8,
+    "html": "<a class=\"anchor\" id=\"doc_datatypes_dictionary_addon\"></a>\nSupporting dictionary object"
+  },
+  {
+    "id": 9,
+    "html": "The dictionary object is a <a class=\"el\" href=\"doc_datatypes_obj.html\">reference type</a>, so it's possible to use handles to the dictionary object when passing it around to avoid costly copies."
+  },
+  {
+    "id": 10,
+    "html": "<a class=\"anchor\" id=\"doc_datatypes_dictionary_addon_ops\"></a>\nOperators"
+  },
+  {
+    "id": 11,
+    "html": "<b>= assignment</b><br>\n"
+  },
+  {
+    "id": 12,
+    "html": "The assignment operator performs a shallow copy of the content."
+  },
+  {
+    "id": 13,
+    "html": "<b>[] index operator</b><br>\n"
+  },
+  {
+    "id": 14,
+    "html": "The index operator takes a string for the key, and returns a reference to the <a class=\"el\" href=\"#doc_datatypes_dictionaryValue_addon\">value</a>. If the key/value pair doesn't exist it will be inserted with a null value."
+  },
+  {
+    "id": 15,
+    "html": "<a class=\"anchor\" id=\"doc_datatypes_dictionary_addon_mthd\"></a>\nMethods"
+  },
+  {
+    "id": 16,
+    "html": "<b>void set(const string &amp;in key, ? &amp;in value)</b><br>\n <b>void set(const string &amp;in key, int64 &amp;in value)</b><br>\n <b>void set(const string &amp;in key, double &amp;in value)</b><br>\n"
+  },
+  {
+    "id": 17,
+    "html": "Sets a key/value pair in the dictionary. If the key already exists, the value will be changed."
+  },
+  {
+    "id": 18,
+    "html": "<b>bool get(const string &amp;in key, ? &amp;out value) const</b><br>\n <b>bool get(const string &amp;in key, int64 &amp;out value) const</b><br>\n <b>bool get(const string &amp;in key, double &amp;out value) const</b><br>\n"
+  },
+  {
+    "id": 19,
+    "html": "Retrieves the value corresponding to the key. The methods return false if the key is not found, and in this case the value will maintain its default value based on the type."
+  },
+  {
+    "id": 20,
+    "html": "<b>array&lt;string&gt; @getKeys() const</b><br>\n"
+  },
+  {
+    "id": 21,
+    "html": "This method returns an array with all of the existing keys in the dictionary. The order of the keys in the array is undefined."
+  },
+  {
+    "id": 22,
+    "html": "<b>bool exists(const string &amp;in key) const</b><br>\n"
+  },
+  {
+    "id": 23,
+    "html": "Returns true if the key exists in the dictionary."
+  },
+  {
+    "id": 24,
+    "html": "<b>bool delete(const string &amp;in key)</b><br>\n"
+  },
+  {
+    "id": 25,
+    "html": "Removes the key and the corresponding value from the dictionary. Returns false if the key wasn't found."
+  },
+  {
+    "id": 26,
+    "html": "<b>void deleteAll()</b><br>\n"
+  },
+  {
+    "id": 27,
+    "html": "Removes all entries in the dictionary."
+  },
+  {
+    "id": 28,
+    "html": "<b>bool isEmpty() const</b><br>\n"
+  },
+  {
+    "id": 29,
+    "html": "Returns true if the dictionary doesn't hold any entries."
+  },
+  {
+    "id": 30,
+    "html": "<b>uint getSize() const</b><br>\n"
+  },
+  {
+    "id": 31,
+    "html": "Returns the number of keys in the dictionary."
+  },
+  {
+    "id": 32,
+    "html": "<a class=\"anchor\" id=\"doc_datatypes_dictionaryValue_addon\"></a>\nSupporting dictionaryValue object"
+  },
+  {
+    "id": 33,
+    "html": "The dictionaryValue type is how the <a class=\"el\" href=\"#doc_datatypes_dictionary_addon\">dictionary</a> object stores the values. When accessing the values through the dictionary index operator a reference to a dictionaryValue is returned."
+  },
+  {
+    "id": 34,
+    "html": "The dictionaryValue type itself is a value type, i.e. no handles to it can be held, but it can hold handles to other objects as well as values of any type."
+  },
+  {
+    "id": 35,
+    "html": "<a class=\"anchor\" id=\"doc_datatypes_dictionaryValue_addon_ops\"></a>\nOperators"
+  },
+  {
+    "id": 36,
+    "html": "<b>= assignment</b><br>\n"
+  },
+  {
+    "id": 37,
+    "html": "The value assignment operator should be used to copy a value into the dictionaryValue."
+  },
+  {
+    "id": 38,
+    "html": "<b>@= handle assignment</b><br>\n"
+  },
+  {
+    "id": 39,
+    "html": "The handle assignment operator should be used to set the dictionaryValue to refer to an object instance."
+  },
+  {
+    "id": 40,
+    "html": "<b>cast&lt;type&gt; cast operator</b><br>\n"
+  },
+  {
+    "id": 41,
+    "html": "The cast operator is used to dynamically cast the handle held in the dictionaryValue to the desired type. If the dictionaryValue doesn't hold a handle, or the handle is not compatible with the desired type, the cast operator will return a null handle."
+  },
+  {
+    "id": 42,
+    "html": "<b>type() conversion operator</b><br>\n"
+  },
+  {
+    "id": 43,
+    "html": "The conversion operator is used to return a new value of the desired type. If no value conversion is found, an uninitialized value of the desired type is returned. "
+  }
+]

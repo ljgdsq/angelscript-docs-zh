@@ -1,0 +1,42 @@
+[
+  {
+    "id": 0,
+    "html": "调试器 "
+  },
+  {
+    "id": 1,
+    "html": "<b>路径：</b> /sdk/add_on/debugger/"
+  },
+  {
+    "id": 2,
+    "html": "<code>CDebugger</code> 实现了常见的脚本调试功能，例如设置断点、单步执行代码、查看变量值等。"
+  },
+  {
+    "id": 3,
+    "html": "使用调试器时，应在上下文中设置逐行回调。这样，每当执行到断点时，调试器就能接管控制权，从而对脚本进行调试。"
+  },
+  {
+    "id": 4,
+    "html": "默认情况下，调试器通过标准输入和标准输出流与用户交互。若要改变这一行为，只需从 <code>CDebugger</code> 类派生，并实现 <code>TakeCommands</code> 和 <code>Output</code> 方法即可。由此可以为宿主应用程序实现图形化调试界面，甚至远程调试功能。"
+  },
+  {
+    "id": 5,
+    "html": "宿主应用程序开发者还可以调用 <code>RegisterToStringCallback</code>，为已注册的类型注册字符串转换回调。也可以重写调试器中的 <code>ToString</code> 方法，实现自定义的字符串转换逻辑。"
+  },
+  {
+    "id": 6,
+    "html": "另请参阅"
+  },
+  {
+    "id": 7,
+    "html": "有关调试器的完整用法示例，请参阅<a class=\"el\" href=\"doc_samples_asrun.html\">命令行运行器</a>示例"
+  },
+  {
+    "id": 8,
+    "html": "<a class=\"anchor\" id=\"doc_addon_debugger_1\"></a>\n公共 C++ 接口"
+  },
+  {
+    "id": 9,
+    "html": "<a class=\"anchor\" id=\"doc_addon_debugger_2\"></a>\n用法示例"
+  }
+]

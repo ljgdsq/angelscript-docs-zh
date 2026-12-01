@@ -1,0 +1,50 @@
+[
+  {
+    "id": 0,
+    "html": "Structure of the typeid "
+  },
+  {
+    "id": 1,
+    "html": "The typeid used in several functions of the AngelScript interface is a 32bit signed integer. Negative values are not valid typeids, and functions returning a typeid can thus use negative values to <a class=\"el\" href=\"angelscript_8h.html#a6e2a1647f02f2c5da931bab09e860f54\">indicate errors</a>."
+  },
+  {
+    "id": 2,
+    "html": "The value contained in the typeid is composed of two parts, the lower bits indicated by <a class=\"el\" href=\"angelscript_8h.html#ae8c3a67a97321be53181e9ed396ad83aa8a0789b5d397d79ba34a441116a6321b\">asTYPEID_MASK_SEQNBR</a> is a sequence that will increment with each new type registered by the application or declared in scripts. The higher bits form a bit mask indicating the category of the type. The bits in the bit mask have the following meaning:"
+  },
+  {
+    "id": 3,
+    "html": "bit <a class=\"el\" href=\"angelscript_8h.html#ae8c3a67a97321be53181e9ed396ad83aa3b1403bbf7d1c617f734c39a574c7aa1\">asTYPEID_APPOBJECT</a> : The type is an application registered object"
+  },
+  {
+    "id": 4,
+    "html": "bit <a class=\"el\" href=\"angelscript_8h.html#ae8c3a67a97321be53181e9ed396ad83aa29f9a7c07904452b512431b7b4b5b6e4\">asTYPEID_SCRIPTOBJECT</a> : The type is a script declared type, i.e. object can be cast to <a class=\"el\" href=\"classas_i_script_object.html\">asIScriptObject</a>"
+  },
+  {
+    "id": 5,
+    "html": "bit <a class=\"el\" href=\"angelscript_8h.html#ae8c3a67a97321be53181e9ed396ad83aab5fde5eaa0401712c8abd01fc366e9cc\">asTYPEID_TEMPLATE</a> : The type is a template, and cannot be instantiated"
+  },
+  {
+    "id": 6,
+    "html": "bit <a class=\"el\" href=\"angelscript_8h.html#ae8c3a67a97321be53181e9ed396ad83aaa4c35253b679ef667c30153f586ecbb5\">asTYPEID_HANDLETOCONST</a> : The type is a handle to a const object, i.e. the referenced object must not be modified"
+  },
+  {
+    "id": 7,
+    "html": "bit <a class=\"el\" href=\"angelscript_8h.html#ae8c3a67a97321be53181e9ed396ad83aa63249041dff18d01e362d71efca2b4ed\">asTYPEID_OBJHANDLE</a> : The type is an object handle, i.e. the value must be dereferenced to get the address of the actual object"
+  },
+  {
+    "id": 8,
+    "html": "bit 32: The typeid is invalid, and the number indicates an error from <a class=\"el\" href=\"angelscript_8h.html#a6e2a1647f02f2c5da931bab09e860f54\">asERetCodes</a>"
+  },
+  {
+    "id": 9,
+    "html": "To identify if a typeid is to a primitive check that the bits in <a class=\"el\" href=\"angelscript_8h.html#ae8c3a67a97321be53181e9ed396ad83aa09eef59280d15a58c75e0c8983a3c3af\">asTYPEID_MASK_OBJECT</a> are zero. This will be true for all built-in primitive types and for enums."
+  },
+  {
+    "id": 10,
+    "html": "The built-in primitive types have pre-defined ids as seen in the enum <a class=\"el\" href=\"angelscript_8h.html#ae8c3a67a97321be53181e9ed396ad83a\">asETypeIdFlags</a>, and can be directly compared for their value, e.g. the typeid for a 32bit signed integer is <a class=\"el\" href=\"angelscript_8h.html#ae8c3a67a97321be53181e9ed396ad83aabcc8e086d59505f6ba18ea85e72afc33\">asTYPEID_INT32</a>."
+  },
+  {
+    "id": 11,
+    "html": "To get further information about the type, e.g. the exact object type, then use <a class=\"el\" href=\"classas_i_script_engine.html#ae56ca78714742d3b21c775c93c91aba3\">asIScriptEngine::GetTypeInfoById</a> which will return a <a class=\"el\" href=\"classas_i_type_info.html\">asITypeInfo</a> that can then be used to get all details about the type. "
+  }
+]

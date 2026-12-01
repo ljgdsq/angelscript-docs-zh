@@ -1,0 +1,54 @@
+[
+  {
+    "id": 0,
+    "html": "Global entities "
+  },
+  {
+    "id": 1,
+    "html": "All global declarations share the same namespace so their names may not conflict. This includes extended data types and built-in functions registered by the host application. Also, all declarations are visible to all, e.g. a function to be called does not have to be declared above the function that calls it."
+  },
+  {
+    "id": 2,
+    "html": "<a class=\"el\" href=\"doc_global_func.html\">Functions</a>"
+  },
+  {
+    "id": 3,
+    "html": "<a class=\"el\" href=\"doc_global_variable.html\">Variables</a>"
+  },
+  {
+    "id": 4,
+    "html": "<a class=\"el\" href=\"doc_global_virtprop.html\">Virtual properties</a>"
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"el\" href=\"doc_global_class.html\">Script classes</a>"
+  },
+  {
+    "id": 6,
+    "html": "<a class=\"el\" href=\"doc_global_interface.html\">Interfaces</a>"
+  },
+  {
+    "id": 7,
+    "html": "<a class=\"el\" href=\"doc_script_mixin.html\">Mixin class</a>"
+  },
+  {
+    "id": 8,
+    "html": "<a class=\"el\" href=\"doc_global_enums.html\">Enums</a>"
+  },
+  {
+    "id": 9,
+    "html": "<a class=\"el\" href=\"doc_global_funcdef.html\">Funcdefs</a>"
+  },
+  {
+    "id": 10,
+    "html": "<a class=\"el\" href=\"doc_global_typedef.html\">Typedefs</a>"
+  },
+  {
+    "id": 11,
+    "html": "<a class=\"el\" href=\"doc_global_namespace.html\">Namespaces</a>"
+  },
+  {
+    "id": 12,
+    "html": "<a class=\"el\" href=\"doc_global_import.html\">Imports</a> "
+  }
+]

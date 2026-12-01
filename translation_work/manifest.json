@@ -1,0 +1,772 @@
+[
+  {
+    "page": "doc_addon.html",
+    "units": 4,
+    "chars": 239
+  },
+  {
+    "page": "doc_addon_any.html",
+    "units": 19,
+    "chars": 1555
+  },
+  {
+    "page": "doc_addon_application.html",
+    "units": 7,
+    "chars": 401
+  },
+  {
+    "page": "doc_addon_array.html",
+    "units": 13,
+    "chars": 1842
+  },
+  {
+    "page": "doc_addon_autowrap.html",
+    "units": 10,
+    "chars": 1613
+  },
+  {
+    "page": "doc_addon_build.html",
+    "units": 21,
+    "chars": 3060
+  },
+  {
+    "page": "doc_addon_ctxmgr.html",
+    "units": 13,
+    "chars": 1545
+  },
+  {
+    "page": "doc_addon_datetime.html",
+    "units": 10,
+    "chars": 520
+  },
+  {
+    "page": "doc_addon_debugger.html",
+    "units": 10,
+    "chars": 1292
+  },
+  {
+    "page": "doc_addon_dict.html",
+    "units": 11,
+    "chars": 1240
+  },
+  {
+    "page": "doc_addon_file.html",
+    "units": 9,
+    "chars": 603
+  },
+  {
+    "page": "doc_addon_filesystem.html",
+    "units": 8,
+    "chars": 421
+  },
+  {
+    "page": "doc_addon_grid.html",
+    "units": 15,
+    "chars": 1326
+  },
+  {
+    "page": "doc_addon_handle.html",
+    "units": 18,
+    "chars": 1753
+  },
+  {
+    "page": "doc_addon_helpers.html",
+    "units": 6,
+    "chars": 404
+  },
+  {
+    "page": "doc_addon_helpers_try.html",
+    "units": 7,
+    "chars": 394
+  },
+  {
+    "page": "doc_addon_math.html",
+    "units": 46,
+    "chars": 2909
+  },
+  {
+    "page": "doc_addon_script.html",
+    "units": 14,
+    "chars": 827
+  },
+  {
+    "page": "doc_addon_serializer.html",
+    "units": 13,
+    "chars": 1628
+  },
+  {
+    "page": "doc_addon_socket.html",
+    "units": 9,
+    "chars": 412
+  },
+  {
+    "page": "doc_addon_std_string.html",
+    "units": 12,
+    "chars": 1666
+  },
+  {
+    "page": "doc_addon_weakref.html",
+    "units": 10,
+    "chars": 582
+  },
+  {
+    "page": "doc_adv_access_mask.html",
+    "units": 10,
+    "chars": 1236
+  },
+  {
+    "page": "doc_adv_class_hierarchy.html",
+    "units": 11,
+    "chars": 2698
+  },
+  {
+    "page": "doc_adv_concurrent.html",
+    "units": 12,
+    "chars": 2479
+  },
+  {
+    "page": "doc_adv_coroutine.html",
+    "units": 13,
+    "chars": 2260
+  },
+  {
+    "page": "doc_adv_custom_options.html",
+    "units": 99,
+    "chars": 19359
+  },
+  {
+    "page": "doc_adv_dynamic_build.html",
+    "units": 33,
+    "chars": 8979
+  },
+  {
+    "page": "doc_adv_dynamic_config.html",
+    "units": 11,
+    "chars": 2110
+  },
+  {
+    "page": "doc_adv_generic_handle.html",
+    "units": 12,
+    "chars": 2437
+  },
+  {
+    "page": "doc_adv_import.html",
+    "units": 6,
+    "chars": 2094
+  },
+  {
+    "page": "doc_adv_inheritappclass.html",
+    "units": 9,
+    "chars": 1508
+  },
+  {
+    "page": "doc_adv_jit.html",
+    "units": 31,
+    "chars": 8454
+  },
+  {
+    "page": "doc_adv_jit_1.html",
+    "units": 281,
+    "chars": 29643
+  },
+  {
+    "page": "doc_adv_jit_topic.html",
+    "units": 3,
+    "chars": 152
+  },
+  {
+    "page": "doc_adv_multithread.html",
+    "units": 17,
+    "chars": 5673
+  },
+  {
+    "page": "doc_adv_namespace.html",
+    "units": 8,
+    "chars": 1518
+  },
+  {
+    "page": "doc_adv_precompile.html",
+    "units": 16,
+    "chars": 4877
+  },
+  {
+    "page": "doc_adv_reflection.html",
+    "units": 18,
+    "chars": 6056
+  },
+  {
+    "page": "doc_adv_scoped_type.html",
+    "units": 10,
+    "chars": 1771
+  },
+  {
+    "page": "doc_adv_single_ref_type.html",
+    "units": 7,
+    "chars": 1277
+  },
+  {
+    "page": "doc_adv_template.html",
+    "units": 36,
+    "chars": 7701
+  },
+  {
+    "page": "doc_adv_template_func.html",
+    "units": 5,
+    "chars": 910
+  },
+  {
+    "page": "doc_adv_timeout.html",
+    "units": 11,
+    "chars": 1867
+  },
+  {
+    "page": "doc_adv_var_type.html",
+    "units": 13,
+    "chars": 1790
+  },
+  {
+    "page": "doc_adv_variadic.html",
+    "units": 6,
+    "chars": 1443
+  },
+  {
+    "page": "doc_adv_weakref.html",
+    "units": 7,
+    "chars": 1578
+  },
+  {
+    "page": "doc_advanced.html",
+    "units": 19,
+    "chars": 1236
+  },
+  {
+    "page": "doc_advanced_api.html",
+    "units": 15,
+    "chars": 1028
+  },
+  {
+    "page": "doc_arrays.html",
+    "units": 4,
+    "chars": 1422
+  },
+  {
+    "page": "doc_as_vs_cpp_types.html",
+    "units": 100,
+    "chars": 6357
+  },
+  {
+    "page": "doc_call_script_func.html",
+    "units": 28,
+    "chars": 4765
+  },
+  {
+    "page": "doc_callbacks.html",
+    "units": 13,
+    "chars": 2974
+  },
+  {
+    "page": "doc_callconv.html",
+    "units": 17,
+    "chars": 1991
+  },
+  {
+    "page": "doc_compile_lib.html",
+    "units": 62,
+    "chars": 8768
+  },
+  {
+    "page": "doc_compile_script.html",
+    "units": 12,
+    "chars": 2542
+  },
+  {
+    "page": "doc_cpp_exceptions.html",
+    "units": 10,
+    "chars": 1491
+  },
+  {
+    "page": "doc_datatypes.html",
+    "units": 9,
+    "chars": 539
+  },
+  {
+    "page": "doc_datatypes_arrays.html",
+    "units": 58,
+    "chars": 5134
+  },
+  {
+    "page": "doc_datatypes_auto.html",
+    "units": 6,
+    "chars": 561
+  },
+  {
+    "page": "doc_datatypes_dictionary.html",
+    "units": 44,
+    "chars": 4425
+  },
+  {
+    "page": "doc_datatypes_funcptr.html",
+    "units": 7,
+    "chars": 1270
+  },
+  {
+    "page": "doc_datatypes_obj.html",
+    "units": 11,
+    "chars": 1746
+  },
+  {
+    "page": "doc_datatypes_primitives.html",
+    "units": 52,
+    "chars": 1774
+  },
+  {
+    "page": "doc_datatypes_ref.html",
+    "units": 13,
+    "chars": 1282
+  },
+  {
+    "page": "doc_datatypes_strings.html",
+    "units": 44,
+    "chars": 2666
+  },
+  {
+    "page": "doc_datatypes_weakref.html",
+    "units": 19,
+    "chars": 1603
+  },
+  {
+    "page": "doc_debug.html",
+    "units": 21,
+    "chars": 4501
+  },
+  {
+    "page": "doc_expressions.html",
+    "units": 180,
+    "chars": 10311
+  },
+  {
+    "page": "doc_finetuning.html",
+    "units": 32,
+    "chars": 5007
+  },
+  {
+    "page": "doc_gc.html",
+    "units": 16,
+    "chars": 5201
+  },
+  {
+    "page": "doc_gc_object.html",
+    "units": 26,
+    "chars": 5623
+  },
+  {
+    "page": "doc_generic.html",
+    "units": 15,
+    "chars": 4985
+  },
+  {
+    "page": "doc_global_class.html",
+    "units": 2,
+    "chars": 264
+  },
+  {
+    "page": "doc_global_enums.html",
+    "units": 5,
+    "chars": 934
+  },
+  {
+    "page": "doc_global_func.html",
+    "units": 2,
+    "chars": 167
+  },
+  {
+    "page": "doc_global_funcdef.html",
+    "units": 4,
+    "chars": 397
+  },
+  {
+    "page": "doc_global_import.html",
+    "units": 4,
+    "chars": 707
+  },
+  {
+    "page": "doc_global_interface.html",
+    "units": 3,
+    "chars": 536
+  },
+  {
+    "page": "doc_global_namespace.html",
+    "units": 9,
+    "chars": 1145
+  },
+  {
+    "page": "doc_global_typedef.html",
+    "units": 3,
+    "chars": 214
+  },
+  {
+    "page": "doc_global_variable.html",
+    "units": 5,
+    "chars": 1290
+  },
+  {
+    "page": "doc_global_virtprop.html",
+    "units": 4,
+    "chars": 266
+  },
+  {
+    "page": "doc_good_practice.html",
+    "units": 12,
+    "chars": 2337
+  },
+  {
+    "page": "doc_hello_world.html",
+    "units": 15,
+    "chars": 3136
+  },
+  {
+    "page": "doc_license.html",
+    "units": 8,
+    "chars": 902
+  },
+  {
+    "page": "doc_memory.html",
+    "units": 32,
+    "chars": 7054
+  },
+  {
+    "page": "doc_module.html",
+    "units": 10,
+    "chars": 2682
+  },
+  {
+    "page": "doc_obj_handle.html",
+    "units": 13,
+    "chars": 2178
+  },
+  {
+    "page": "doc_operator_precedence.html",
+    "units": 51,
+    "chars": 1521
+  },
+  {
+    "page": "doc_overview.html",
+    "units": 5,
+    "chars": 2683
+  },
+  {
+    "page": "doc_reg_basicref.html",
+    "units": 42,
+    "chars": 7915
+  },
+  {
+    "page": "doc_reg_objmeth.html",
+    "units": 9,
+    "chars": 1111
+  },
+  {
+    "page": "doc_reg_objprop.html",
+    "units": 13,
+    "chars": 2802
+  },
+  {
+    "page": "doc_reg_opbeh.html",
+    "units": 9,
+    "chars": 1324
+  },
+  {
+    "page": "doc_register_api.html",
+    "units": 9,
+    "chars": 2414
+  },
+  {
+    "page": "doc_register_api_topic.html",
+    "units": 6,
+    "chars": 406
+  },
+  {
+    "page": "doc_register_func.html",
+    "units": 24,
+    "chars": 8104
+  },
+  {
+    "page": "doc_register_prop.html",
+    "units": 9,
+    "chars": 1995
+  },
+  {
+    "page": "doc_register_type.html",
+    "units": 8,
+    "chars": 1255
+  },
+  {
+    "page": "doc_register_val_type.html",
+    "units": 61,
+    "chars": 11337
+  },
+  {
+    "page": "doc_reserved_keywords.html",
+    "units": 22,
+    "chars": 2311
+  },
+  {
+    "page": "doc_samples.html",
+    "units": 11,
+    "chars": 655
+  },
+  {
+    "page": "doc_samples_asbuild.html",
+    "units": 11,
+    "chars": 1363
+  },
+  {
+    "page": "doc_samples_asrun.html",
+    "units": 21,
+    "chars": 1321
+  },
+  {
+    "page": "doc_samples_asrun_manual.html",
+    "units": 12,
+    "chars": 1962
+  },
+  {
+    "page": "doc_samples_concurrent.html",
+    "units": 8,
+    "chars": 435
+  },
+  {
+    "page": "doc_samples_console.html",
+    "units": 10,
+    "chars": 1071
+  },
+  {
+    "page": "doc_samples_corout.html",
+    "units": 10,
+    "chars": 675
+  },
+  {
+    "page": "doc_samples_events.html",
+    "units": 7,
+    "chars": 551
+  },
+  {
+    "page": "doc_samples_game.html",
+    "units": 10,
+    "chars": 812
+  },
+  {
+    "page": "doc_samples_incl.html",
+    "units": 7,
+    "chars": 790
+  },
+  {
+    "page": "doc_samples_tutorial.html",
+    "units": 10,
+    "chars": 769
+  },
+  {
+    "page": "doc_script.html",
+    "units": 14,
+    "chars": 865
+  },
+  {
+    "page": "doc_script_anonfunc.html",
+    "units": 6,
+    "chars": 760
+  },
+  {
+    "page": "doc_script_bnf.html",
+    "units": 4,
+    "chars": 254
+  },
+  {
+    "page": "doc_script_class.html",
+    "units": 11,
+    "chars": 876
+  },
+  {
+    "page": "doc_script_class_construct.html",
+    "units": 14,
+    "chars": 3015
+  },
+  {
+    "page": "doc_script_class_desc.html",
+    "units": 6,
+    "chars": 1310
+  },
+  {
+    "page": "doc_script_class_destruct.html",
+    "units": 5,
+    "chars": 908
+  },
+  {
+    "page": "doc_script_class_inheritance.html",
+    "units": 8,
+    "chars": 2785
+  },
+  {
+    "page": "doc_script_class_memberinit.html",
+    "units": 8,
+    "chars": 1865
+  },
+  {
+    "page": "doc_script_class_methods.html",
+    "units": 4,
+    "chars": 766
+  },
+  {
+    "page": "doc_script_class_ops.html",
+    "units": 168,
+    "chars": 8478
+  },
+  {
+    "page": "doc_script_class_private.html",
+    "units": 3,
+    "chars": 394
+  },
+  {
+    "page": "doc_script_class_prop.html",
+    "units": 17,
+    "chars": 3441
+  },
+  {
+    "page": "doc_script_func.html",
+    "units": 8,
+    "chars": 611
+  },
+  {
+    "page": "doc_script_func_decl.html",
+    "units": 4,
+    "chars": 731
+  },
+  {
+    "page": "doc_script_func_defarg.html",
+    "units": 6,
+    "chars": 806
+  },
+  {
+    "page": "doc_script_func_overload.html",
+    "units": 23,
+    "chars": 2247
+  },
+  {
+    "page": "doc_script_func_ref.html",
+    "units": 7,
+    "chars": 1941
+  },
+  {
+    "page": "doc_script_func_retref.html",
+    "units": 15,
+    "chars": 2950
+  },
+  {
+    "page": "doc_script_global.html",
+    "units": 13,
+    "chars": 970
+  },
+  {
+    "page": "doc_script_handle.html",
+    "units": 23,
+    "chars": 3896
+  },
+  {
+    "page": "doc_script_mixin.html",
+    "units": 9,
+    "chars": 1799
+  },
+  {
+    "page": "doc_script_shared.html",
+    "units": 15,
+    "chars": 2503
+  },
+  {
+    "page": "doc_script_statements.html",
+    "units": 52,
+    "chars": 6547
+  },
+  {
+    "page": "doc_script_stdlib.html",
+    "units": 14,
+    "chars": 1028
+  },
+  {
+    "page": "doc_script_stdlib_coroutine.html",
+    "units": 10,
+    "chars": 876
+  },
+  {
+    "page": "doc_script_stdlib_datetime.html",
+    "units": 37,
+    "chars": 2973
+  },
+  {
+    "page": "doc_script_stdlib_exception.html",
+    "units": 8,
+    "chars": 503
+  },
+  {
+    "page": "doc_script_stdlib_file.html",
+    "units": 53,
+    "chars": 2921
+  },
+  {
+    "page": "doc_script_stdlib_filesystem.html",
+    "units": 37,
+    "chars": 2024
+  },
+  {
+    "page": "doc_script_stdlib_socket.html",
+    "units": 30,
+    "chars": 2447
+  },
+  {
+    "page": "doc_script_stdlib_string.html",
+    "units": 70,
+    "chars": 7158
+  },
+  {
+    "page": "doc_script_stdlib_system.html",
+    "units": 17,
+    "chars": 1553
+  },
+  {
+    "page": "doc_serialization.html",
+    "units": 37,
+    "chars": 6900
+  },
+  {
+    "page": "doc_start.html",
+    "units": 5,
+    "chars": 258
+  },
+  {
+    "page": "doc_strings.html",
+    "units": 22,
+    "chars": 6604
+  },
+  {
+    "page": "doc_typeid.html",
+    "units": 12,
+    "chars": 3031
+  },
+  {
+    "page": "doc_understanding_as.html",
+    "units": 9,
+    "chars": 842
+  },
+  {
+    "page": "doc_use_script_class.html",
+    "units": 18,
+    "chars": 4471
+  },
+  {
+    "page": "doc_versions.html",
+    "units": 58,
+    "chars": 9381
+  },
+  {
+    "page": "main_topics.html",
+    "units": 12,
+    "chars": 737
+  }
+]

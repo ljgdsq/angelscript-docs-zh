@@ -1,0 +1,114 @@
+[
+  {
+    "id": 0,
+    "html": "Calling a script function "
+  },
+  {
+    "id": 1,
+    "html": "<a class=\"anchor\" id=\"doc_call_script_1\"></a>\nPreparing context and executing the function"
+  },
+  {
+    "id": 2,
+    "html": "Normally a script function is executed in a few steps:"
+  },
+  {
+    "id": 3,
+    "html": "\nPrepare the context "
+  },
+  {
+    "id": 4,
+    "html": "\nSet the function arguments "
+  },
+  {
+    "id": 5,
+    "html": "\nExecute the function "
+  },
+  {
+    "id": 6,
+    "html": "\nRetrieve the return value "
+  },
+  {
+    "id": 7,
+    "html": "The code for this might look something like this:"
+  },
+  {
+    "id": 8,
+    "html": "If your application allows the execution to be suspended, either by using the callback function or registering a function that allow the script to manually suspend the execution, then the execution function may return before finishing with the return code asEXECUTION_SUSPENDED. In that case you can later resume the execution by simply calling the execution function again."
+  },
+  {
+    "id": 9,
+    "html": "Note that the return value retrieved with GetReturnValue() is only valid if the script function returned successfully, i.e. if Execute() returned asEXECUTION_FINISHED."
+  },
+  {
+    "id": 10,
+    "html": "<a class=\"anchor\" id=\"doc_call_script_2\"></a>\nPassing and returning primitives"
+  },
+  {
+    "id": 11,
+    "html": "When calling script functions that take arguments, the values of these arguments must be set after the call to Prepare() and before Execute(). The arguments are set using a group of SetArg methods:"
+  },
+  {
+    "id": 12,
+    "html": "<code>arg</code> is the argument number, where the first argument is on 0, the second on 1, and so on. <code>value</code> is the value of the argument. What method to use is determined by the type of the parameter. For primitive types you can use any of these. If the parameter type is a reference to a primitive type it is recommended to use the SetArgAddress() method and pass the pointer as the value. For non-primitive types the method SetArgObject() should be used, which will be described in the next section."
+  },
+  {
+    "id": 13,
+    "html": "Once the script function has been executed the return value is retrieved in a similar way using the group of GetReturn methods:"
+  },
+  {
+    "id": 14,
+    "html": "Note that you must make sure the returned value is in fact valid, for example if the script function was interrupted by a script exception the value would not be valid. You do this by verifying the return code from Execute() or GetState(), where the return code should be asEXECUTION_FINISHED."
+  },
+  {
+    "id": 15,
+    "html": "<a class=\"anchor\" id=\"doc_call_script_3\"></a>\nPassing and returning objects"
+  },
+  {
+    "id": 16,
+    "html": "Passing registered object types to a script function is done in a similar way to how primitive types are passed. The function to use is SetArgObject():"
+  },
+  {
+    "id": 17,
+    "html": "<code>arg</code> is the argument number, just like the other SetArg methods. <code>object</code> is a pointer to the object you wish to pass."
+  },
+  {
+    "id": 18,
+    "html": "This same method is used both for parameters passed by value and for those passed by reference. The library will automatically make a copy of the object if the parameter is defined to be passed by value."
+  },
+  {
+    "id": 19,
+    "html": "Getting an object returned by a script function is done in a similar way, using GetReturnObject():"
+  },
+  {
+    "id": 20,
+    "html": "This method will return a pointer to the object returned by the script function. The library will still hold a reference to the object, which will only be freed as the context is released."
+  },
+  {
+    "id": 21,
+    "html": "It is important to make a copy of the returned object, or if it is managed by reference counting add a reference to it. If this is not done the pointer obtained with GetReturnObject() will be invalidated as the context is released, or reused for another script function call."
+  },
+  {
+    "id": 22,
+    "html": "<a class=\"anchor\" id=\"doc_call_script_4\"></a>\nException handling"
+  },
+  {
+    "id": 23,
+    "html": "If the script performs an illegal action, e.g. calling a method on a null handle, then the script engine will throw a script exception. The virtual machine will then abort the execution and the <a class=\"el\" href=\"classas_i_script_context.html#a8e52894432737acac2e1a422e496bf84\">Execute</a> method will return with the value <a class=\"el\" href=\"angelscript_8h.html#a867f14b4137dd4602fda1e616b217a69aa3d548fa7d2278d848e50222b700c6c8\">asEXECUTION_EXCEPTION</a>."
+  },
+  {
+    "id": 24,
+    "html": "At this time it is possible to obtain information about the exception through the <a class=\"el\" href=\"classas_i_script_context.html\">asIScriptContext</a>'s methods. Example:"
+  },
+  {
+    "id": 25,
+    "html": "If desired, it is also possible to <a class=\"el\" href=\"classas_i_script_context.html#a5299c9f9425c0096955ac16167fa0564\">register a callback function</a> that will be called at the moment the exception occurred, before the <a class=\"el\" href=\"classas_i_script_context.html#a8e52894432737acac2e1a422e496bf84\">Execute</a> method returns. The exception callback can then use <a class=\"el\" href=\"classas_i_script_context.html#a57cfcc729b214fdaacb1358e03daf610\">WillExceptionBeCaught</a> to determine if the exception will be <a class=\"el\" href=\"doc_script_statements.html#try\">caught within the script</a> or if it will abort the execution."
+  },
+  {
+    "id": 26,
+    "html": "See also"
+  },
+  {
+    "id": 27,
+    "html": "<a class=\"el\" href=\"doc_debug.html\">Debugging scripts</a> for information on examining the callstack, and <a class=\"el\" href=\"doc_addon_helpers.html\">GetExceptionInfo</a> for a helper function to get information on exceptions. "
+  }
+]

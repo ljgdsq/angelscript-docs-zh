@@ -1,0 +1,18 @@
+[
+  {
+    "id": 0,
+    "html": "类方法 "
+  },
+  {
+    "id": 1,
+    "html": "类方法的写法与<a class=\"el\" href=\"doc_script_func.html\">全局函数</a>基本相同，但可以直接访问当前实例的属性。如果局部变量与属性同名，可以通过 'this' 关键字指定访问实例属性。"
+  },
+  {
+    "id": 2,
+    "html": "<a class=\"anchor\" id=\"doc_script_class_const\"></a>\nconst 方法"
+  },
+  {
+    "id": 3,
+    "html": "类方法还支持 const 形式的<a class=\"el\" href=\"doc_script_func_overload.html\">函数重载</a>。通过只读引用或指向只读对象的句柄，只能调用标记为 const 的方法；如果允许通过该引用或句柄修改对象，则两种方法都可以调用。两种重载都匹配时，优先选择非 const 版本。"
+  }
+]

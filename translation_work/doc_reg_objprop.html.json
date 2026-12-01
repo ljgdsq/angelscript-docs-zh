@@ -1,0 +1,54 @@
+[
+  {
+    "id": 0,
+    "html": "Registering object properties "
+  },
+  {
+    "id": 1,
+    "html": "Class member variables can be registered with <a class=\"el\" href=\"classas_i_script_engine.html#a0aa35bf824180fe6aed685b40f0e8c34\">RegisterObjectProperty</a> so that they can be directly accessed by the script without the need for any method calls."
+  },
+  {
+    "id": 2,
+    "html": "If a class member is indirect, i.e. the class holds a pointer to the member that is allocated on the heap, then it is possible to registered the property using & to tell the script engine that a dereference is needed to access the member."
+  },
+  {
+    "id": 3,
+    "html": "Of course, the application must make sure the pointer is valid during the whole time that it may be accessed from the script."
+  },
+  {
+    "id": 4,
+    "html": "Remember, in C++ it is not possible to take the address of class members declared as references, because the & operator in this case gives the actual reference that the member is referring to. For this reason it is not possible to use asOFFSET to determine the offset of members declared as references. Instead the offset can be manually calculated relative to an adjacent member. Remember to verify the byte alignment and possible padding added by the compiler."
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"anchor\" id=\"doc_reg_objprop_composite\"></a>\nComposite members"
+  },
+  {
+    "id": 6,
+    "html": "If the application class that is being registered uses composition, then it is possible to register the properties of the composite members like this:"
+  },
+  {
+    "id": 7,
+    "html": "The last parameter indicates that to reach the property of the composite member it is necessary to dereference the pointer. If the composite member is inlined, then the parameter should be set to false."
+  },
+  {
+    "id": 8,
+    "html": "<a class=\"anchor\" id=\"doc_reg_objprop_accessor\"></a>\nProperty accessors"
+  },
+  {
+    "id": 9,
+    "html": "It is also possible to expose properties through <a class=\"el\" href=\"doc_script_class_prop.html\">property accessors</a>, which are a pair of class methods with prefixes 'get_' and 'set_' and the function decorator 'property' for getting and setting the property value. These methods should be registered with <a class=\"el\" href=\"doc_register_func.html\">RegisterObjectMethod</a>. This is especially useful when the offset of the property cannot be determined, or if the type of the property is not registered in the script and some translation must occur, i.e. from <span class=\"tt\">char*</span> to <span class=\"tt\">string</span>."
+  },
+  {
+    "id": 10,
+    "html": "If the application class contains a C++ array as a member, it may be advantageous to expose the array through <a class=\"el\" href=\"doc_script_class_prop.html\">indexed property accessors</a> rather than attempting to matching the C++ array type to a registered type in AngelScript. To do this you can create a couple of simple proxy functions that will translate to the array access."
+  },
+  {
+    "id": 11,
+    "html": "Note"
+  },
+  {
+    "id": 12,
+    "html": "The behaviour of virtual properties can be customized with the engine property <a class=\"el\" href=\"doc_adv_custom_options.html#doc_adv_custom_options_lang_mod\">asEP_PROPERTY_ACCESSOR_MODE</a>."
+  }
+]

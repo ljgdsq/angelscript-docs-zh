@@ -1,0 +1,214 @@
+[
+  {
+    "id": 0,
+    "html": "file "
+  },
+  {
+    "id": 1,
+    "html": "Note"
+  },
+  {
+    "id": 2,
+    "html": "file is only available in the scripts if the application <a class=\"el\" href=\"doc_addon_file.html\">registers support for it</a>."
+  },
+  {
+    "id": 3,
+    "html": "Script example:"
+  },
+  {
+    "id": 4,
+    "html": "<a class=\"anchor\" id=\"doc_script_stdlib_file_1\"></a>\nSupporting file object"
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"anchor\" id=\"doc_script_stdlib_file_1_1\"></a>\nMethods"
+  },
+  {
+    "id": 6,
+    "html": "<b>int open(const string &amp;in filename, const string &amp;in mode)</b><br>\n"
+  },
+  {
+    "id": 7,
+    "html": "Opens a file. The mode can be \"r\" for reading, \"w\" for writing, or \"a\" for appending."
+  },
+  {
+    "id": 8,
+    "html": "If the file couldn't be opened, a negative value is returned."
+  },
+  {
+    "id": 9,
+    "html": "<b>int close()</b><br>\n"
+  },
+  {
+    "id": 10,
+    "html": "Closes the file."
+  },
+  {
+    "id": 11,
+    "html": "If no file is open, a negative value is returned."
+  },
+  {
+    "id": 12,
+    "html": "<b>int getSize() const</b><br>\n"
+  },
+  {
+    "id": 13,
+    "html": "Returns the size of the file, or a negative value if no file is open."
+  },
+  {
+    "id": 14,
+    "html": "<b>bool isEndOfFile() const</b><br>\n"
+  },
+  {
+    "id": 15,
+    "html": "Returns true if the current position is at the end of the file."
+  },
+  {
+    "id": 16,
+    "html": "<b>string readString(uint length)</b><br>\n"
+  },
+  {
+    "id": 17,
+    "html": "Reads <em class=\"arg\">length</em> bytes into a string and returns it."
+  },
+  {
+    "id": 18,
+    "html": "<b>string readLine()</b><br>\n"
+  },
+  {
+    "id": 19,
+    "html": "Reads until a new line character, e.g. '\\n', or end-of-file and returns the string. The new line character is also returned in the string."
+  },
+  {
+    "id": 20,
+    "html": "<b>int64 readInt(uint bytes)</b><br>\n"
+  },
+  {
+    "id": 21,
+    "html": "Reads <em class=\"arg\">bytes</em> as a signed integer number."
+  },
+  {
+    "id": 22,
+    "html": "<b>uint64 readUInt(uint bytes)</b><br>\n"
+  },
+  {
+    "id": 23,
+    "html": "Reads <em class=\"arg\">bytes</em> as an unsigned integer number."
+  },
+  {
+    "id": 24,
+    "html": "<b>float readFloat()</b><br>\n"
+  },
+  {
+    "id": 25,
+    "html": "Reads 4 bytes as a float number."
+  },
+  {
+    "id": 26,
+    "html": "<b>double readDouble()</b><br>\n"
+  },
+  {
+    "id": 27,
+    "html": "Reads 8 bytes as a double number."
+  },
+  {
+    "id": 28,
+    "html": "<b>int writeString(const string &amp;in str)</b><br>\n"
+  },
+  {
+    "id": 29,
+    "html": "Writes the bytes of the string into the file."
+  },
+  {
+    "id": 30,
+    "html": "Returns the number of bytes written, or a negative value on error."
+  },
+  {
+    "id": 31,
+    "html": "<b>int writeInt(int64 value, uint bytes)</b><br>\n"
+  },
+  {
+    "id": 32,
+    "html": "Writes <em class=\"arg\">bytes</em> as a signed integer value."
+  },
+  {
+    "id": 33,
+    "html": "Returns the number of bytes written, or a negative value on error."
+  },
+  {
+    "id": 34,
+    "html": "<b>int writeUInt(uint64 value, uint bytes)</b><br>\n"
+  },
+  {
+    "id": 35,
+    "html": "Writes <em class=\"arg\">bytes</em> as an unsigned integer value."
+  },
+  {
+    "id": 36,
+    "html": "Returns the number of bytes written, or a negative value on error."
+  },
+  {
+    "id": 37,
+    "html": "<b>int writeFloat(float value)</b><br>\n"
+  },
+  {
+    "id": 38,
+    "html": "Writes 4 bytes as a float value."
+  },
+  {
+    "id": 39,
+    "html": "Returns the number of bytes written, or a negative value on error."
+  },
+  {
+    "id": 40,
+    "html": "<b>int writeDouble(double value)</b><br>\n"
+  },
+  {
+    "id": 41,
+    "html": "Writes 8 bytes as a double value."
+  },
+  {
+    "id": 42,
+    "html": "Returns the number of bytes written, or a negative value on error."
+  },
+  {
+    "id": 43,
+    "html": "<b>int getPos() const</b><br>\n"
+  },
+  {
+    "id": 44,
+    "html": "Returns the current position in the file, or a negative value on error."
+  },
+  {
+    "id": 45,
+    "html": "<b>int setPos(int pos)</b><br>\n"
+  },
+  {
+    "id": 46,
+    "html": "Sets the current position in the file. Returns the previous position or a negative value on error."
+  },
+  {
+    "id": 47,
+    "html": "<b>int movePos(int delta)</b><br>\n"
+  },
+  {
+    "id": 48,
+    "html": "Moves the position <em class=\"arg\">delta</em> bytes relative to the current position. Returns the previous position or a negative value on error."
+  },
+  {
+    "id": 49,
+    "html": "<a class=\"anchor\" id=\"doc_script_stdlib_file_1_2\"></a>\nProperties"
+  },
+  {
+    "id": 50,
+    "html": "<b>bool mostSignificantByteFirst</b><br>\n"
+  },
+  {
+    "id": 51,
+    "html": "This property should be set to true if the most significant bit should be read or written first in the methods that reads/writes numbers."
+  },
+  {
+    "id": 52,
+    "html": "It is set to false by default, which is the standard on most platforms. "
+  }
+]

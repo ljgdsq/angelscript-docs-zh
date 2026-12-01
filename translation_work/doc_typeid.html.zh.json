@@ -1,0 +1,50 @@
+[
+  {
+    "id": 0,
+    "html": "typeid 的结构 "
+  },
+  {
+    "id": 1,
+    "html": "AngelScript 接口的多个函数都使用 typeid，它是一个 32 位有符号整数。负数不是有效的 typeid，因此返回 typeid 的函数可以用负值<a class=\"el\" href=\"angelscript_8h.html#a6e2a1647f02f2c5da931bab09e860f54\">表示错误</a>。"
+  },
+  {
+    "id": 2,
+    "html": "typeid 的值由两部分组成：<a class=\"el\" href=\"angelscript_8h.html#ae8c3a67a97321be53181e9ed396ad83aa8a0789b5d397d79ba34a441116a6321b\">asTYPEID_MASK_SEQNBR</a> 所指示的低位是序号，每当宿主应用程序注册或脚本声明一个新类型时便递增。高位组成位掩码，表示类型的类别。掩码中各位的含义如下："
+  },
+  {
+    "id": 3,
+    "html": "标志位 <a class=\"el\" href=\"angelscript_8h.html#ae8c3a67a97321be53181e9ed396ad83aa3b1403bbf7d1c617f734c39a574c7aa1\">asTYPEID_APPOBJECT</a>：该类型是宿主应用程序注册的对象类型。"
+  },
+  {
+    "id": 4,
+    "html": "标志位 <a class=\"el\" href=\"angelscript_8h.html#ae8c3a67a97321be53181e9ed396ad83aa29f9a7c07904452b512431b7b4b5b6e4\">asTYPEID_SCRIPTOBJECT</a>：该类型在脚本中声明，即对象可转换为 <a class=\"el\" href=\"classas_i_script_object.html\">asIScriptObject</a>。"
+  },
+  {
+    "id": 5,
+    "html": "标志位 <a class=\"el\" href=\"angelscript_8h.html#ae8c3a67a97321be53181e9ed396ad83aab5fde5eaa0401712c8abd01fc366e9cc\">asTYPEID_TEMPLATE</a>：该类型是模板。（译注：原文还称其“不能实例化”，但该标志也会出现在可创建对象的具体模板实例类型上，不能仅凭此标志判断是否可实例化。）"
+  },
+  {
+    "id": 6,
+    "html": "标志位 <a class=\"el\" href=\"angelscript_8h.html#ae8c3a67a97321be53181e9ed396ad83aaa4c35253b679ef667c30153f586ecbb5\">asTYPEID_HANDLETOCONST</a>：该类型是指向 const 对象的句柄，即被引用对象不可修改。"
+  },
+  {
+    "id": 7,
+    "html": "标志位 <a class=\"el\" href=\"angelscript_8h.html#ae8c3a67a97321be53181e9ed396ad83aa63249041dff18d01e362d71efca2b4ed\">asTYPEID_OBJHANDLE</a>：该类型是对象句柄，即必须对该值解引用才能取得实际对象的地址。"
+  },
+  {
+    "id": 8,
+    "html": "第 32 位：typeid 无效，此数值表示 <a class=\"el\" href=\"angelscript_8h.html#a6e2a1647f02f2c5da931bab09e860f54\">asERetCodes</a> 中的某个错误。"
+  },
+  {
+    "id": 9,
+    "html": "要判断 typeid 是否表示基本类型，可检查 <a class=\"el\" href=\"angelscript_8h.html#ae8c3a67a97321be53181e9ed396ad83aa09eef59280d15a58c75e0c8983a3c3af\">asTYPEID_MASK_OBJECT</a> 掩码选中的 typeid 各位是否均为零。所有内置基本类型和枚举都满足此条件。"
+  },
+  {
+    "id": 10,
+    "html": "内置基本类型具有预定义的 ID，见枚举 <a class=\"el\" href=\"angelscript_8h.html#ae8c3a67a97321be53181e9ed396ad83a\">asETypeIdFlags</a>，因此可直接比较其值。例如，32 位有符号整数的 typeid 是 <a class=\"el\" href=\"angelscript_8h.html#ae8c3a67a97321be53181e9ed396ad83aabcc8e086d59505f6ba18ea85e72afc33\">asTYPEID_INT32</a>。"
+  },
+  {
+    "id": 11,
+    "html": "要获取类型的更多信息，例如确切的对象类型，可调用 <a class=\"el\" href=\"classas_i_script_engine.html#ae56ca78714742d3b21c775c93c91aba3\">asIScriptEngine::GetTypeInfoById</a>，它返回一个 <a class=\"el\" href=\"classas_i_type_info.html\">asITypeInfo</a>，可进一步用于获取该类型的所有详细信息。 "
+  }
+]

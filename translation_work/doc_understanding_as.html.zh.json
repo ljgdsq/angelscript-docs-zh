@@ -1,0 +1,38 @@
+[
+  {
+    "id": 0,
+    "html": "理解 AngelScript "
+  },
+  {
+    "id": 1,
+    "html": "要正确使用 AngelScript，必须了解它与 C++ 之间的一些差异。虽然这个库的设计目标是尽量少改动宿主应用程序的函数和类即可嵌入，但在 AngelScript 与 C++ 之间传递对象时，仍有一些需要注意的事项。"
+  },
+  {
+    "id": 2,
+    "html": "<a class=\"el\" href=\"doc_versions.html\">版本</a>"
+  },
+  {
+    "id": 3,
+    "html": "<a class=\"el\" href=\"doc_module.html\">脚本模块</a>"
+  },
+  {
+    "id": 4,
+    "html": "<a class=\"el\" href=\"doc_as_vs_cpp_types.html\">AngelScript 与 C++ 的数据类型</a>"
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"el\" href=\"doc_obj_handle.html\">宿主应用程序中的对象句柄</a>"
+  },
+  {
+    "id": 6,
+    "html": "<a class=\"el\" href=\"doc_memory.html\">内存管理</a>"
+  },
+  {
+    "id": 7,
+    "html": "<a class=\"el\" href=\"doc_typeid.html\">typeid 的结构</a>"
+  },
+  {
+    "id": 8,
+    "html": "<a class=\"el\" href=\"doc_callconv.html\">调用约定</a> "
+  }
+]

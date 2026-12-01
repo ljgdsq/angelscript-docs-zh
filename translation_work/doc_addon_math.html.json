@@ -1,0 +1,186 @@
+[
+  {
+    "id": 0,
+    "html": "math functions "
+  },
+  {
+    "id": 1,
+    "html": "<b>Path:</b> /sdk/add_on/scriptmath/"
+  },
+  {
+    "id": 2,
+    "html": "This add-on registers the math functions from the standard C runtime library with the script engine. Use <code>RegisterScriptMath(asIScriptEngine*)</code> to perform the registration."
+  },
+  {
+    "id": 3,
+    "html": "By defining the preprocessor word AS_USE_FLOAT=0, the functions will be registered to take and return doubles instead of floats."
+  },
+  {
+    "id": 4,
+    "html": "The function <code>RegisterScriptMathComplex(asIScriptEngine*)</code> registers a type that represents a complex number, i.e. a number with real and imaginary parts."
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"anchor\" id=\"doc_addon_math_1\"></a>\nPublic script interface"
+  },
+  {
+    "id": 6,
+    "html": "<a class=\"anchor\" id=\"doc_addon_math_funcs\"></a>\nFunctions"
+  },
+  {
+    "id": 7,
+    "html": "<b>cos, sin, tan</b>"
+  },
+  {
+    "id": 8,
+    "html": "Calculates the trigonometric functions cosine, sine, and tangent. The input angle should be given in radian."
+  },
+  {
+    "id": 9,
+    "html": "<b>acos, asin, atan</b>"
+  },
+  {
+    "id": 10,
+    "html": "Calculates the inverse of the trigonometric functions cosine, sine, and tangent. The returned angle is given in radian."
+  },
+  {
+    "id": 11,
+    "html": "<b>atan2</b>"
+  },
+  {
+    "id": 12,
+    "html": "Calculates the inverse of the trigonometric function tangent. The input is the y and x proportions. The returned angle is given in radian."
+  },
+  {
+    "id": 13,
+    "html": "<b>cosh, sinh, tanh</b>"
+  },
+  {
+    "id": 14,
+    "html": "Calculates the hyperbolic of the cosine, sine, and tangent. The input angle should be given in radian."
+  },
+  {
+    "id": 15,
+    "html": "<b>log, log10</b>"
+  },
+  {
+    "id": 16,
+    "html": "Calculates the logarithm of the input value. log is the natural logarithm and log10 is the base-10 logarithm."
+  },
+  {
+    "id": 17,
+    "html": "<b>pow</b>"
+  },
+  {
+    "id": 18,
+    "html": "Calculates the based raised to the power of exponent."
+  },
+  {
+    "id": 19,
+    "html": "<b>sqrt</b>"
+  },
+  {
+    "id": 20,
+    "html": "Calculates the square root of the value."
+  },
+  {
+    "id": 21,
+    "html": "<b>abs</b>"
+  },
+  {
+    "id": 22,
+    "html": "Returns the absolute value."
+  },
+  {
+    "id": 23,
+    "html": "<b>ceil, floor</b>"
+  },
+  {
+    "id": 24,
+    "html": "ceil returns the closest integer number that is higher or equal to the input. Floor returns the closest integer number that is lower or equal to the input."
+  },
+  {
+    "id": 25,
+    "html": "<b>fraction</b>"
+  },
+  {
+    "id": 26,
+    "html": "Returns the fraction of the number, i.e. what remains after taking away the integral number."
+  },
+  {
+    "id": 27,
+    "html": "<b>closeTo</b>"
+  },
+  {
+    "id": 28,
+    "html": "Due to numerical errors with the binary representation of real numbers it is often difficult to do direct comparisons of two float values. The closeTo function will return true of the two values are almost equal, allowing for a small difference up to the size of the epsilon value."
+  },
+  {
+    "id": 29,
+    "html": "<b>fpFromIEEE, fpToIEEE</b>"
+  },
+  {
+    "id": 30,
+    "html": "Translates the float to and from IEEE 754 representation. This can be used if one wishes to directly inspect or manipulate the floating point value in the binary representation."
+  },
+  {
+    "id": 31,
+    "html": "<a class=\"anchor\" id=\"doc_addon_math_complex\"></a>\nThe complex type"
+  },
+  {
+    "id": 32,
+    "html": "<b>complex</b>"
+  },
+  {
+    "id": 33,
+    "html": "The constructors allow for implicit construction, making a copy, implicit conversion from float, and explicit initialization from two float values."
+  },
+  {
+    "id": 34,
+    "html": "<b>=, !=</b>"
+  },
+  {
+    "id": 35,
+    "html": "Compares two complex values."
+  },
+  {
+    "id": 36,
+    "html": "<b>=, +=, -=, *=, /=</b>"
+  },
+  {
+    "id": 37,
+    "html": "Assign and compound assignment of complex values."
+  },
+  {
+    "id": 38,
+    "html": "<b>+, -, *, /</b>"
+  },
+  {
+    "id": 39,
+    "html": "Math operators on complex values."
+  },
+  {
+    "id": 40,
+    "html": "<b>abs</b>"
+  },
+  {
+    "id": 41,
+    "html": "Returns the absolute (magnitude) of the complex value."
+  },
+  {
+    "id": 42,
+    "html": "<b>r, i</b>"
+  },
+  {
+    "id": 43,
+    "html": "Retrieves the real and imaginary part of the complex value."
+  },
+  {
+    "id": 44,
+    "html": "<b>ri, ir</b>"
+  },
+  {
+    "id": 45,
+    "html": "Swizzle operators return a complex value with the ordering of the real and imaginary parts as indicated by the name. "
+  }
+]

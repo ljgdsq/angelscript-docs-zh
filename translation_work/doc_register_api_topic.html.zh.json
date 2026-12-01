@@ -1,0 +1,26 @@
+[
+  {
+    "id": 0,
+    "html": "注册宿主应用程序接口 "
+  },
+  {
+    "id": 1,
+    "html": "<a class=\"el\" href=\"doc_register_api.html\">可注册的内容</a>"
+  },
+  {
+    "id": 2,
+    "html": "<a class=\"el\" href=\"doc_register_func.html\">注册函数</a>"
+  },
+  {
+    "id": 3,
+    "html": "<a class=\"el\" href=\"doc_register_prop.html\">注册全局属性</a>"
+  },
+  {
+    "id": 4,
+    "html": "<a class=\"el\" href=\"doc_register_type.html\">注册对象类型</a>"
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"el\" href=\"doc_advanced_api.html\">高级宿主应用程序接口</a> "
+  }
+]

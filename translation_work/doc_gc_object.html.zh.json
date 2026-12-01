@@ -1,0 +1,106 @@
+[
+  {
+    "id": 0,
+    "html": "支持垃圾回收的对象 "
+  },
+  {
+    "id": 1,
+    "html": "用引用计数管理内存有一个缺点：判断对象是否已无用时，很难检测循环引用。AngelScript 允许宿主应用程序为类型注册特殊行为，以支持通过垃圾回收检测循环引用。这些行为会让类稍微复杂一些，但通常只需为少数类型注册，例如通用容器类。"
+  },
+  {
+    "id": 2,
+    "html": "支持垃圾回收的类型与不支持的类型之间，区别在于 addref 和 release 行为、类构造函数，以及额外的支持行为。"
+  },
+  {
+    "id": 3,
+    "html": "另请参阅"
+  },
+  {
+    "id": 4,
+    "html": "<a class=\"el\" href=\"doc_addon_dict.html\">dictionary</a> 扩展库展示了支持垃圾回收的对象示例"
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"anchor\" id=\"doc_reg_gcref_1\"></a>\n支持 GC 的行为"
+  },
+  {
+    "id": 6,
+    "html": "GC 会统计它能够追踪到的、指向各对象的引用，以判断何时应销毁对象。如果 GC 能看到指向某个对象的全部引用，就知道该对象处于循环引用中。如果该循环引用涉及的所有对象都没有来自外部的引用，就意味着这些对象应当被销毁。"
+  },
+  {
+    "id": 7,
+    "html": "判断哪些对象已无用的过程会使用下面前四种行为；销毁对象则通过强制释放对象持有的引用来完成。"
+  },
+  {
+    "id": 8,
+    "html": "<a class=\"anchor\" id=\"doc_reg_gcref_2\"></a>\n支持垃圾回收的工厂"
+  },
+  {
+    "id": 9,
+    "html": "每当创建支持垃圾回收的类实例时，都必须将其存在通知垃圾回收器。最简单的做法是在工厂行为或类构造函数初始化实例时，调用引擎的 <code>NotifyGarbageCollectorOfNewObject()</code> 方法。"
+  },
+  {
+    "id": 10,
+    "html": "可以考虑缓存 typeId，以免每次创建此类型的对象时，都要调用开销相对较大的 GetTypeIdByDecl 进行查找。"
+  },
+  {
+    "id": 11,
+    "html": "请注意，在宿主应用程序端创建此类型的对象时，也必须通知垃圾回收器。因此，最好确保所有代码都通过同一种方式创建此类型的对象。"
+  },
+  {
+    "id": 12,
+    "html": "<a class=\"anchor\" id=\"doc_reg_gcref_3\"></a>\n支持垃圾回收的 AddRef 与 Release"
+  },
+  {
+    "id": 13,
+    "html": "对于支持垃圾回收的对象，务必确保 AddRef 和 Release 行为会清除 GC 标志。否则，GC 可能误判对象应被销毁。"
+  },
+  {
+    "id": 14,
+    "html": "<a class=\"anchor\" id=\"doc_reg_gcref_value\"></a>\n值类型的 GC 行为"
+  },
+  {
+    "id": 15,
+    "html": "通常认为值类型不会参与循环引用，因为值类型本身不能被引用。不过，如果值类型可以持有对某个类型的引用，而后者又能将该值类型作为成员，就可能形成循环引用，导致引用类型对象无法释放。"
+  },
+  {
+    "id": 16,
+    "html": "为解决这类情况，也可以为值类型注册部分垃圾回收器行为。"
+  },
+  {
+    "id": 17,
+    "html": "值类型只应注册 asBEHAVE_ENUMREFS 和 asBEHAVE_RELEASEREFS。它们的工作方式与引用类型相同：asBEHAVE_ENUMREFS 应针对持有的每个引用调用引擎的 GCEnumCallback，而 asBEHAVE_RELEASEREFS 应清除持有的所有引用。"
+  },
+  {
+    "id": 18,
+    "html": "如果引用类型包含具有 GC 行为的值类型，就需要相应调整其 asBEHAVE_ENUMREFS 和 asBEHAVE_RELEASEREFS 行为，将枚举和释放调用转发给值类型。分别调用引擎的 <a class=\"el\" href=\"classas_i_script_engine.html#abe95ce0e45d914fec478fa112a7bb8dd\">ForwardGCEnumReferences</a> 或 <a class=\"el\" href=\"classas_i_script_engine.html#a60cdec608a18f6ebc0aebe29a143183f\">ForwardGCReleaseReferences</a> 即可完成转发。"
+  },
+  {
+    "id": 19,
+    "html": "另请参阅"
+  },
+  {
+    "id": 20,
+    "html": "<a class=\"el\" href=\"doc_addon_handle.html\">ref 对象</a>展示了具有 GC 行为的值类型；<a class=\"el\" href=\"doc_addon_dict.html\">dictionary 对象</a>展示了可以包含具有 GC 行为的值类型的引用类型。"
+  },
+  {
+    "id": 21,
+    "html": "<a class=\"anchor\" id=\"doc_reg_gcref_4\"></a>\n支持垃圾回收的对象与多线程"
+  },
+  {
+    "id": 22,
+    "html": "如果计划在启用<a class=\"el\" href=\"doc_adv_custom_options.html#doc_adv_custom_options_engine\">自动垃圾回收</a>的情况下从多个线程执行脚本，或计划在后台线程中手动运行垃圾回收器，就必须确保对象类型中支持垃圾回收器的行为是线程安全的。尤其是 ADDREF、RELEASE 和 ENUMREFS，很可能被多个线程同时调用。RELEASEREFS 只会在垃圾回收器确定对象已无用后调用，因此保证不会被多个线程同时调用。其余行为 GETREFCOUNT、SETGCFLAG 和 GETGCFLAG 对此不敏感，因为垃圾回收器只将它们提供的信息用作判断线索。"
+  },
+  {
+    "id": 23,
+    "html": "使用 <a class=\"el\" href=\"group__api__multithread__functions.html#gaf0074d581ac2edd06e63e56e4be52c8e\">asAtomicInc</a> 和 <a class=\"el\" href=\"group__api__multithread__functions.html#ga0565bcb53be170dd85ae27a5b6f2b828\">asAtomicDec</a>，很容易使 ADDREF 和 RELEASE 行为具备线程安全性。如果对象是静态容器，即内容的内存布局不会改变，那么 ENUMREFS 已经是线程安全的；但如果内存布局可能改变，例如动态数组或哈希映射，就必须保护 ENUMREFS 对内容的遍历，以免内存在遍历过程中发生变化而导致问题。"
+  },
+  {
+    "id": 24,
+    "html": "另请参阅"
+  },
+  {
+    "id": 25,
+    "html": "<a class=\"el\" href=\"doc_gc.html#doc_gc_threads\">垃圾回收与多线程</a> "
+  }
+]

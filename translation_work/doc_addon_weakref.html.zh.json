@@ -1,0 +1,42 @@
+[
+  {
+    "id": 0,
+    "html": "weakref 对象 "
+  },
+  {
+    "id": 1,
+    "html": "<b>路径：</b> /sdk/add_on/weakref/"
+  },
+  {
+    "id": 2,
+    "html": "<code>weakref</code> 是用于持有对象弱引用的模板类型。弱引用不会使被引用的对象保持存活。"
+  },
+  {
+    "id": 3,
+    "html": "使用 <code>RegisterScriptWeakRef(asIScriptEngine*)</code> 注册此类型。"
+  },
+  {
+    "id": 4,
+    "html": "另请参阅"
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"el\" href=\"doc_adv_weakref.html\">弱引用</a>"
+  },
+  {
+    "id": 6,
+    "html": "<a class=\"anchor\" id=\"doc_addon_weakref_1\"></a>\n公共 C++ 接口"
+  },
+  {
+    "id": 7,
+    "html": "<a class=\"anchor\" id=\"doc_addon_weakref_2\"></a>\n公共脚本接口"
+  },
+  {
+    "id": 8,
+    "html": "另请参阅"
+  },
+  {
+    "id": 9,
+    "html": "<a class=\"el\" href=\"doc_datatypes_weakref.html\">脚本语言中的 weakref</a> "
+  }
+]

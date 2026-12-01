@@ -1,0 +1,14 @@
+[
+  {
+    "id": 0,
+    "html": "Typedefs "
+  },
+  {
+    "id": 1,
+    "html": "Typedefs are used to define aliases for other types."
+  },
+  {
+    "id": 2,
+    "html": "Currently a typedef can only be used to define an alias for primitive types, but a future version will have more complete support for all kinds of types."
+  }
+]

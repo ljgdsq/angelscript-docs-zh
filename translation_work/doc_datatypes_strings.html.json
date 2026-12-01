@@ -1,0 +1,178 @@
+[
+  {
+    "id": 0,
+    "html": "Strings "
+  },
+  {
+    "id": 1,
+    "html": "Note"
+  },
+  {
+    "id": 2,
+    "html": "Strings are only available in the scripts if the application <a class=\"el\" href=\"doc_addon_std_string.html\">registers the support for them</a>. The syntax for using strings may differ for the application you're working with so consult the application's manual for more details."
+  },
+  {
+    "id": 3,
+    "html": "Strings hold an array of bytes or 16bit words depending on the application settings. Normally they are used to store text but can really store any kind of binary data."
+  },
+  {
+    "id": 4,
+    "html": "There are two types of string constants supported in the AngelScript language, the normal quoted string, and the documentation strings, called heredoc strings."
+  },
+  {
+    "id": 5,
+    "html": "The normal strings are written between double quotation marks (<code>\"</code>) or single quotation marks (<code>'</code>). Inside the constant strings some escape sequences can be used to write exact byte values that might not be possible to write in your normal editor."
+  },
+  {
+    "id": 6,
+    "html": "<b>sequence</b>"
+  },
+  {
+    "id": 7,
+    "html": "<b>value</b>"
+  },
+  {
+    "id": 8,
+    "html": "<b>description</b>"
+  },
+  {
+    "id": 9,
+    "html": "<code>\\0</code>  "
+  },
+  {
+    "id": 10,
+    "html": "0"
+  },
+  {
+    "id": 11,
+    "html": "null character"
+  },
+  {
+    "id": 12,
+    "html": "<code>\\\\</code>  "
+  },
+  {
+    "id": 13,
+    "html": "92"
+  },
+  {
+    "id": 14,
+    "html": "back-slash"
+  },
+  {
+    "id": 15,
+    "html": "<code>\\'</code>  "
+  },
+  {
+    "id": 16,
+    "html": "39"
+  },
+  {
+    "id": 17,
+    "html": "single quotation mark (apostrophe)"
+  },
+  {
+    "id": 18,
+    "html": "<code>\\\"</code>  "
+  },
+  {
+    "id": 19,
+    "html": "34"
+  },
+  {
+    "id": 20,
+    "html": "double quotation mark"
+  },
+  {
+    "id": 21,
+    "html": "<code>\\n</code>  "
+  },
+  {
+    "id": 22,
+    "html": "10"
+  },
+  {
+    "id": 23,
+    "html": "new line feed"
+  },
+  {
+    "id": 24,
+    "html": "<code>\\r</code>  "
+  },
+  {
+    "id": 25,
+    "html": "13"
+  },
+  {
+    "id": 26,
+    "html": "carriage return"
+  },
+  {
+    "id": 27,
+    "html": "<code>\\t</code>  "
+  },
+  {
+    "id": 28,
+    "html": "9"
+  },
+  {
+    "id": 29,
+    "html": "tab character"
+  },
+  {
+    "id": 30,
+    "html": "<code>\\xFFFF</code> "
+  },
+  {
+    "id": 31,
+    "html": "0xFFFF"
+  },
+  {
+    "id": 32,
+    "html": "FFFF should be exchanged for a 1 to 4 digit hexadecimal number representing the value wanted. If the application uses 8bit strings then only values up to 255 is accepted."
+  },
+  {
+    "id": 33,
+    "html": "<code>\\uFFFF</code> "
+  },
+  {
+    "id": 34,
+    "html": "0xFFFF"
+  },
+  {
+    "id": 35,
+    "html": "FFFF should be exchanged for the hexadecimal number representing the unicode code point"
+  },
+  {
+    "id": 36,
+    "html": "<code>\\UFFFFFFFF</code> "
+  },
+  {
+    "id": 37,
+    "html": "0xFFFFFFFF"
+  },
+  {
+    "id": 38,
+    "html": "FFFFFFFF should be exchanged for the hexadecimal number representing the unicode code point"
+  },
+  {
+    "id": 39,
+    "html": "The heredoc strings are designed for inclusion of large portions of text without processing of escape sequences. A heredoc string is surrounded by triple double-quotation marks (<code>\"\"\"</code>), and can span multiple lines of code. If the characters following the start of the string until the first linebreak only contains white space, it is automatically removed by the compiler. Likewise if the characters following the last line break until the end of the string only contains white space this is also removed."
+  },
+  {
+    "id": 40,
+    "html": "If more than one string constants are written in sequence with only whitespace or comments between them the compiler will concatenate them into one constant."
+  },
+  {
+    "id": 41,
+    "html": "The escape sequences \\u and \\U will add the specified unicode code point as a UTF-8 or UTF-16 encoded sequence depending on the application settings. Only valid unicode 5.1 code points are accepted, i.e. code points between U+D800 and U+DFFF (reserved for surrogate pairs) or above U+10FFFF are not accepted."
+  },
+  {
+    "id": 42,
+    "html": "See also"
+  },
+  {
+    "id": 43,
+    "html": "<a class=\"el\" href=\"doc_script_stdlib_string.html\">string</a> "
+  }
+]

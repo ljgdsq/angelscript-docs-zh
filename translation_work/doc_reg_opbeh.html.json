@@ -1,0 +1,38 @@
+[
+  {
+    "id": 0,
+    "html": "Registering operator behaviours "
+  },
+  {
+    "id": 1,
+    "html": "In order for AngelScript to know how to work with the application registered types, it is necessary to register some behaviours, for example for memory management."
+  },
+  {
+    "id": 2,
+    "html": "The memory management behaviours are described with the registration of <a class=\"el\" href=\"doc_reg_basicref.html\">reference types</a> and <a class=\"el\" href=\"doc_register_val_type.html\">value types</a>."
+  },
+  {
+    "id": 3,
+    "html": "Other advanced behaviours are described with the <a class=\"el\" href=\"doc_advanced_api.html\">advanced types</a>."
+  },
+  {
+    "id": 4,
+    "html": "Most behaviours are implemented as ordinary class methods, except with specific names that the compiler can understand."
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"anchor\" id=\"doc_reg_opbeh_1\"></a>\nOperator overloads"
+  },
+  {
+    "id": 6,
+    "html": "In AngelScript all operator overloads are implemented as <a class=\"el\" href=\"doc_script_class_ops.html\">class methods with predefined names</a>, which is different from C++ where both class methods and global functions may be used. Especially the dual operators, i.e. those that take two operands, usually has one implemented as a class method, and a global function for the reverse order."
+  },
+  {
+    "id": 7,
+    "html": "To register C++ operator overloads you'll use the methods described in <a class=\"el\" href=\"doc_register_func.html#doc_register_func_1\">How to get the address of the application function or method</a>."
+  },
+  {
+    "id": 8,
+    "html": "Example on how to register operator overloads"
+  }
+]

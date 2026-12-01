@@ -1,0 +1,46 @@
+[
+  {
+    "id": 0,
+    "html": "动态配置 "
+  },
+  {
+    "id": 1,
+    "html": "AngelScript 支持配置组这一概念。例如，宿主应用程序的插件可以利用配置组向脚本引擎注册各自的接口。以后移除插件时，也可以从 AngelScript 接口中移除该插件的配置组，而无需重新初始化所有内容。"
+  },
+  {
+    "id": 2,
+    "html": "要将部分接口注册到某个配置组中，应在调用 <a class=\"el\" href=\"classas_i_script_engine.html#ac81014e50dd7efc1920adcb3fd2d1e5d\">BeginConfigGroup</a> 与 <a class=\"el\" href=\"classas_i_script_engine.html#a4cc5ed7ea71811655f7910d298bb5a02\">EndConfigGroup</a> 之间完成注册。可以按需多次执行此操作，但配置组不能嵌套。请注意，对象的方法、行为和属性始终会放入对象类型所属的组中，即使两次调用之间指定了其他组也是如此。"
+  },
+  {
+    "id": 3,
+    "html": "要移除配置组，应调用 <a class=\"el\" href=\"classas_i_script_engine.html#ab607be7fe727cdcce502d2beedbf4c0a\">RemoveConfigGroup</a> 方法，并传入先前提供给 BeginConfigGroup 的名称。只能移除当前未被使用的配置组。以下情况可能阻止移除配置组："
+  },
+  {
+    "id": 4,
+    "html": "在该组之外注册的另一个函数使用了该组中的类型"
+  },
+  {
+    "id": 5,
+    "html": "当前已有构建完成的脚本使用该组中的类型或函数"
+  },
+  {
+    "id": 6,
+    "html": "使用了该组中类型或函数的脚本对象实例仍然存活"
+  },
+  {
+    "id": 7,
+    "html": "有时很难准确判断使用关系来自何处，因此，当 RemoveConfigGroup 返回 <a class=\"el\" href=\"angelscript_8h.html#a6e2a1647f02f2c5da931bab09e860f54ae38f8f5613a631df20d2cc105aafc612\">asCONFIG_GROUP_IS_IN_USE</a> 时，可以执行以下几个步骤。"
+  },
+  {
+    "id": 8,
+    "html": "让<a class=\"el\" href=\"doc_gc.html\">垃圾回收器</a>运行一个完整周期，销毁残留的对象"
+  },
+  {
+    "id": 9,
+    "html": "<a class=\"el\" href=\"classas_i_script_engine.html#afb0ce55e5846eb18afdcf906aeb67cf7\">丢弃</a>所有可能使用该组编译过的模块"
+  },
+  {
+    "id": 10,
+    "html": "再次确认没有其他组使用该组中的实体 "
+  }
+]

@@ -1,0 +1,134 @@
+[
+  {
+    "id": 0,
+    "html": "Dynamic compilations "
+  },
+  {
+    "id": 1,
+    "html": "There are various forms of dynamic compilations of scripts. In the following subtopics I try to explain the theory of them and give some information on how they can be implemented."
+  },
+  {
+    "id": 2,
+    "html": "<a class=\"anchor\" id=\"doc_adv_dynamic_build_ondemand\"></a>\nOn demand builds"
+  },
+  {
+    "id": 3,
+    "html": "The most common form of dynamic compilations is building new modules on demand, i.e. as they are needed. When using this the application or game engine is typically designed to have separate scripts to perform different tasks, e.g. menu handling, different types of AI controllers, player controller, etc. If these separate scripts have an abstraction layer through the application to interact with each other it is very easy to build the scripts on demand."
+  },
+  {
+    "id": 4,
+    "html": "To build a new script on demand, simply get a new module, add the needed script sections to it and build it just as you would when <a class=\"el\" href=\"doc_compile_script.html\">building the first script</a>. As each module is independent the previously existing module will be unaffected."
+  },
+  {
+    "id": 5,
+    "html": "Each module can be configured to see a <a class=\"el\" href=\"doc_adv_access_mask.html\">different application interface</a>, so there is no need to create different engine instances."
+  },
+  {
+    "id": 6,
+    "html": "Though modules are independent, they can still interact with each other if the application provides the interface for that. To make the communication between modules easier one can chose to use <a class=\"el\" href=\"doc_script_shared.html\">shared script entities</a>. Shared script entities will be compiled only once by the first module that includes the code. Any subsequent module that also include the code for the shared entity will reuse what was built by the first module, i.e. will share the internal type and bytecode."
+  },
+  {
+    "id": 7,
+    "html": "Another option is to <a class=\"el\" href=\"doc_global_import.html\">import global functions</a> from a previously compiled module. In this case the application must make sure the function that exports the functions is compiled first, then after building the module that imports the function the application must call the <a class=\"el\" href=\"classas_i_script_module.html#a3f0c215576adefd922c2cc95d16b55d8\">asIScriptModule::BindAllImportedFunctions</a> so conclude the imports."
+  },
+  {
+    "id": 8,
+    "html": "See also"
+  },
+  {
+    "id": 9,
+    "html": "<a class=\"el\" href=\"doc_samples_game.html\">Game sample</a>"
+  },
+  {
+    "id": 10,
+    "html": "<a class=\"anchor\" id=\"doc_adv_dynamic_build_incr\"></a>\nIncremental builds"
+  },
+  {
+    "id": 11,
+    "html": "Besides the ordinary <a class=\"el\" href=\"doc_compile_script.html\">compilation of scripts</a> and subsequent <a class=\"el\" href=\"doc_call_script_func.html\">executions</a>, AngelScript also support dynamically compiling additional <a class=\"el\" href=\"classas_i_script_module.html#a1258d7cfeed965f36ba312beeb49e81c\">functions</a> and <a class=\"el\" href=\"classas_i_script_module.html#a34850e152dcdcb58c53a2b6929cebf77\">global variables</a> to incrementally add to the scope of a module. These functions and variables will become part of the scope, just as if they had been included in the initial script compilation which means that subsequent executions or incremental compilations can use them."
+  },
+  {
+    "id": 12,
+    "html": "It is also possible to dynamically remove <a class=\"el\" href=\"classas_i_script_module.html#a54b6f8e09787ad20880f73bc97a8ef10\">functions</a> and <a class=\"el\" href=\"classas_i_script_module.html#aac10878c3d16f18ace4db881f7a1bb11\">variables</a>. Doing so doesn't immediately discard the functions or variables, so other functions that still refer to them will not fail when executing them. They will however no longer be visible for new compilations or when searching for functions or variables in the module."
+  },
+  {
+    "id": 13,
+    "html": "This kind of dynamic compilations is most useful when dealing with user interaction, e.g. an ingame console, or perhaps event handlers, e.g. a trigger on a GUI button click."
+  },
+  {
+    "id": 14,
+    "html": "See also"
+  },
+  {
+    "id": 15,
+    "html": "<a class=\"el\" href=\"doc_addon_helpers.html\">ExecuteString() add-on</a>, <a class=\"el\" href=\"doc_samples_console.html\">Console sample</a>"
+  },
+  {
+    "id": 16,
+    "html": "<a class=\"anchor\" id=\"doc_adv_dynamic_build_hot\"></a>\nHot reloading scripts"
+  },
+  {
+    "id": 17,
+    "html": "Hot reloading is most often used when quick change & test cycles are wanted. It is quite common for game engines to have a debug mode that continuously monitors the script files to detect any updates that are made, and when detected automatically reloads the scripts without restarting the game. This allows the developers, for example, to quickly change the behaviour of the AI and immediately see the result without having to play through the entire level over and over again."
+  },
+  {
+    "id": 18,
+    "html": "Hot reloading without preserving the state of existing objects is quite trivial. Simply discard everything, reload the scripts, and create new objects. On the other hand, hot reloading scripts while preserving the state of existing objects can be quite tricky, but is also the most rewarding when implemented successfully."
+  },
+  {
+    "id": 19,
+    "html": "The first part to reloading while preserving the state is keeping track of the object instances so the application knows which objects needs to be serialized when a module is hot reloaded. It is entirely up to the application to build and maintain this mapping."
+  },
+  {
+    "id": 20,
+    "html": "The second part is knowing which script files that will trigger a reload when changed. When building the module the application needs to store the list of the files that were added to it. If you use the standard <a class=\"el\" href=\"doc_addon_build.html\">script builder add-on</a>, then it provides methods to enumerate the included sections or files."
+  },
+  {
+    "id": 21,
+    "html": "The third part is the hardest, and that is to implement the actual serialization. Serializing object members of value types is normally quite trivial, simply <a class=\"el\" href=\"doc_adv_reflection.html#doc_adv_reflection_vars\">enumerate the object properties</a> and store a name-value pair for each. Serializing object members of reference types needs some consideration, as depending on the object that is referred to, either you will be able to store the actual pointer, or you will need to store some kind of descriptor as the referred to object will also be recreated during the reload."
+  },
+  {
+    "id": 22,
+    "html": "Once all the objects that will need to be recreated after the reload have been serialized for backup, the module can be rebuilt using the normal procedure for <a class=\"el\" href=\"doc_compile_script.html\">compiling a script</a>. Afterwards the serialized objects needs to be recreated. Once created you'll enumerate the members and set their values or references according to the backed up data."
+  },
+  {
+    "id": 23,
+    "html": "<a class=\"anchor\" id=\"doc_adv_dynamic_build_hot_1\"></a>\nThings to consider"
+  },
+  {
+    "id": 24,
+    "html": "Design the engine and script interface with hot reloading in mind from the start. Hot reloading is much easier to implement the less complex interface you have, e.g. script objects that can only interact with other script objects indirectly through the application will not be able to hold references to objects unknown by the application."
+  },
+  {
+    "id": 25,
+    "html": "<a class=\"el\" href=\"doc_script_shared.html\">Shared script entities</a> will not be recompiled if some module or existing object (including those pending destruction in the garbage collector) still refers to the code. It's recommended that you minimize the use of shared entities to where necessary so as to minimize the need to modify them."
+  },
+  {
+    "id": 26,
+    "html": "Before discarding the original objects, consider doing a test compilation of the modified scripts in a temporary module first, and only go ahead with the hot reloading if the test compilation is successful. That way you can catch compilation errors that would otherwise cause the recreation of the new objects to fail."
+  },
+  {
+    "id": 27,
+    "html": "When recreating object instances you can take advantage of the method <a class=\"el\" href=\"classas_i_script_engine.html#ae1ce277867b06582353348f33a6837aa\">asIScriptEngine::CreateUninitializedScriptObject</a> to create the objects without actually executing the script class constructor, which may have unwanted side effects during the reload."
+  },
+  {
+    "id": 28,
+    "html": "Decide what to do when the script modifications introduces new object properties or removes existing properties, as you will not be able to restore the exact same object state then. Perhaps the new property can be filled with some default value to allow the continuation of the execution? Or perhaps the script itself can have a special event handler to provide the initial value of the new member?"
+  },
+  {
+    "id": 29,
+    "html": "The <a class=\"el\" href=\"doc_addon_serializer.html\">Serializer</a> add-on has been implemented to aid the implementation of hot reloading scripts, though it may not suit all types of applications."
+  },
+  {
+    "id": 30,
+    "html": "Although it is possible to <a class=\"el\" href=\"doc_serialization.html#doc_serialization_contexts\">serialize a script context</a>, if any function on the context's call stack is modified the program position cannot be reliably restored. Therefore it is recommended that you design your application so that contexts can be aborted when hot reloading and any long running scripts restarted, or avoid scripts that run over multiple frames all together so that it is guaranteed that no contexts are active when hot reloading."
+  },
+  {
+    "id": 31,
+    "html": "See also"
+  },
+  {
+    "id": 32,
+    "html": "<a class=\"el\" href=\"doc_addon_serializer.html\">Serializer</a>, <a class=\"el\" href=\"doc_serialization.html\">Serialization</a> "
+  }
+]

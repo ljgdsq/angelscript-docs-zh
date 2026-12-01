@@ -1,0 +1,42 @@
+[
+  {
+    "id": 0,
+    "html": "协程 "
+  },
+  {
+    "id": 1,
+    "html": "<b>路径：</b> /sdk/samples/coroutine/"
+  },
+  {
+    "id": 2,
+    "html": "此示例展示如何使用 AngelScript 实现<a class=\"el\" href=\"doc_adv_coroutine.html\">协程</a>。协程是可以从脚本中创建的执行线程，通过调用 yield() 主动相互移交控制权，协作完成任务。"
+  },
+  {
+    "id": 3,
+    "html": "<a class=\"el\" href=\"doc_addon_ctxmgr.html\">上下文管理器</a>"
+  },
+  {
+    "id": 4,
+    "html": "从脚本中创建协程，并支持不同的参数结构。"
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"el\" href=\"doc_addon_std_string.html\">string 对象</a>"
+  },
+  {
+    "id": 6,
+    "html": "已注册的全局函数"
+  },
+  {
+    "id": 7,
+    "html": "处理可变类型参数"
+  },
+  {
+    "id": 8,
+    "html": "向脚本函数传递实参"
+  },
+  {
+    "id": 9,
+    "html": "<a class=\"el\" href=\"doc_addon_dict.html\">dictionary 对象</a> "
+  }
+]

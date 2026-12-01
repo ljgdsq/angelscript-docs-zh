@@ -1,0 +1,46 @@
+[
+  {
+    "id": 0,
+    "html": "dictionary object "
+  },
+  {
+    "id": 1,
+    "html": "<b>Path:</b> /sdk/add_on/scriptdictionary/"
+  },
+  {
+    "id": 2,
+    "html": "The dictionary object maps string values to values or objects of other types."
+  },
+  {
+    "id": 3,
+    "html": "Register with <code>RegisterScriptDictionary(asIScriptEngine*)</code>."
+  },
+  {
+    "id": 4,
+    "html": "Compile the add-on with the pre-processor define AS_USE_STLNAMES=1 to register the methods with the same names as used by C++ STL where the methods have the same significance. Not all methods from STL is implemented in the add-on, but many of the most frequent once are so a port from script to C++ and vice versa might be easier if STL names are used."
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"anchor\" id=\"doc_addon_dict_1\"></a>\nPublic C++ interface"
+  },
+  {
+    "id": 6,
+    "html": "<a class=\"anchor\" id=\"doc_addon_dict_2\"></a>\nPublic script interface"
+  },
+  {
+    "id": 7,
+    "html": "See also"
+  },
+  {
+    "id": 8,
+    "html": "<a class=\"el\" href=\"doc_datatypes_dictionary.html\">Dictionaries in the script language</a>"
+  },
+  {
+    "id": 9,
+    "html": "<a class=\"anchor\" id=\"doc_addon_dict_3\"></a>\nExample usage from C++"
+  },
+  {
+    "id": 10,
+    "html": "Here's a skeleton for iterating over the entries in the dictionary. For brevity the code doesn't show how to interpret the values, for more information on that see <a class=\"el\" href=\"angelscript_8h.html#ae8c3a67a97321be53181e9ed396ad83a\">asETypeIdFlags</a> and <a class=\"el\" href=\"classas_i_script_engine.html#ae56ca78714742d3b21c775c93c91aba3\">asIScriptEngine::GetTypeInfoById</a>."
+  }
+]

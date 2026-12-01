@@ -1,0 +1,38 @@
+[
+  {
+    "id": 0,
+    "html": "Registering object methods "
+  },
+  {
+    "id": 1,
+    "html": "Class methods are registered with the RegisterObjectMethod call. Both non-virtual and virtual methods are registered the same way."
+  },
+  {
+    "id": 2,
+    "html": "Static class methods are in reality global functions so those should be <a class=\"el\" href=\"doc_register_func.html\">registered as global functions</a> and not as object methods."
+  },
+  {
+    "id": 3,
+    "html": "It is also possible to register a global function that takes a pointer to the object as a class method. This can be used to extend the functionality of a class when accessed via AngelScript, without actually changing the C++ implementation of the class."
+  },
+  {
+    "id": 4,
+    "html": "See also"
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"el\" href=\"doc_register_func.html\">Registering a function</a> for more details on how the macros work."
+  },
+  {
+    "id": 6,
+    "html": "<a class=\"anchor\" id=\"doc_reg_objmeth_composite\"></a>\nComposite members"
+  },
+  {
+    "id": 7,
+    "html": "If the application class that is being registered uses composition, then it is possible to register the methods of the composite members like this:"
+  },
+  {
+    "id": 8,
+    "html": "The last parameter indicates that to reach the composite member it is necessary to dereference the pointer. If the composite member is inlined, then the parameter should be set to false. "
+  }
+]

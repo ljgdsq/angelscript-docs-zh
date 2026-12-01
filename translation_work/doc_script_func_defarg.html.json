@@ -1,0 +1,26 @@
+[
+  {
+    "id": 0,
+    "html": "Default arguments "
+  },
+  {
+    "id": 1,
+    "html": "Sometimes implementing different functions for each overload is unnecessary when the difference can be provided with a default value to a parameter. This is where default arguments come in handy."
+  },
+  {
+    "id": 2,
+    "html": "By defining default arguments in the declaration of the function, the script doesn't have to provide these values specifically when calling the function as the compiler will automatically fill in the default arguments."
+  },
+  {
+    "id": 3,
+    "html": "When defining a default argument to one of the parameters, all subsequent parameters must have a default argument too."
+  },
+  {
+    "id": 4,
+    "html": "The default argument expression can include references to variables or call functions, but only if the variables or functions are visible in the global scope."
+  },
+  {
+    "id": 5,
+    "html": "The special 'void' expression can be used as default argument to make an optional output parameter."
+  }
+]

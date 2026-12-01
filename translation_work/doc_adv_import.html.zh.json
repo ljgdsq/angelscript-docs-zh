@@ -1,0 +1,26 @@
+[
+  {
+    "id": 0,
+    "html": "导入函数 "
+  },
+  {
+    "id": 1,
+    "html": "<a class=\"el\" href=\"doc_global_import.html\">导入函数</a>是在脚本模块之间<a class=\"el\" href=\"doc_script_shared.html\">共享</a>代码的一种形式。不过，与 <span class=\"tt\">shared</span> 关键字不同，<span class=\"tt\">import</span> 要求宿主应用程序提供专门的代码，在脚本编译后绑定导入的函数。"
+  },
+  {
+    "id": 2,
+    "html": "如果宿主应用程序希望精确控制哪些内容可以导入、哪些不能导入，这一功能就很有用。"
+  },
+  {
+    "id": 3,
+    "html": "如果无需特殊处理，只想绑定所有导入的函数，宿主应用程序只需调用 <a class=\"el\" href=\"classas_i_script_module.html#a3f0c215576adefd922c2cc95d16b55d8\">BindAllImportedFunctions</a> 方法，调用时机是在<a class=\"el\" href=\"doc_compile_script.html\">构建</a>完成之后。"
+  },
+  {
+    "id": 4,
+    "html": "如果需要精细控制，宿主应用程序应使用 <a class=\"el\" href=\"classas_i_script_module.html#a12273a6a6dd9bd39ca9675bcd84b0cc7\">GetImportedFunctionCount</a>、<a class=\"el\" href=\"classas_i_script_module.html#aae9fcff24f746827eb4bb2886272f27e\">GetImportedFunctionDeclaration</a>、<a class=\"el\" href=\"classas_i_script_module.html#a8ea13d58ef3fd16e0ce110b57ea74a5f\">GetImportedFunctionSourceModule</a>、<a class=\"el\" href=\"classas_i_script_module.html#ab16a29831b08294423390a8170605523\">GetFunctionByDecl</a> 和 <a class=\"el\" href=\"classas_i_script_module.html#ab24a8b95ce887c3f731eb906e3b518e5\">BindImportedFunction</a> 等方法，逐个枚举并绑定导入的函数；如果脚本尝试导入宿主应用程序不允许的函数，则报告错误。"
+  },
+  {
+    "id": 5,
+    "html": "与共享实体相比，函数导入功能还有另一个优势：如果需要更换来源模块，可以先解除导入函数的绑定，再将其绑定到另一个脚本模块。要解除已绑定函数的绑定，可使用 <a class=\"el\" href=\"classas_i_script_module.html#ab7b4c4b94190779028776fd1057a658f\">UnbindAllImportedFunctions</a> 或 <a class=\"el\" href=\"classas_i_script_module.html#a4d59b4e833bf139f6b7256d6b6bd40b6\">UnbindImportedFunction</a> 方法。 "
+  }
+]

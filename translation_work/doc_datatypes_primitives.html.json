@@ -1,0 +1,210 @@
+[
+  {
+    "id": 0,
+    "html": "Primitives "
+  },
+  {
+    "id": 1,
+    "html": "<a class=\"anchor\" id=\"void\"></a>\nvoid"
+  },
+  {
+    "id": 2,
+    "html": "<code>void</code> is not really a data type, more like lack of data type. It can only be used to tell the compiler that a function doesn't return any data."
+  },
+  {
+    "id": 3,
+    "html": "<a class=\"anchor\" id=\"bool\"></a>\nbool"
+  },
+  {
+    "id": 4,
+    "html": "<code>bool</code> is a boolean type with only two possible values: <code>true</code> or <code>false</code>. The keywords <code>true</code> and <code>false</code> are constants of type <code>bool</code> that can be used as such in expressions."
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"anchor\" id=\"int\"></a>\nInteger numbers"
+  },
+  {
+    "id": 6,
+    "html": "<b>type</b>"
+  },
+  {
+    "id": 7,
+    "html": "<b>min value</b>"
+  },
+  {
+    "id": 8,
+    "html": "<b>max value</b>"
+  },
+  {
+    "id": 9,
+    "html": "<code>int8  </code>"
+  },
+  {
+    "id": 10,
+    "html": "-128"
+  },
+  {
+    "id": 11,
+    "html": "127"
+  },
+  {
+    "id": 12,
+    "html": "<code>int16 </code>"
+  },
+  {
+    "id": 13,
+    "html": "-32'768"
+  },
+  {
+    "id": 14,
+    "html": "32'767"
+  },
+  {
+    "id": 15,
+    "html": "<code>int   </code>"
+  },
+  {
+    "id": 16,
+    "html": "-2'147'483'648"
+  },
+  {
+    "id": 17,
+    "html": "2'147'483'647"
+  },
+  {
+    "id": 18,
+    "html": "<code>int64 </code>"
+  },
+  {
+    "id": 19,
+    "html": "-9'223'372'036'854'775'808"
+  },
+  {
+    "id": 20,
+    "html": "9'223'372'036'854'775'807"
+  },
+  {
+    "id": 21,
+    "html": "<code>uint8 </code>"
+  },
+  {
+    "id": 22,
+    "html": "0"
+  },
+  {
+    "id": 23,
+    "html": "255"
+  },
+  {
+    "id": 24,
+    "html": "<code>uint16</code>"
+  },
+  {
+    "id": 25,
+    "html": "0"
+  },
+  {
+    "id": 26,
+    "html": "65'535"
+  },
+  {
+    "id": 27,
+    "html": "<code>uint  </code>"
+  },
+  {
+    "id": 28,
+    "html": "0"
+  },
+  {
+    "id": 29,
+    "html": "4'294'967'295"
+  },
+  {
+    "id": 30,
+    "html": "<code>uint64</code>"
+  },
+  {
+    "id": 31,
+    "html": "0"
+  },
+  {
+    "id": 32,
+    "html": "18'446'744'073'709'551'615"
+  },
+  {
+    "id": 33,
+    "html": "As the scripting engine has been optimized for 32 bit datatypes, using the smaller variants is only recommended for accessing application specified variables. For local variables it is better to use the 32 bit variant."
+  },
+  {
+    "id": 34,
+    "html": "<code>int32</code> is an alias for <code>int</code>, and <code>uint32</code> is an alias for <code>uint</code>."
+  },
+  {
+    "id": 35,
+    "html": "<a class=\"anchor\" id=\"real\"></a>\nReal numbers"
+  },
+  {
+    "id": 36,
+    "html": "<b>type</b>"
+  },
+  {
+    "id": 37,
+    "html": "<b>range of values</b>"
+  },
+  {
+    "id": 38,
+    "html": "<b>smallest positive value</b>"
+  },
+  {
+    "id": 39,
+    "html": "<b>maximum digits</b>"
+  },
+  {
+    "id": 40,
+    "html": "<code>float </code>"
+  },
+  {
+    "id": 41,
+    "html": "+/- 3.402823466e+38 "
+  },
+  {
+    "id": 42,
+    "html": "1.175494351e-38 "
+  },
+  {
+    "id": 43,
+    "html": "6 "
+  },
+  {
+    "id": 44,
+    "html": "<code>double</code>"
+  },
+  {
+    "id": 45,
+    "html": "+/- 1.79769313486231e+308"
+  },
+  {
+    "id": 46,
+    "html": "2.22507385850720e-308"
+  },
+  {
+    "id": 47,
+    "html": "15"
+  },
+  {
+    "id": 48,
+    "html": "Note"
+  },
+  {
+    "id": 49,
+    "html": "These numbers assume the platform uses the IEEE 754 to represent floating point numbers in the CPU"
+  },
+  {
+    "id": 50,
+    "html": "Rounding errors may occur if more digits than the maximum number of digits are used."
+  },
+  {
+    "id": 51,
+    "html": "<b>Curiousity</b>: Real numbers may also have the additional values of positive and negative 0 or infinite, and NaN (Not-a-Number). "
+  }
+]

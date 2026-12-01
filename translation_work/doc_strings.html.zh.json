@@ -1,0 +1,90 @@
+[
+  {
+    "id": 0,
+    "html": "自定义字符串类型 "
+  },
+  {
+    "id": 1,
+    "html": "几乎所有宿主应用程序都需要以某种方式处理文本字符串。不过，各应用程序的需求和字符串类型的表示方式往往很不相同。因此，AngelScript 没有提供让宿主应用程序被迫适配的内置字符串类型，而是允许宿主应用程序<a class=\"el\" href=\"doc_register_api.html\">注册自己的字符串类型</a>。"
+  },
+  {
+    "id": 2,
+    "html": "本文介绍如何按照宿主应用程序对字符串的需求定制脚本语言。如果不想或不需要让 AngelScript 使用自己的字符串类型，建议使用标准的 <a class=\"el\" href=\"doc_addon_std_string.html\">std::string 注册</a>扩展库。"
+  },
+  {
+    "id": 3,
+    "html": "<a class=\"anchor\" id=\"doc_string_register\"></a>\n注册自定义字符串类型"
+  },
+  {
+    "id": 4,
+    "html": "要让脚本语言支持字符串，首先必须向引擎<a class=\"el\" href=\"doc_register_type.html\">注册字符串类型</a>。宿主应用程序可以使用任何合法类型名，不一定要用 string，尽管它可能是最常用的名称。开发者也可以自行选择将自定义字符串类型实现为值类型或引用类型。"
+  },
+  {
+    "id": 5,
+    "html": "注册字符串类型后，宿主应用程序还必须提供字符串工厂，让脚本能够使用字符串字面常量。字符串工厂必须实现 <a class=\"el\" href=\"classas_i_string_factory.html\">asIStringFactory</a> 接口，并通过 <a class=\"el\" href=\"classas_i_script_engine.html#ac6598c07c36652b0270b4c2d61db1f01\">asIScriptEngine::RegisterStringFactory</a> 方法注册。"
+  },
+  {
+    "id": 6,
+    "html": "字符串工厂必须实现 <a class=\"el\" href=\"classas_i_string_factory.html\" title=\"The interface for the string factory.\">asIStringFactory</a> 接口的全部 3 个方法。<a class=\"el\" href=\"classas_i_string_factory.html#a61ff80ccf363b80041319c71e1c23fec\">GetStringConstant</a> 接收编译器传入的原始字符串数据，并应返回表示该字符串的自定义字符串对象指针。引擎不再需要字符串常量时，例如丢弃模块时，会调用 <a class=\"el\" href=\"classas_i_string_factory.html#ae4ca9e666eb711671a765dba8debe8b1\">ReleaseStringConstant</a>。引擎需要原始字符串数据时，例如保存字节码或请求复制字符串常量时，会调用 <a class=\"el\" href=\"classas_i_string_factory.html#ae798179f4d90b30371416f8c5c522333\">GetRawStringData</a>。"
+  },
+  {
+    "id": 7,
+    "html": "虽然并非必需，但建议宿主应用程序缓存字符串常量，使字符串工厂在两次 GetStringConstant 调用收到相同原始字符串数据时，都返回同一个字符串实例的地址。这样可减少存储字符串常量所需的内存，尤其是脚本在多处使用相同常量时。请记住，使用缓存时，ReleaseStringConstant 必须等到针对同一对象的最后一次释放调用时，才真正释放字符串对象。"
+  },
+  {
+    "id": 8,
+    "html": "另请参阅"
+  },
+  {
+    "id": 9,
+    "html": "<a class=\"el\" href=\"doc_addon_std_string.html\">标准字符串扩展库</a>"
+  },
+  {
+    "id": 10,
+    "html": "<a class=\"anchor\" id=\"doc_strings_1\"></a>\nUnicode 与 ASCII"
+  },
+  {
+    "id": 11,
+    "html": "宿主应用程序使用 Unicode 还是纯 ASCII 文本？如果使用 Unicode，宜将脚本编码为 UTF-8，AngelScript 编译器原生支持这种编码。AngelScript 默认将脚本视为 UTF-8 编码；如果更希望使用 ASCII，可以在创建引擎后立即将引擎属性 <a class=\"el\" href=\"angelscript_8h.html#a53c2e8a74ade77c928316396394ebe0fa02405d96a12b81aa816986b22bf752c2\">asEP_SCRIPT_SCANNER</a> 设为 0，关闭此设置。"
+  },
+  {
+    "id": 12,
+    "html": "如果使用 Unicode，还需要选择字符串字面量的编码：UTF-8 或 UTF-16。AngelScript 默认将字符串字面量编码为 UTF-8；如果宿主应用程序更适合处理 UTF-16，可以在编译脚本之前将引擎属性 <a class=\"el\" href=\"angelscript_8h.html#a53c2e8a74ade77c928316396394ebe0fab6daa2ae0c712da7f6f16d698305fba1\">asEP_STRING_ENCODING</a> 设为 1。"
+  },
+  {
+    "id": 13,
+    "html": "请注意，引擎调用<a class=\"el\" href=\"classas_i_script_engine.html#ac6598c07c36652b0270b4c2d61db1f01\">字符串工厂</a>创建新字符串时，即使字符串采用 UTF-16 编码，给出的数据大小也以字节为单位，因此将大小除以二，得到的是 UTF-16 代码单元数量。（译注：原文称其为字符数量，但补充平面字符需要两个代码单元，因此两者并不总是相等。）"
+  },
+  {
+    "id": 14,
+    "html": "<a class=\"anchor\" id=\"doc_string_2\"></a>\n多行字符串字面量"
+  },
+  {
+    "id": 15,
+    "html": "还有几个选项会略微影响脚本语言本身。如果希望允许字符串字面量跨越多行代码，可以将引擎属性 <a class=\"el\" href=\"angelscript_8h.html#a53c2e8a74ade77c928316396394ebe0fa218fdf7e181bf9ee0498112f5a87c415\">asEP_ALLOW_MULTILINE_STRINGS</a> 设为 true。否则，编译器在字符串结束前遇到换行时会报错。"
+  },
+  {
+    "id": 16,
+    "html": "请注意，脚本编译器不会修改源文件的行结束符。因此，根据文件的保存方式，最终字符串可能使用不同的行结束符。"
+  },
+  {
+    "id": 17,
+    "html": "<a class=\"el\" href=\"doc_datatypes_strings.html\">heredoc 字符串</a>不受此设置影响，因为它本来就是为支持多行文本而设计的。"
+  },
+  {
+    "id": 18,
+    "html": "<a class=\"anchor\" id=\"doc_string_3\"></a>\n字符字面量"
+  },
+  {
+    "id": 19,
+    "html": "AngelScript 默认没有 C 和 C++ 那样的字符字面量。字符串字面量可以使用双引号或单引号，含义相同。这样便于将脚本嵌入 XML 文件或 C/C++ 源文件，否则双引号可能会提前结束脚本代码。"
+  },
+  {
+    "id": 20,
+    "html": "如果希望单引号字面量表示单个字符而非字符串，可以将引擎属性 <a class=\"el\" href=\"angelscript_8h.html#a53c2e8a74ade77c928316396394ebe0fa6dc1c33f9227c66f18fc0f95a0c798b2\">asEP_USE_CHARACTER_LITERALS</a> 设为 true。编译器随后会将单引号字面量转换为表示其第一个字符的整数。"
+  },
+  {
+    "id": 21,
+    "html": "请注意，此时 <a class=\"el\" href=\"angelscript_8h.html#a53c2e8a74ade77c928316396394ebe0fa02405d96a12b81aa816986b22bf752c2\">asEP_SCRIPT_SCANNER</a> 属性非常重要，因为单字节扫描模式将字符值限制在 0 到 255，而 Unicode 字符的码点范围可达 0 到 1,114,111。（译注：原文将前者称为 ASCII；严格来说，标准 ASCII 只涵盖 0 到 127，这里指的是单字节扫描模式。） "
+  }
+]

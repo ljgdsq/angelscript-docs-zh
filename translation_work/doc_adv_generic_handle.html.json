@@ -1,0 +1,50 @@
+[
+  {
+    "id": 0,
+    "html": "Registering a generic handle type "
+  },
+  {
+    "id": 1,
+    "html": "Sometimes it is useful to be able to take a reference to an object without having to force specific implementation on the object, e.g. when providing a generic storage class to scripts, or providing a generic messaging system."
+  },
+  {
+    "id": 2,
+    "html": "In AngelScript there is no common denominator for all object types, the reasons for this is that script classes and application registered classes have completely different implementation and cannot be generalized under a single superclass."
+  },
+  {
+    "id": 3,
+    "html": "Instead, AngelScript provides an alternative by allowing the application to register a generic handle type. This type would be implemented according to the application's needs, but to the script it would look like it was a generic <a class=\"el\" href=\"doc_script_handle.html\">handle</a> that can reference any reference type. With this the type will be able to hold objects, <a class=\"el\" href=\"doc_datatypes_funcptr.html\">functions</a>, and <a class=\"el\" href=\"doc_addon_array.html\">arrays</a>."
+  },
+  {
+    "id": 4,
+    "html": "To register the generic handle type, the application should follow the same principles as for a <a class=\"el\" href=\"doc_register_val_type.html\">value type</a>, except for a few details, that will be described here."
+  },
+  {
+    "id": 5,
+    "html": "The type must be registered with the additional flag <a class=\"el\" href=\"angelscript_8h.html#a9b57110d25931a3d200db71615eaf45cadf3d1f30658e593f48c5c5f542ac4845\">asOBJ_ASHANDLE</a>. This is the flag that tells AngelScript that the type simulates a generic handle."
+  },
+  {
+    "id": 6,
+    "html": "In order to allow assigning any handle to the type, the <a class=\"el\" href=\"doc_script_class_ops.html\">opHndlAssign</a> method must be registered with a <a class=\"el\" href=\"doc_adv_var_type.html\">variable parameter type</a>, e.g. 'ref &amp;opHndlAssign(const ?&amp;in)'."
+  },
+  {
+    "id": 7,
+    "html": "The <a class=\"el\" href=\"doc_script_class_ops.html\">opEquals</a> method must also be registered with a <a class=\"el\" href=\"doc_adv_var_type.html\">The variable parameter type</a> in order to allow the is and !is operators to behave as expected for a handle, e.g. 'bool opEquals(const ?&amp;in)'."
+  },
+  {
+    "id": 8,
+    "html": "Finally the <a class=\"el\" href=\"doc_script_class_ops.html\">opCast</a> must be registered with the signature 'void opCast(?&amp;out)' in order to allow a dynamic cast to any other type."
+  },
+  {
+    "id": 9,
+    "html": "As this is a quite useful type, with really very little need for customization, a standard add-on with this implementation has been provided with the SDK."
+  },
+  {
+    "id": 10,
+    "html": "See also"
+  },
+  {
+    "id": 11,
+    "html": "<a class=\"el\" href=\"doc_addon_handle.html\">ref object</a> "
+  }
+]

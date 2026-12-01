@@ -1,0 +1,34 @@
+[
+  {
+    "id": 0,
+    "html": "filesystem object "
+  },
+  {
+    "id": 1,
+    "html": "<b>Path:</b> /sdk/add_on/scriptfile/"
+  },
+  {
+    "id": 2,
+    "html": "This object provides support for inspecting directories on the filesystem."
+  },
+  {
+    "id": 3,
+    "html": "Register with <code>RegisterScriptFileSystem(asIScriptEngine*)</code>."
+  },
+  {
+    "id": 4,
+    "html": "<a class=\"anchor\" id=\"doc_addon_filesystem_1\"></a>\nPublic C++ interface"
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"anchor\" id=\"doc_addon_filesystem_2\"></a>\nPublic script interface"
+  },
+  {
+    "id": 6,
+    "html": "See also"
+  },
+  {
+    "id": 7,
+    "html": "<a class=\"el\" href=\"doc_script_stdlib_filesystem.html\">filesystem</a> "
+  }
+]

@@ -1,0 +1,170 @@
+[
+  {
+    "id": 0,
+    "html": "注册引用类型 "
+  },
+  {
+    "id": 1,
+    "html": "基本引用类型应注册以下行为：<a class=\"el\" href=\"angelscript_8h.html#a7e38df5b10ec8cbf2a688f1d114097c5a0b3db16eea35213b6f41f8d19dc1bd4c\">asBEHAVE_FACTORY</a>、<a class=\"el\" href=\"angelscript_8h.html#a7e38df5b10ec8cbf2a688f1d114097c5a1dfa5b72ad69a7bf70636d4fcb1b1d84\">asBEHAVE_ADDREF</a> 和 <a class=\"el\" href=\"angelscript_8h.html#a7e38df5b10ec8cbf2a688f1d114097c5a7134ce13c81967191af401a1e5170a0c\">asBEHAVE_RELEASE</a>。"
+  },
+  {
+    "id": 2,
+    "html": "另请参阅"
+  },
+  {
+    "id": 3,
+    "html": "<a class=\"el\" href=\"doc_addon_any.html\">any</a> 扩展库提供了引用类型的示例。"
+  },
+  {
+    "id": 4,
+    "html": "\n有关更高级的类型，请参阅<a class=\"el\" href=\"doc_gc_object.html\">支持垃圾回收的对象</a>、<a class=\"el\" href=\"doc_adv_class_hierarchy.html\">类层次结构</a>、<a class=\"el\" href=\"doc_adv_scoped_type.html\">注册作用域引用类型</a>以及<a class=\"el\" href=\"doc_adv_single_ref_type.html\">注册单引用类型</a>。"
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"anchor\" id=\"doc_reg_basicref_1\"></a>\n工厂函数"
+  },
+  {
+    "id": 6,
+    "html": "声明此类型的变量时，AngelScript 会使用工厂函数实例化对象。工厂函数负责分配并初始化对象内存。"
+  },
+  {
+    "id": 7,
+    "html": "默认工厂函数不接受任何参数，并应返回新对象的对象句柄。请确保对象的引用计数已计入工厂函数返回的引用，这样当所有引用都被移除时，对象才能正确释放。"
+  },
+  {
+    "id": 8,
+    "html": "也可以注册带参数的工厂函数，在初始化对象时使用这些参数。"
+  },
+  {
+    "id": 9,
+    "html": "工厂函数必须按全局函数注册，但可以实现为类的静态方法、普通全局函数，或遵循通用调用约定的全局函数。"
+  },
+  {
+    "id": 10,
+    "html": "虽然工厂函数返回对象句柄，但它不得返回空句柄，除非同时设置异常，以表明对象实例化失败。"
+  },
+  {
+    "id": 11,
+    "html": "如果工厂函数返回 null 却未设置异常，则行为未定义。"
+  },
+  {
+    "id": 12,
+    "html": "<a class=\"anchor\" id=\"doc_reg_basicref_1_1\"></a>\n带辅助对象的工厂函数"
+  },
+  {
+    "id": 13,
+    "html": "虽然工厂函数应是全局函数，但仍可使用辅助对象（例如工厂单例）来协助构造对象。为此，宿主应用程序必须使用 asCALL_CDECL_OBJFIRST 或 asCALL_CDECL_OBJLAST 调用约定，并在注册工厂函数时提供辅助对象的地址。"
+  },
+  {
+    "id": 14,
+    "html": "随后，工厂函数会根据所指定的调用约定，通过第一个或最后一个参数接收辅助对象的地址。"
+  },
+  {
+    "id": 15,
+    "html": "<a class=\"anchor\" id=\"doc_reg_basicref_4\"></a>\n列表工厂函数"
+  },
+  {
+    "id": 16,
+    "html": "列表工厂函数是一种特殊的<a class=\"el\" href=\"#doc_reg_basicref_1\">工厂函数</a>，注册后可让类型通过初始化列表创建。列表工厂函数只接受一个指针实参，AngelScript 会通过它传入初始化列表缓冲区的指针。缓冲区包含创建并初始化对象所需的所有值。"
+  },
+  {
+    "id": 17,
+    "html": "为使脚本引擎知道必须在缓冲区中放入哪些信息，宿主应用程序注册列表工厂时必须提供列表模式。列表模式采用一种特殊语法声明，其中包含数据类型以及以下标记：{、}、?、repeat 和 repeat_same。"
+  },
+  {
+    "id": 18,
+    "html": "{ } 标记用于声明列表模式要求一个值列表或值子列表。repeat 标记表示后面的类型或子列表可以重复零次或多次。repeat_same 类似于 repeat，但还要求编译器确保同一列表每次重复时长度相同。任何可以按值传递的数据类型都可用于列表模式。如果需要可变类型，可以使用 ? 标记。"
+  },
+  {
+    "id": 19,
+    "html": "下面是几个使用列表模式注册列表工厂的示例："
+  },
+  {
+    "id": 20,
+    "html": "传给工厂函数的列表缓冲区按以下规则填充："
+  },
+  {
+    "id": 21,
+    "html": "模式要求 repeat 时，缓冲区会包含一个 32 位整数，表示后续重复值的数量。"
+  },
+  {
+    "id": 22,
+    "html": "模式要求 ? 时，缓冲区会包含一个 32 位整数，表示后续值的 typeId。"
+  },
+  {
+    "id": 23,
+    "html": "模式要求引用类型时，缓冲区会包含指向对象的指针。"
+  },
+  {
+    "id": 24,
+    "html": "模式要求值类型时，缓冲区会包含对象本身。"
+  },
+  {
+    "id": 25,
+    "html": "缓冲区中的所有值均按 32 位边界对齐，但放入缓冲区的值小于 32 位时除外。"
+  },
+  {
+    "id": 26,
+    "html": "编译器会用临时值准备缓冲区，这些值可以移动到对象的存储空间中。引用类型以指针形式保存，值类型则直接内嵌保存。"
+  },
+  {
+    "id": 27,
+    "html": "对于引用类型和句柄，理想的做法是直接将指针移至目标位置，而不增加引用计数。随后必须清空源缓冲区中的对应指针，以免 AngelScript 稍后尝试释放它。"
+  },
+  {
+    "id": 28,
+    "html": "对于值类型，根据类型的实现，可以将对象复制或移动到目标位置。AngelScript 会对源缓冲区中的每个对象调用已注册的析构函数。"
+  },
+  {
+    "id": 29,
+    "html": "另请参阅"
+  },
+  {
+    "id": 30,
+    "html": "<a class=\"el\" href=\"doc_addon_array.html\">数组模板对象</a>和 <a class=\"el\" href=\"doc_addon_dict.html\">dictionary 对象</a>提供了列表工厂的实现示例。"
+  },
+  {
+    "id": 31,
+    "html": "<a class=\"anchor\" id=\"doc_reg_basicref_2\"></a>\nAddRef 和 Release 行为"
+  },
+  {
+    "id": 32,
+    "html": "如果此对象的实例会在多个线程间共享，请使用原子指令执行增减操作，确保引用计数器是线程安全的。"
+  },
+  {
+    "id": 33,
+    "html": "另请参阅"
+  },
+  {
+    "id": 34,
+    "html": "<a class=\"el\" href=\"doc_adv_multithread.html\">多线程</a>"
+  },
+  {
+    "id": 35,
+    "html": "<a class=\"anchor\" id=\"doc_reg_nocount\"></a>\n不使用引用计数的引用类型"
+  },
+  {
+    "id": 36,
+    "html": "如果宿主应用程序提供了不基于引用计数的内存管理，可以在调用 RegisterObjectType 时指定 asOBJ_NOCOUNT 标志，从而无须注册 addref 和 release 行为，即："
+  },
+  {
+    "id": 37,
+    "html": "没有 addref 和 release 行为时，宿主应用程序必须小心，不能销毁脚本引擎仍可能引用的对象，例如全局变量或其他位置保存着引用的对象。"
+  },
+  {
+    "id": 38,
+    "html": "除非能保证对象在脚本引擎的整个生存期内始终存活，否则可以考虑通过引擎属性 <a class=\"el\" href=\"angelscript_8h.html#a53c2e8a74ade77c928316396394ebe0fab81c81f4fdeb616dd6487da48a0c3456\">asEP_DISALLOW_GLOBAL_VARS</a> 禁用全局变量。这样，宿主应用程序就更容易知道对象引用保存在何处。除了禁用所有全局变量，也可以只禁止那些最终可能保存对此对象类型引用的全局变量。做法是在脚本构建后<a class=\"el\" href=\"classas_i_script_module.html#a87e29773f7e6f2980d75288faaa74d02\">枚举已编译的全局变量</a>，如果用户声明了不允许的变量，就向其报错。"
+  },
+  {
+    "id": 39,
+    "html": "<a class=\"anchor\" id=\"doc_reg_noinst\"></a>\n注册不可实例化的引用类型"
+  },
+  {
+    "id": 40,
+    "html": "有时需要注册一种脚本不能自行实例化、但可以与之交互的类型。可以按普通引用类型注册它，但不注册工厂行为。之后再注册全局属性或函数，让脚本通过对象句柄访问宿主应用程序创建的对象。"
+  },
+  {
+    "id": 41,
+    "html": "这种方式适用于宿主应用程序只提供有限数量的对象、且不希望创建新对象的情况，例如单例或对象池中的对象。 "
+  }
+]

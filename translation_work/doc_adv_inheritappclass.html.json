@@ -1,0 +1,38 @@
+[
+  {
+    "id": 0,
+    "html": "Inheriting from application registered class "
+  },
+  {
+    "id": 1,
+    "html": "A script class cannot directly inherit from an application registered class, as the script classes are not compiled into native machine code like the application classes are."
+  },
+  {
+    "id": 2,
+    "html": "It is however possible to emulate the inheritance by using a proxy class to hide the underlying differences in an abstract layer. The proxy class has two parts, one is the C++ side that the application sees, and the other is the script side that the scripts can see and inherit from."
+  },
+  {
+    "id": 3,
+    "html": "The following is an example implementation of such a proxy class."
+  },
+  {
+    "id": 4,
+    "html": "This type is registered with the engine as the following:"
+  },
+  {
+    "id": 5,
+    "html": "The script side is declared as <a class=\"el\" href=\"doc_script_shared.html\">shared</a> so it can be used in all script modules. It is also declared as <a class=\"el\" href=\"doc_script_class_inheritance.html#doc_script_class_inheritance_2\">abstract</a> so it cannot be instantiated by itself, only as a parent class of another script class."
+  },
+  {
+    "id": 6,
+    "html": "This script section should preferably be included automatically by the application in all the modules that should be able to derive from the FooScripted class."
+  },
+  {
+    "id": 7,
+    "html": "Now the scripts classes can derive from the FooScripted class <br>\n and access the properties and methods of the parent class normally."
+  },
+  {
+    "id": 8,
+    "html": "It is of course also possible to create an instance of the scripted class from the application and access it through the FooScripted C++ proxy, thus making it transparent from the rest of the application that the implementation is actually in the script."
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "id": 0,
+    "html": "C++ 异常与 longjmp "
+  },
+  {
+    "id": 1,
+    "html": "<a class=\"anchor\" id=\"doc_cpp_exceptions_1\"></a>\n异常"
+  },
+  {
+    "id": 2,
+    "html": "向脚本引擎注册的宿主应用程序函数和类方法可以抛出 C++ 异常。虚拟机会自动捕获所有 C++ 异常，终止脚本执行，并将控制权交还宿主应用程序。"
+  },
+  {
+    "id": 3,
+    "html": "默认情况下，虚拟机无法区分不同类型的异常，只会为所有异常提供同一个标准异常字符串。如有需要，可以向引擎<a class=\"el\" href=\"classas_i_script_engine.html#a7213c801fe5aee67e30145dfc70fc74a\">注册回调</a>，将异常类型转换为信息更丰富的异常字符串。"
+  },
+  {
+    "id": 4,
+    "html": "另请参阅"
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"el\" href=\"doc_addon_helpers.html\">GetExceptionInfo</a> 辅助函数"
+  },
+  {
+    "id": 6,
+    "html": "注意"
+  },
+  {
+    "id": 7,
+    "html": "编译库时定义 AS_NO_EXCEPTIONS，可以关闭异常捕获功能。此时，宿主应用程序不应注册任何可能抛出异常的函数，否则一旦发生异常，结果将是未定义的。"
+  },
+  {
+    "id": 8,
+    "html": "<a class=\"anchor\" id=\"doc_cpp_exceptions_2\"></a>\nlongjmp"
+  },
+  {
+    "id": 9,
+    "html": "某些宿主应用程序使用 longjmp 处理错误。执行 longjmp 跳转到先前保存的状态时，代码没有机会清理保存状态之后所做的操作。因此，宿主应用程序不得注册可能通过 longjmp 跳出函数的函数，否则可能使虚拟机进入未定义状态。 "
+  }
+]

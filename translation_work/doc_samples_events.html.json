@@ -1,0 +1,30 @@
+[
+  {
+    "id": 0,
+    "html": "Events "
+  },
+  {
+    "id": 1,
+    "html": "<b>Path:</b> /sdk/samples/events/"
+  },
+  {
+    "id": 2,
+    "html": "This sample has the script engine execute a long running script. The script execution is regularly interrupted by the application so that keyboard events can be processed, which execute another short script before resuming the execution of the main script. The event handling scripts change the state of the long running script."
+  },
+  {
+    "id": 3,
+    "html": "LineCallback() function which suspends execution when the time is up"
+  },
+  {
+    "id": 4,
+    "html": "<a class=\"el\" href=\"doc_addon_std_string.html\">string object</a>"
+  },
+  {
+    "id": 5,
+    "html": "Registered global functions"
+  },
+  {
+    "id": 6,
+    "html": "Scripted event handlers "
+  }
+]

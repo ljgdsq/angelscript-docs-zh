@@ -1,0 +1,21 @@
+[
+  {"id":0,"html":"weakref "},
+  {"id":1,"html":"注意"},
+  {"id":2,"html":"<code>weakref</code> 只有在应用程序<a class=\"el\" href=\"doc_addon_weakref.html\">注册了相应支持</a>后才能在脚本中使用。"},
+  {"id":3,"html":"只要对象句柄仍然存在，它引用的对象就不会销毁。如果需要引用对象，却不希望因此延长对象的生命周期，可以用 <code>weakref</code> 对象代替句柄。"},
+  {"id":4,"html":"<a class=\"anchor\" id=\"doc_datatypes_weakref_addon\"></a>\nweakref 对象"},
+  {"id":5,"html":"<a class=\"anchor\" id=\"doc_datatypes_weakref_addon_construct\"></a>\n构造函数"},
+  {"id":6,"html":"<b>weakref&lt;T&gt;</b>()<br>\n <b>weakref&lt;T&gt;</b>(T@) explicit<br>\n <b>const_weakref&lt;T&gt;</b>()<br>\n <b>const_weakref&lt;T&gt;</b>(const T@) explicit<br>\n"},
+  {"id":7,"html":"<a class=\"anchor\" id=\"doc_datatypes_weakref_addon_ops\"></a>\n运算符"},
+  {"id":8,"html":"<b>@= 句柄赋值</b><br>\n"},
+  {"id":9,"html":"句柄赋值运算符用于设置 weakref 所引用的对象。（译注：原文此处误写为 ref，已按本节实际介绍的 weakref 类型说明，而非通用对象句柄 ref。）"},
+  {"id":10,"html":"<b>= 值赋值</b><br>\n"},
+  {"id":11,"html":"将一个 weakref 对象复制到另一个对象时使用值赋值运算符。"},
+  {"id":12,"html":"<b>is, !is 同一性运算符</b><br>\n"},
+  {"id":13,"html":"同一性运算符用于比较 weakref 所引用对象的地址。（译注：原文此处同样误写为 ref，已按本节实际介绍的 weakref 类型说明。）"},
+  {"id":14,"html":"<b>cast&lt;type&gt; 隐式类型转换运算符</b><br>\n"},
+  {"id":15,"html":"隐式类型转换运算符将弱引用转换为所引用对象类型的强引用（对象句柄）。如果 weakref 引用的对象已经销毁，则返回 null。"},
+  {"id":16,"html":"<a class=\"anchor\" id=\"doc_datatypes_weakref_addon_mthd\"></a>\n方法"},
+  {"id":17,"html":"<b>T@ get() const</b><br>\n"},
+  {"id":18,"html":"此方法与隐式类型转换运算符的作用完全相同，只是显式调用 get() 的写法更直观。 "}
+]

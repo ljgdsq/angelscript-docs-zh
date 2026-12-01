@@ -1,0 +1,42 @@
+[
+  {
+    "id": 0,
+    "html": "weakref object "
+  },
+  {
+    "id": 1,
+    "html": "<b>Path:</b> /sdk/add_on/weakref/"
+  },
+  {
+    "id": 2,
+    "html": "The <code>weakref</code> type is a template type for holding weak references to objects, i.e. the references that will not keep the referred object alive."
+  },
+  {
+    "id": 3,
+    "html": "The type is registered with <code>RegisterScriptWeakRef(asIScriptEngine*)</code>."
+  },
+  {
+    "id": 4,
+    "html": "See also"
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"el\" href=\"doc_adv_weakref.html\">Weak references</a>"
+  },
+  {
+    "id": 6,
+    "html": "<a class=\"anchor\" id=\"doc_addon_weakref_1\"></a>\nPublic C++ interface"
+  },
+  {
+    "id": 7,
+    "html": "<a class=\"anchor\" id=\"doc_addon_weakref_2\"></a>\nPublic script interface"
+  },
+  {
+    "id": 8,
+    "html": "See also"
+  },
+  {
+    "id": 9,
+    "html": "<a class=\"el\" href=\"doc_datatypes_weakref.html\">weakref in the script language</a> "
+  }
+]

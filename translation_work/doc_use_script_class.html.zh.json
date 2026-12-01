@@ -1,0 +1,74 @@
+[
+  {
+    "id": 0,
+    "html": "使用脚本类 "
+  },
+  {
+    "id": 1,
+    "html": "多个对象由同一份脚本实现控制时，使用脚本类可能比使用全局脚本函数更合适。脚本类的每个实例都可以在类中拥有自己的一组变量，而全局函数则必须依靠全局变量存储持久信息。"
+  },
+  {
+    "id": 2,
+    "html": "当然，也可以复制脚本模块，为每个对象实例准备一个模块，但这会给宿主应用程序带来很大的额外开销。脚本类没有这种开销，因为所有实例共享同一模块，从而共享相同的字节码、函数 ID 等。"
+  },
+  {
+    "id": 3,
+    "html": "<a class=\"anchor\" id=\"doc_use_script_class_1\"></a>\n实例化脚本类"
+  },
+  {
+    "id": 4,
+    "html": "实例化脚本类之前，必须确定要实例化哪个类。具体方式取决于宿主应用程序，以下提供一些建议。"
+  },
+  {
+    "id": 5,
+    "html": "如果宿主应用程序知道类名，无论是硬编码还是从配置中读取，都可以使用该类名调用模块的 <a class=\"el\" href=\"classas_i_script_module.html#a7fbc2bd888b248d2c2ee2d953b49eefc\">GetTypeIdByDecl</a>，方便地获取类类型。宿主应用程序也可以根据类的某些特征识别它，例如是否实现了预定义的<a class=\"el\" href=\"classas_i_script_engine.html#ae2d89b82561b7f9843f35693c664589f\">接口</a>。此时，可以使用 <a class=\"el\" href=\"classas_i_script_module.html#a6659eff5d1ede3e205048d467a23e325\">GetObjectTypeByIndex</a> 枚举脚本实现的类类型，再通过 <a class=\"el\" href=\"classas_i_type_info.html\">asITypeInfo</a> 接口检查类型。"
+  },
+  {
+    "id": 6,
+    "html": "如果使用<a class=\"el\" href=\"doc_addon_build.html\">脚本构建器扩展库</a>，第三种方式是通过元数据识别类。选择这种方式时，先用 <a class=\"el\" href=\"classas_i_script_module.html\">asIScriptModule</a> 枚举已声明类型，再向 <a class=\"el\" href=\"doc_addon_build.html\">CScriptBuilder</a> 查询其元数据。"
+  },
+  {
+    "id": 7,
+    "html": "确定对象类型后，调用类的工厂函数并传入必要实参，即可创建实例，例如传入指向脚本类应绑定的宿主应用程序对象的指针。可以通过查询 <a class=\"el\" href=\"classas_i_type_info.html\">asITypeInfo</a> 获取工厂函数 ID。"
+  },
+  {
+    "id": 8,
+    "html": "工厂函数<a class=\"el\" href=\"doc_call_script_func.html\">按普通全局函数的方式调用</a>，返回指向新建类实例的句柄。"
+  },
+  {
+    "id": 9,
+    "html": "<a class=\"anchor\" id=\"doc_use_script_class_2\"></a>\n调用脚本类的方法"
+  },
+  {
+    "id": 10,
+    "html": "调用脚本类方法与<a class=\"el\" href=\"doc_call_script_func.html\">调用全局函数</a>类似，只是需要从 <a class=\"el\" href=\"classas_i_type_info.html\">asITypeInfo</a> 获取函数 ID，并且除了其他函数实参，还必须设置对象指针。"
+  },
+  {
+    "id": 11,
+    "html": "<a class=\"anchor\" id=\"doc_use_script_class_3\"></a>\n接收脚本类实例"
+  },
+  {
+    "id": 12,
+    "html": "宿主应用程序要注册接收脚本类实例的函数，必须先知道其类型。但类是在脚本中声明的，因此脚本编译之前无法知道该类型。宿主应用程序可以改为向引擎注册<a class=\"el\" href=\"doc_global_interface.html\">接口</a>，再将函数注册为接收该接口的句柄。"
+  },
+  {
+    "id": 13,
+    "html": "接收接口的函数在实现时，应接受指向 <a class=\"el\" href=\"classas_i_script_object.html\">asIScriptObject</a> 的指针。"
+  },
+  {
+    "id": 14,
+    "html": "如果不想这样使用接口，可以考虑<a class=\"el\" href=\"doc_adv_var_type.html\">可变类型参数</a>或通用的<a class=\"el\" href=\"doc_addon_handle.html\">脚本句柄扩展库</a>。这些方式可以接收事先不知道类型的值和对象。"
+  },
+  {
+    "id": 15,
+    "html": "<a class=\"anchor\" id=\"doc_use_script_class_4\"></a>\n返回脚本类实例"
+  },
+  {
+    "id": 16,
+    "html": "从已注册函数返回脚本类实例，与<a class=\"el\" href=\"#doc_use_script_class_3\">接收实例</a>大体相同。注册函数时，需要使用接口，或使用通用的<a class=\"el\" href=\"doc_addon_handle.html\">脚本句柄扩展库</a>。"
+  },
+  {
+    "id": 17,
+    "html": "此函数可以按如下方式注册："
+  }
+]

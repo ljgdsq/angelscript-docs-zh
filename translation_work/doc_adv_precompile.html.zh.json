@@ -1,0 +1,66 @@
+[
+  {
+    "id": 0,
+    "html": "预编译字节码 "
+  },
+  {
+    "id": 1,
+    "html": "有时，使用预编译字节码比每次加载脚本时都重新构建更合适。例如，这可以缩短加载时间；如果通过网络传输脚本，还可以缩短大型脚本的传输时间。"
+  },
+  {
+    "id": 2,
+    "html": "要保存已经编译好的代码，应调用 <a class=\"el\" href=\"classas_i_script_module.html#ac6cd95dd97cc6abf28ab4d82257f5aeb\">SaveByteCode</a> 方法，该方法位于 <a class=\"el\" href=\"classas_i_script_module.html\">asIScriptModule</a> 接口上；调用时传入一个实现了 <a class=\"el\" href=\"classas_i_binary_stream.html\">asIBinaryStream</a> 接口的对象指针。脚本模块随后会调用该对象的 <a class=\"el\" href=\"classas_i_binary_stream.html#a57724f9cd63a625a843bf97e7704d9a7\">Write</a> 方法，向其写入全部字节码及相关数据。"
+  },
+  {
+    "id": 3,
+    "html": "加载预编译字节码时，应像编译新脚本一样先获取 <a class=\"el\" href=\"classas_i_script_module.html\">asIScriptModule</a> 实例。接下来不再依次调用 AddScriptSection 和 Build，而是调用 <a class=\"el\" href=\"classas_i_script_module.html#a8b4a222e5309c6b367f136b6d2f664ba\">LoadByteCode</a> 方法，并传入二进制流对象的指针。脚本模块随后会调用该对象的 <a class=\"el\" href=\"classas_i_binary_stream.html#a8bbd68cea1f96b42c723f9732ac19140\">Read</a> 方法，从中读取全部字节码及相关数据，以重建脚本模块。"
+  },
+  {
+    "id": 4,
+    "html": "下面是实现 <a class=\"el\" href=\"classas_i_binary_stream.html\">asIBinaryStream</a> 接口的一个非常简单的示例："
+  },
+  {
+    "id": 5,
+    "html": "另请参阅"
+  },
+  {
+    "id": 6,
+    "html": "<a class=\"el\" href=\"doc_samples_asbuild.html\">通用编译器</a>"
+  },
+  {
+    "id": 7,
+    "html": "<a class=\"anchor\" id=\"doc_adv_precompile_1\"></a>\n注意事项"
+  },
+  {
+    "id": 8,
+    "html": "编译字节码时用到的所有对象、方法、属性等，在加载预编译字节码时也必须注册；否则，加载过程会因找不到对应实体而失败。"
+  },
+  {
+    "id": 9,
+    "html": "脚本引擎不会验证预编译字节码，因此宿主应用程序有责任验证其来源是否可信。如果不验证，宿主应用程序就可能存在安全风险，因为字节码可能被人为篡改，执行本不允许的操作。"
+  },
+  {
+    "id": 10,
+    "html": "如果编译脚本代码的宿主应用程序与执行脚本的宿主应用程序相互独立，就可以用空指针注册函数和方法，无需真正实现所有函数和方法。对象属性必须使用不同的偏移量注册，以便字节码加载器能够区分它们。此外，还应将引擎属性 <a class=\"el\" href=\"angelscript_8h.html#a53c2e8a74ade77c928316396394ebe0facac241d97facce4eaf9e5b0ca40dfcf1\">asEP_INIT_GLOBAL_VARS_AFTER_BUILD</a> 通过 <a class=\"el\" href=\"classas_i_script_engine.html#a1bce4e5f573a2ca0ff55163e28f761dd\">asIScriptEngine::SetEngineProperty</a> 设为 false，防止脚本引擎在构建脚本后尝试初始化全局变量。<a class=\"el\" href=\"doc_addon_helpers.html\">辅助函数扩展库</a>提供了几个函数，可简化离线编译器的构建。"
+  },
+  {
+    "id": 11,
+    "html": "如果宿主应用程序不会从源代码编译脚本，而只加载预编译脚本，那么编译库时定义 AS_NO_COMPILER 可能有助于减小可执行文件的体积。"
+  },
+  {
+    "id": 12,
+    "html": "要减小所保存字节码的体积，可以剥离调试信息。这样就不会保存执行脚本时不需要的信息，例如脚本节名称、行号，以及局部变量的名称和类型。"
+  },
+  {
+    "id": 13,
+    "html": "如果脚本使用<a class=\"el\" href=\"doc_script_shared.html\">共享实体</a>，将这些实体声明为 <a class=\"el\" href=\"doc_script_shared.html#doc_script_shared_external\">external</a> 可以进一步减小所保存字节码的体积。为了让离线编译器能够编译包含外部共享实体的脚本，离线编译器必须先构建另一个模块，其中包含所有允许声明为 external 的共享实体。"
+  },
+  {
+    "id": 14,
+    "html": "所保存的字节码与平台无关，只有少数例外，而这些例外通常不会影响宿主应用程序开发者。例外包括：1）基本类型的大小不同（例如旧版 Mac PPC 平台上的 bool）；2）CPU 浮点数表示方式不同（即 IEEE 754 与非 IEEE 754）。指针大小（32 位与 64 位）、CPU 字节序、已注册类型的大小，以及已注册属性偏移量等差异，都会得到处理，以保证平台无关性。"
+  },
+  {
+    "id": 15,
+    "html": "不保证保存的字节码与不同版本的 AngelScript 库兼容，因此必须确保保存和加载字节码时使用相同版本的库。 "
+  }
+]

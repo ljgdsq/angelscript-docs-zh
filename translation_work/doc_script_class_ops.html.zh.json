@@ -1,0 +1,674 @@
+[
+  {
+    "id": 0,
+    "html": "运算符重载 "
+  },
+  {
+    "id": 1,
+    "html": "可以为脚本类定义运算符的具体行为。虽然大多数脚本用不到这一功能，但合理使用能让代码更易读。"
+  },
+  {
+    "id": 2,
+    "html": "这就是运算符重载，需要通过实现特定的类方法来完成。编译包含该类对象和相应运算符的表达式时，编译器会自动识别并调用这些<br>\n方法。"
+  },
+  {
+    "id": 3,
+    "html": "<a class=\"anchor\" id=\"doc_script_class_unary_ops\"></a>\n前缀一元运算符"
+  },
+  {
+    "id": 4,
+    "html": "<b>op</b>"
+  },
+  {
+    "id": 5,
+    "html": "<b>opfunc</b>"
+  },
+  {
+    "id": 6,
+    "html": "-"
+  },
+  {
+    "id": 7,
+    "html": "opNeg"
+  },
+  {
+    "id": 8,
+    "html": "~"
+  },
+  {
+    "id": 9,
+    "html": "opCom"
+  },
+  {
+    "id": 10,
+    "html": "++"
+  },
+  {
+    "id": 11,
+    "html": "opPreInc"
+  },
+  {
+    "id": 12,
+    "html": "--"
+  },
+  {
+    "id": 13,
+    "html": "opPreDec"
+  },
+  {
+    "id": 14,
+    "html": "编译表达式 <span class=\"tt\"><em>op</em> a</span> 时，编译器会将其改写为 <span class=\"tt\">a.<em>opfunc</em>()</span>，并编译改写后的形式。"
+  },
+  {
+    "id": 15,
+    "html": "<a class=\"anchor\" id=\"doc_script_class_unary2_ops\"></a>\n后缀一元运算符"
+  },
+  {
+    "id": 16,
+    "html": "<b>op</b>"
+  },
+  {
+    "id": 17,
+    "html": "<b>opfunc</b>"
+  },
+  {
+    "id": 18,
+    "html": "++"
+  },
+  {
+    "id": 19,
+    "html": "opPostInc"
+  },
+  {
+    "id": 20,
+    "html": "--"
+  },
+  {
+    "id": 21,
+    "html": "opPostDec"
+  },
+  {
+    "id": 22,
+    "html": "编译表达式 <span class=\"tt\">a <em>op</em></span> 时，编译器会将其改写为 <span class=\"tt\">a.<em>opfunc</em>()</span>，并编译改写后的形式。"
+  },
+  {
+    "id": 23,
+    "html": "<a class=\"anchor\" id=\"doc_script_class_cmp_ops\"></a>\n比较运算符"
+  },
+  {
+    "id": 24,
+    "html": "<b>op</b>"
+  },
+  {
+    "id": 25,
+    "html": "<b>opfunc</b>"
+  },
+  {
+    "id": 26,
+    "html": "=="
+  },
+  {
+    "id": 27,
+    "html": "opEquals"
+  },
+  {
+    "id": 28,
+    "html": "!="
+  },
+  {
+    "id": 29,
+    "html": "opEquals"
+  },
+  {
+    "id": 30,
+    "html": "<"
+  },
+  {
+    "id": 31,
+    "html": "opCmp"
+  },
+  {
+    "id": 32,
+    "html": "<="
+  },
+  {
+    "id": 33,
+    "html": "opCmp"
+  },
+  {
+    "id": 34,
+    "html": ">"
+  },
+  {
+    "id": 35,
+    "html": "opCmp"
+  },
+  {
+    "id": 36,
+    "html": ">="
+  },
+  {
+    "id": 37,
+    "html": "opCmp"
+  },
+  {
+    "id": 38,
+    "html": "is"
+  },
+  {
+    "id": 39,
+    "html": "opEquals"
+  },
+  {
+    "id": 40,
+    "html": "!is"
+  },
+  {
+    "id": 41,
+    "html": "opEquals"
+  },
+  {
+    "id": 42,
+    "html": "对于表达式 <span class=\"tt\">a == b</span>，编译器会考虑 <span class=\"tt\">a.opEquals(b)</span> 和 <span class=\"tt\">b.opEquals(a)</span> 两种写法，并选择匹配程度更高的一种。<span class=\"tt\">!=</span> 的处理相同，只是会将结果取反。opEquals 必须返回 <span class=\"tt\">bool</span>，编译器才会将它纳入候选。"
+  },
+  {
+    "id": 43,
+    "html": "对于大小比较，编译器会考虑 <span class=\"tt\">a.opCmp(b) <em>op</em> 0</span> 和 <span class=\"tt\">0 <em>op</em> b.opCmp(a)</span> 两种写法，并选择最佳匹配。opCmp 必须返回 <span class=\"tt\">int</span>，编译器才会将它纳入候选。如果传入的对象大于当前对象，应返回负值；两者相等时应返回 0。"
+  },
+  {
+    "id": 44,
+    "html": "比较是否相等时，如果没有 opEquals，编译器会改用 opCmp。因此，只要实现了 opCmp，通常就不必再实现 opEquals，除非希望针对相等性比较进行优化。"
+  },
+  {
+    "id": 45,
+    "html": "同一性运算符 <span class=\"tt\">is</span> 要求 opEquals 接受句柄 <span class=\"tt\">@</span>。这样才能比较对象地址，区分“同一个对象”和“值相同的两个不同对象”。"
+  },
+  {
+    "id": 46,
+    "html": "<a class=\"anchor\" id=\"doc_script_class_assign_ops\"></a>\n赋值运算符"
+  },
+  {
+    "id": 47,
+    "html": "<b>op</b>"
+  },
+  {
+    "id": 48,
+    "html": "<b>opfunc</b>"
+  },
+  {
+    "id": 49,
+    "html": "="
+  },
+  {
+    "id": 50,
+    "html": "opAssign"
+  },
+  {
+    "id": 51,
+    "html": "+="
+  },
+  {
+    "id": 52,
+    "html": "opAddAssign"
+  },
+  {
+    "id": 53,
+    "html": "-="
+  },
+  {
+    "id": 54,
+    "html": "opSubAssign"
+  },
+  {
+    "id": 55,
+    "html": "*="
+  },
+  {
+    "id": 56,
+    "html": "opMulAssign"
+  },
+  {
+    "id": 57,
+    "html": "/="
+  },
+  {
+    "id": 58,
+    "html": "opDivAssign"
+  },
+  {
+    "id": 59,
+    "html": "%="
+  },
+  {
+    "id": 60,
+    "html": "opModAssign"
+  },
+  {
+    "id": 61,
+    "html": "**="
+  },
+  {
+    "id": 62,
+    "html": "opPowAssign"
+  },
+  {
+    "id": 63,
+    "html": "&="
+  },
+  {
+    "id": 64,
+    "html": "opAndAssign"
+  },
+  {
+    "id": 65,
+    "html": "|="
+  },
+  {
+    "id": 66,
+    "html": "opOrAssign"
+  },
+  {
+    "id": 67,
+    "html": "^="
+  },
+  {
+    "id": 68,
+    "html": "opXorAssign"
+  },
+  {
+    "id": 69,
+    "html": "<<="
+  },
+  {
+    "id": 70,
+    "html": "opShlAssign"
+  },
+  {
+    "id": 71,
+    "html": ">>="
+  },
+  {
+    "id": 72,
+    "html": "opShrAssign"
+  },
+  {
+    "id": 73,
+    "html": ">>>="
+  },
+  {
+    "id": 74,
+    "html": "opUShrAssign"
+  },
+  {
+    "id": 75,
+    "html": "赋值表达式 <span class=\"tt\">a <em>op</em> b</span> 会转换为 <span class=\"tt\">a.<em>opfunc</em>(b)</span>，再选择最匹配的方法。例如，赋值运算符可以这样实现："
+  },
+  {
+    "id": 76,
+    "html": "<a class=\"anchor\" id=\"doc_script_class_assign_ops_auto\"></a>\n自动生成的赋值运算符"
+  },
+  {
+    "id": 77,
+    "html": "如果没有显式声明接受单个参数的 opAssign 方法，编译器会自动生成一个，用来复制同类型实例的内容。自动生成的方法会逐个复制成员。"
+  },
+  {
+    "id": 78,
+    "html": "如果不需要自动生成的 opAssign，可以显式将它标记为 deleted。"
+  },
+  {
+    "id": 79,
+    "html": "<a class=\"anchor\" id=\"doc_script_class_binary_ops\"></a>\n二元运算符"
+  },
+  {
+    "id": 80,
+    "html": "<b>op</b>"
+  },
+  {
+    "id": 81,
+    "html": "<b>opfunc</b>"
+  },
+  {
+    "id": 82,
+    "html": "<b>opfunc_r</b>"
+  },
+  {
+    "id": 83,
+    "html": "+"
+  },
+  {
+    "id": 84,
+    "html": "opAdd"
+  },
+  {
+    "id": 85,
+    "html": "opAdd_r"
+  },
+  {
+    "id": 86,
+    "html": "-"
+  },
+  {
+    "id": 87,
+    "html": "opSub"
+  },
+  {
+    "id": 88,
+    "html": "opSub_r"
+  },
+  {
+    "id": 89,
+    "html": "*"
+  },
+  {
+    "id": 90,
+    "html": "opMul"
+  },
+  {
+    "id": 91,
+    "html": "opMul_r"
+  },
+  {
+    "id": 92,
+    "html": "/"
+  },
+  {
+    "id": 93,
+    "html": "opDiv"
+  },
+  {
+    "id": 94,
+    "html": "opDiv_r"
+  },
+  {
+    "id": 95,
+    "html": "%"
+  },
+  {
+    "id": 96,
+    "html": "opMod"
+  },
+  {
+    "id": 97,
+    "html": "opMod_r"
+  },
+  {
+    "id": 98,
+    "html": "**"
+  },
+  {
+    "id": 99,
+    "html": "opPow"
+  },
+  {
+    "id": 100,
+    "html": "opPow_r"
+  },
+  {
+    "id": 101,
+    "html": "&"
+  },
+  {
+    "id": 102,
+    "html": "opAnd"
+  },
+  {
+    "id": 103,
+    "html": "opAnd_r"
+  },
+  {
+    "id": 104,
+    "html": "|"
+  },
+  {
+    "id": 105,
+    "html": "opOr"
+  },
+  {
+    "id": 106,
+    "html": "opOr_r"
+  },
+  {
+    "id": 107,
+    "html": "^"
+  },
+  {
+    "id": 108,
+    "html": "opXor"
+  },
+  {
+    "id": 109,
+    "html": "opXor_r"
+  },
+  {
+    "id": 110,
+    "html": "<<"
+  },
+  {
+    "id": 111,
+    "html": "opShl"
+  },
+  {
+    "id": 112,
+    "html": "opShl_r"
+  },
+  {
+    "id": 113,
+    "html": ">>"
+  },
+  {
+    "id": 114,
+    "html": "opShr"
+  },
+  {
+    "id": 115,
+    "html": "opShr_r"
+  },
+  {
+    "id": 116,
+    "html": ">>>"
+  },
+  {
+    "id": 117,
+    "html": "opUShr"
+  },
+  {
+    "id": 118,
+    "html": "opUShr_r"
+  },
+  {
+    "id": 119,
+    "html": "对于二元表达式 <span class=\"tt\">a <em>op</em> b</span>，编译器会考虑 <span class=\"tt\">a.<em>opfunc</em>(b)</span> 和 <span class=\"tt\">b.<em>opfunc_r</em>(a)</span> 两种写法，并选择最佳匹配。"
+  },
+  {
+    "id": 120,
+    "html": "<a class=\"anchor\" id=\"doc_script_class_index_op\"></a>\n索引运算符"
+  },
+  {
+    "id": 121,
+    "html": "<b>op</b>"
+  },
+  {
+    "id": 122,
+    "html": "<b>opfunc</b>"
+  },
+  {
+    "id": 123,
+    "html": "[]"
+  },
+  {
+    "id": 124,
+    "html": "opIndex"
+  },
+  {
+    "id": 125,
+    "html": "编译表达式 <span class=\"tt\">a[i]</span> 时，会将它转换为 <span class=\"tt\">a.opIndex(i)</span> 进行编译。方括号中也可以传入多个实参。"
+  },
+  {
+    "id": 126,
+    "html": "索引运算符也可以用类似<a class=\"el\" href=\"doc_script_class_prop.html\">属性访问器</a>的方式实现。此时，读取方法应命名为 <span class=\"tt\">get_opIndex</span>，接受一个索引参数；写入方法应命名为 <span class=\"tt\">set_opIndex</span>，接受索引和新值两个参数，索引在前，新值在后。"
+  },
+  {
+    "id": 127,
+    "html": "当表达式 <span class=\"tt\">a[i]</span> 用于获取值时，编译器会将其改写为 <span class=\"tt\">a.get_opIndex(i)</span>；用于设置值时，则改写为 <span class=\"tt\">a.set_opIndex(i, expr)</span>。"
+  },
+  {
+    "id": 128,
+    "html": "<a class=\"anchor\" id=\"doc_script_class_call\"></a>\n函数调用运算符（仿函数）"
+  },
+  {
+    "id": 129,
+    "html": "<b>op</b>"
+  },
+  {
+    "id": 130,
+    "html": "<b>opfunc</b>"
+  },
+  {
+    "id": 131,
+    "html": "()"
+  },
+  {
+    "id": 132,
+    "html": "opCall"
+  },
+  {
+    "id": 133,
+    "html": "编译表达式 <span class=\"tt\">expr(arglist)</span> 时，如果 expr 的结果是对象，编译器就会将其转换为 <span class=\"tt\">expr.opCall(arglist)</span> 进行编译。"
+  },
+  {
+    "id": 134,
+    "html": "<a class=\"anchor\" id=\"doc_script_class_conv\"></a>\n类型转换运算符"
+  },
+  {
+    "id": 135,
+    "html": "<b>op</b>"
+  },
+  {
+    "id": 136,
+    "html": "<b>opfunc</b>"
+  },
+  {
+    "id": 137,
+    "html": "<em>type</em>(<em>expr</em>)"
+  },
+  {
+    "id": 138,
+    "html": "<em>构造函数</em>, opConv, opImplConv"
+  },
+  {
+    "id": 139,
+    "html": "cast<<em>type</em>&gt;(<em>expr</em>)"
+  },
+  {
+    "id": 140,
+    "html": "opCast, opImplCast"
+  },
+  {
+    "id": 141,
+    "html": "编译 <span class=\"tt\">type(expr)</span> 时，如果 type 没有能接收该表达式类型的<a class=\"el\" href=\"doc_script_class_construct.html\">转换构造函数</a>，编译器会尝试调用 <span class=\"tt\">expr.opConv()</span>，并选择返回所需类型的重载。"
+  },
+  {
+    "id": 142,
+    "html": "进行隐式转换时，编译器会先在目标类型中查找能接收该实参、且未标记为 explicit 的转换构造函数。如果找不到，再尝试调用源类型中返回目标类型的 opImplConv。"
+  },
+  {
+    "id": 143,
+    "html": "这些方法只应用于值转换，不应用于引用类型转换。也就是说，它们应创建并返回一个目标类型的新实例。"
+  },
+  {
+    "id": 144,
+    "html": "注意"
+  },
+  {
+    "id": 145,
+    "html": "在编译条件中的布尔表达式时，即使引用类型实现了 <span class=\"tt\">bool opImplConv</span>，编译器也不会使用它。否则便无法明确判断：要检查的是句柄本身，还是它指向的对象。"
+  },
+  {
+    "id": 146,
+    "html": "如果只想转换引用类型，也就是获得指向同一对象的另一种类型的句柄，应改为实现 opCast。编译器会尝试将 <span class=\"tt\">cast&lt;type&gt;(expr)</span> 转换为 <span class=\"tt\">expr.opCast()</span>，再选择返回所需类型句柄的重载。如果允许编译器隐式完成这种引用转换，则可以实现 opImplCast。"
+  },
+  {
+    "id": 147,
+    "html": "例如，想扩展某个类型的功能，又不直接<a class=\"el\" href=\"doc_script_class_inheritance.html\">继承</a>它时，opCast/opImplCast 重载就很有用。"
+  },
+  {
+    "id": 148,
+    "html": "另请参阅"
+  },
+  {
+    "id": 149,
+    "html": "<a class=\"el\" href=\"doc_expressions.html#conversion\">类型转换</a>、<a class=\"el\" href=\"doc_adv_inheritappclass.html\">继承应用程序注册的类</a>"
+  },
+  {
+    "id": 150,
+    "html": "<a class=\"anchor\" id=\"doc_script_class_foreach_ops\"></a>\nforeach 循环运算符"
+  },
+  {
+    "id": 151,
+    "html": "<b>op</b>"
+  },
+  {
+    "id": 152,
+    "html": "<b>opfunc</b>"
+  },
+  {
+    "id": 153,
+    "html": "<em>开始 foreach</em>"
+  },
+  {
+    "id": 154,
+    "html": "opForBegin"
+  },
+  {
+    "id": 155,
+    "html": "<em>结束 foreach</em>"
+  },
+  {
+    "id": 156,
+    "html": "opForEnd"
+  },
+  {
+    "id": 157,
+    "html": "<em>下一次 foreach 迭代</em>"
+  },
+  {
+    "id": 158,
+    "html": "opForNext"
+  },
+  {
+    "id": 159,
+    "html": "<em>foreach 值</em>"
+  },
+  {
+    "id": 160,
+    "html": "opForValue, opForValue0, opForValue1, opForValue2..."
+  },
+  {
+    "id": 161,
+    "html": "编译 <code>foreach</code> 循环时，编译器需要调用容器类型提供的一组方法。"
+  },
+  {
+    "id": 162,
+    "html": "上述代码的编译效果等同于以下写法："
+  },
+  {
+    "id": 163,
+    "html": "如果类型支持句柄，编译器会使用句柄赋值；否则使用值赋值。"
+  },
+  {
+    "id": 164,
+    "html": "<code>opForBegin</code> 返回的迭代器可以只是用作索引的整数；如果遍历过程需要更复杂的状态管理，也可以使用专门的迭代器类。"
+  },
+  {
+    "id": 165,
+    "html": "如果每次迭代只提供一个值，可以使用 <code>opForValue</code>；如果每次迭代要提供多个值，则必须分别使用带编号的 <code>opForValue#</code> 运算符。"
+  },
+  {
+    "id": 166,
+    "html": "另请参阅"
+  },
+  {
+    "id": 167,
+    "html": "<a class=\"el\" href=\"doc_script_statements.html#while\">循环：while / do-while / for / foreach</a> "
+  }
+]

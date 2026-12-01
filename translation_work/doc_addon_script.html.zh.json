@@ -1,0 +1,58 @@
+[
+  {
+    "id": 0,
+    "html": "脚本扩展 "
+  },
+  {
+    "id": 1,
+    "html": "<a class=\"el\" href=\"doc_addon_std_string.html\">string 对象</a>"
+  },
+  {
+    "id": 2,
+    "html": "<a class=\"el\" href=\"doc_addon_array.html\">array 模板对象</a>"
+  },
+  {
+    "id": 3,
+    "html": "<a class=\"el\" href=\"doc_addon_any.html\">any 对象</a>"
+  },
+  {
+    "id": 4,
+    "html": "<a class=\"el\" href=\"doc_addon_handle.html\">ref 对象</a>"
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"el\" href=\"doc_addon_weakref.html\">weakref 对象</a>"
+  },
+  {
+    "id": 6,
+    "html": "<a class=\"el\" href=\"doc_addon_dict.html\">dictionary 对象</a>"
+  },
+  {
+    "id": 7,
+    "html": "<a class=\"el\" href=\"doc_addon_file.html\">file 对象</a>"
+  },
+  {
+    "id": 8,
+    "html": "<a class=\"el\" href=\"doc_addon_filesystem.html\">filesystem 对象</a>"
+  },
+  {
+    "id": 9,
+    "html": "<a class=\"el\" href=\"doc_addon_math.html\">数学函数</a>"
+  },
+  {
+    "id": 10,
+    "html": "<a class=\"el\" href=\"doc_addon_grid.html\">grid 模板对象</a>"
+  },
+  {
+    "id": 11,
+    "html": "<a class=\"el\" href=\"doc_addon_datetime.html\">datetime 对象</a>"
+  },
+  {
+    "id": 12,
+    "html": "<a class=\"el\" href=\"doc_addon_socket.html\">socket 对象</a>"
+  },
+  {
+    "id": 13,
+    "html": "<a class=\"el\" href=\"doc_addon_helpers_try.html\">异常处理例程</a> "
+  }
+]

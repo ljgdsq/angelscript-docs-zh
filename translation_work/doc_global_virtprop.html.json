@@ -1,0 +1,18 @@
+[
+  {
+    "id": 0,
+    "html": "Virtual properties "
+  },
+  {
+    "id": 1,
+    "html": "Virtual properties is a property with special behaviour for reading and writing to it. These can be declared globally, but are most usually found as members of classes."
+  },
+  {
+    "id": 2,
+    "html": "See also"
+  },
+  {
+    "id": 3,
+    "html": "<a class=\"el\" href=\"doc_script_class_prop.html\">Property accessors</a> "
+  }
+]

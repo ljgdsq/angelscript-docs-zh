@@ -1,0 +1,130 @@
+[
+  {
+    "id": 0,
+    "html": "性能调优 "
+  },
+  {
+    "id": 1,
+    "html": "以下建议可以帮助你充分发挥 AngelScript 的性能。"
+  },
+  {
+    "id": 2,
+    "html": "<a class=\"anchor\" id=\"doc_finetuning_1\"></a>\n缓存函数和类型"
+  },
+  {
+    "id": 3,
+    "html": "根据函数声明或名称进行查找相当耗时，因此对于每个将被调用的函数，应当最多只查找一次。对于将要使用的类型也是如此。"
+  },
+  {
+    "id": 4,
+    "html": "此外，只要可能，就应尽量直接使用 <a class=\"el\" href=\"classas_i_script_function.html\">asIScriptFunction</a> 或 <a class=\"el\" href=\"classas_i_type_info.html\">asITypeInfo</a> 指针，而不是 ID。这样可以避免引擎再将<br>\n ID 转换为实际对象。"
+  },
+  {
+    "id": 5,
+    "html": "可以利用引擎各个接口提供的用户数据来保存缓存信息。例如，将包含常用类方法的结构作为<a class=\"el\" href=\"classas_i_type_info.html#a444104ea5c96540bc700d6f5c8b97d34\">用户数据</a>存储在 <a class=\"el\" href=\"classas_i_type_info.html\">asITypeInfo</a> 接口中。这样，需要调用这些函数时就能快速访问它们。"
+  },
+  {
+    "id": 6,
+    "html": "<a class=\"anchor\" id=\"doc_finetuning_2\"></a>\n复用上下文对象"
+  },
+  {
+    "id": 7,
+    "html": "上下文对象是一个重量级对象，应避免每次调用都分配新实例。该对象在设计上就支持重复用于多次调用。"
+  },
+  {
+    "id": 8,
+    "html": "<a class=\"anchor\" id=\"doc_finetuning_2_1\"></a>\n上下文池"
+  },
+  {
+    "id": 9,
+    "html": "理想情况下，宿主应用程序应维护一个简单的上下文对象内存池；只有池中没有空闲对象时，才分配新对象。"
+  },
+  {
+    "id": 10,
+    "html": "通过使用引擎的<a class=\"el\" href=\"classas_i_script_engine.html#ae5ba9fe99b72c60392cdaeef164f2c65\">上下文回调</a>，引擎的内部调用和扩展库也可以自动使用这个上下文池。"
+  },
+  {
+    "id": 11,
+    "html": "需要从池中获取上下文的代码应使用 <a class=\"el\" href=\"classas_i_script_engine.html#a14fcb46b5193d8fd43680a5513d60200\">RequestContext</a> 和 <a class=\"el\" href=\"classas_i_script_engine.html#a22e42bf32902cbd6885731a6beeaca20\">ReturnContext</a> 方法，而不是 <a class=\"el\" href=\"classas_i_script_engine.html#a8ebacaa7ef2978245cee86224c905405\">CreateContext</a> 方法。"
+  },
+  {
+    "id": 12,
+    "html": "下面是上下文池的一个简单实现。"
+  },
+  {
+    "id": 13,
+    "html": "<a class=\"anchor\" id=\"doc_finetuning_2_2\"></a>\n嵌套调用"
+  },
+  {
+    "id": 14,
+    "html": "复用上下文的另一种方式是使用嵌套调用。"
+  },
+  {
+    "id": 15,
+    "html": "当脚本调用的宿主应用程序注册函数需要执行另一个脚本时，可以复用已经活动的上下文来进行嵌套调用。这样，就无需为这次调用从池中查找可用上下文，也无需分配新上下文。"
+  },
+  {
+    "id": 16,
+    "html": "<a class=\"anchor\" id=\"doc_finetuning_3\"></a>\n编译脚本时不生成行提示指令"
+  },
+  {
+    "id": 17,
+    "html": "通常，字节码中每两条脚本语句之间都会插入行提示指令。虚拟机允许在这些位置挂起执行，行回调也在这些位置触发。"
+  },
+  {
+    "id": 18,
+    "html": "如果不需要每执行一条脚本语句就接收一次回调，可以在编译时不生成行提示指令，以获得少量性能提升。"
+  },
+  {
+    "id": 19,
+    "html": "行回调仍然有效，并且保证脚本中的每次循环和每次函数调用至少触发一次，使宿主应用程序能够中断无限循环或无限递归调用。"
+  },
+  {
+    "id": 20,
+    "html": "<a class=\"anchor\" id=\"doc_finetuning_4\"></a>\n禁用线程安全机制"
+  },
+  {
+    "id": 21,
+    "html": "如果宿主应用程序只通过一个线程调用脚本引擎，那么编译库时禁用线程安全机制，可能有助于获得少量性能提升。"
+  },
+  {
+    "id": 22,
+    "html": "为此，在编译库时，在 as_config.h 头文件或项目设置中定义 AS_NO_THREADS 标志。"
+  },
+  {
+    "id": 23,
+    "html": "<a class=\"anchor\" id=\"doc_finetuning_5\"></a>\n关闭自动垃圾回收"
+  },
+  {
+    "id": 24,
+    "html": "虽然垃圾回收对长时间运行的宿主应用程序十分重要，但有时也可以关闭自动垃圾回收，改为以可控的方式手动运行垃圾回收器。垃圾回收器采用增量方式，因此运行时不应造成长时间停顿，但仍会消耗 CPU 时间，而其他任务可能需要这些时间。"
+  },
+  {
+    "id": 25,
+    "html": "要关闭自动垃圾回收，将引擎属性 <a class=\"el\" href=\"angelscript_8h.html#a53c2e8a74ade77c928316396394ebe0fa9b5d1d8ff5143a6a77dfd18143d87c7d\">asEP_AUTO_GARBAGE_COLLECT</a> 设为 false。"
+  },
+  {
+    "id": 26,
+    "html": "另请参阅"
+  },
+  {
+    "id": 27,
+    "html": "<a class=\"el\" href=\"doc_gc.html\">垃圾回收</a>"
+  },
+  {
+    "id": 28,
+    "html": "<a class=\"anchor\" id=\"doc_finetuning_6\"></a>\n比较原生调用约定与通用调用约定"
+  },
+  {
+    "id": 29,
+    "html": "对于调用频率特别高的函数，可以考虑比较使用原生调用约定与通用调用约定进行绑定时的性能。不能一概而论地说哪一种总是更快，因为结果会随函数签名和平台 ABI 的复杂程度而变化。"
+  },
+  {
+    "id": 30,
+    "html": "另请参阅"
+  },
+  {
+    "id": 31,
+    "html": "<a class=\"el\" href=\"doc_generic.html\">通用调用约定</a>、<a class=\"el\" href=\"doc_register_func.html#doc_register_func_2\">调用约定</a> "
+  }
+]

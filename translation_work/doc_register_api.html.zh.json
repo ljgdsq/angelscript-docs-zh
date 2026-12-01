@@ -1,0 +1,38 @@
+[
+  {
+    "id": 0,
+    "html": "可注册的内容 "
+  },
+  {
+    "id": 1,
+    "html": "AngelScript 要求宿主应用程序开发者注册接口，脚本通过这些接口与自身之外的内容交互。"
+  },
+  {
+    "id": 2,
+    "html": "可以注册供脚本直接使用的<a class=\"el\" href=\"doc_register_func.html\">全局函数</a>和<a class=\"el\" href=\"doc_register_prop.html\">全局属性</a>。"
+  },
+  {
+    "id": 3,
+    "html": "对于更复杂的脚本，可以注册新的<a class=\"el\" href=\"doc_register_type.html\">对象类型</a>，补充内置数据类型。"
+  },
+  {
+    "id": 4,
+    "html": "AngelScript 没有<a class=\"el\" href=\"doc_strings.html\">内置字符串类型</a>，因为 C++ 中并不存在公认统一的字符串类型标准。AngelScript 允许宿主应用程序注册自己选用的字符串类型，以及供脚本引擎实例化字符串的<a class=\"el\" href=\"classas_i_script_engine.html#ac6598c07c36652b0270b4c2d61db1f01\">字符串工厂</a>。"
+  },
+  {
+    "id": 5,
+    "html": "同样，也没有默认的<a class=\"el\" href=\"doc_arrays.html\">内置数组类型</a>，因为多数开发者可能也希望使用自己的数组实现。数组类型先注册为<a class=\"el\" href=\"doc_adv_template.html\">模板</a>，再设为<a class=\"el\" href=\"classas_i_script_engine.html#ac9451feece1297eba8d1649036039e82\">默认数组类型</a>。对于不想自行实现数组类型的开发者，AngelScript 提供了标准的<a class=\"el\" href=\"doc_addon_array.html\">数组扩展库</a>。"
+  },
+  {
+    "id": 6,
+    "html": "如果要确保脚本类实现特定的一组类方法，可以注册<a class=\"el\" href=\"classas_i_script_engine.html#ae2d89b82561b7f9843f35693c664589f\">类接口</a>。在宿主应用程序中使用脚本类时，接口可以简化操作，但并非必需，因为即使没有接口，宿主应用程序也能方便地枚举可用的方法和属性。"
+  },
+  {
+    "id": 7,
+    "html": "如果希望脚本向宿主应用程序传递函数指针，例如用于实现回调例程，可以注册<a class=\"el\" href=\"classas_i_script_engine.html#a03c1a2cc23ae4b742c927f3472a1a4f7\">函数类型定义</a>。"
+  },
+  {
+    "id": 8,
+    "html": "还可以注册<a class=\"el\" href=\"classas_i_script_engine.html#a601baf4ce8e273b7946d371a28b0eaa5\">枚举类型</a>和 <a class=\"el\" href=\"classas_i_script_engine.html#addb24466769dc52be96c7e37d5305245\">typedef</a>，提高脚本的可读性。 "
+  }
+]

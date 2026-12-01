@@ -1,0 +1,30 @@
+[
+  {
+    "id": 0,
+    "html": "Function handles "
+  },
+  {
+    "id": 1,
+    "html": "A function handle is a data type that can be dynamically set to point to a global function that has a matching function signature as that defined by the variable declaration. Function handles are commonly used for callbacks, i.e. where a piece of code must be able to call back to some code based on some conditions, but the code that needs to be called is not known at compile time."
+  },
+  {
+    "id": 2,
+    "html": "To use function handles it is first necessary to <a class=\"el\" href=\"doc_global_funcdef.html\">define the function signature</a> that will be used at the global scope or as a member of a class. Once that is done the variables can be declared using that definition."
+  },
+  {
+    "id": 3,
+    "html": "Here's an example that shows the syntax for using function handles"
+  },
+  {
+    "id": 4,
+    "html": "<a class=\"anchor\" id=\"doc_datatypes_delegate\"></a>\nDelegates"
+  },
+  {
+    "id": 5,
+    "html": "It is also possible to take function handles to class methods, but in this case the class method must be bound to the object instance that will be used for the call. To do this binding is called creating a delegate, and is done by performing a construct call for the declared function definition passing the class method as the argument."
+  },
+  {
+    "id": 6,
+    "html": "If a delegate is instantiated for a global function no new object is actually created, instead the actual function will be used as the delegate."
+  }
+]

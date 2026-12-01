@@ -1,0 +1,46 @@
+[
+  {
+    "id": 0,
+    "html": "dictionary 对象 "
+  },
+  {
+    "id": 1,
+    "html": "<b>路径：</b> /sdk/add_on/scriptdictionary/"
+  },
+  {
+    "id": 2,
+    "html": "dictionary 对象将字符串键映射到其他类型的值或对象。"
+  },
+  {
+    "id": 3,
+    "html": "使用 <code>RegisterScriptDictionary(asIScriptEngine*)</code> 注册。"
+  },
+  {
+    "id": 4,
+    "html": "编译此扩展库时定义预处理宏 AS_USE_STLNAMES=1，可让功能对应的方法沿用 C++ STL 的命名。虽然此扩展库没有实现 STL 的全部方法，但常用方法大多已有对应实现，采用相同名称有助于在脚本与 C++ 之间移植代码。"
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"anchor\" id=\"doc_addon_dict_1\"></a>\n公共 C++ 接口"
+  },
+  {
+    "id": 6,
+    "html": "<a class=\"anchor\" id=\"doc_addon_dict_2\"></a>\n公共脚本接口"
+  },
+  {
+    "id": 7,
+    "html": "另请参阅"
+  },
+  {
+    "id": 8,
+    "html": "<a class=\"el\" href=\"doc_datatypes_dictionary.html\">脚本语言中的字典</a>"
+  },
+  {
+    "id": 9,
+    "html": "<a class=\"anchor\" id=\"doc_addon_dict_3\"></a>\nC++ 用法示例"
+  },
+  {
+    "id": 10,
+    "html": "下面给出了遍历字典条目的代码框架。为简洁起见，代码未展示如何解读条目中的值；有关这方面的更多信息，请参阅 <a class=\"el\" href=\"angelscript_8h.html#ae8c3a67a97321be53181e9ed396ad83a\">asETypeIdFlags</a> 和 <a class=\"el\" href=\"classas_i_script_engine.html#ae56ca78714742d3b21c775c93c91aba3\">asIScriptEngine::GetTypeInfoById</a>。"
+  }
+]

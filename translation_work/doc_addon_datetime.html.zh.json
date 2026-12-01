@@ -1,0 +1,42 @@
+[
+  {
+    "id": 0,
+    "html": "datetime 对象 "
+  },
+  {
+    "id": 1,
+    "html": "<b>路径：</b> /sdk/add_on/datetime/"
+  },
+  {
+    "id": 2,
+    "html": "<code>CDateTime</code> 类使脚本能够获取系统日期和时间。"
+  },
+  {
+    "id": 3,
+    "html": "使用 <code>RegisterScriptDateTime(asIScriptEngine*)</code> 函数注册此类型。"
+  },
+  {
+    "id": 4,
+    "html": "注意"
+  },
+  {
+    "id": 5,
+    "html": "此类需要 C++11 或更高版本才能编译。"
+  },
+  {
+    "id": 6,
+    "html": "<a class=\"anchor\" id=\"doc_addon_datetime_1\"></a>\n公共 C++ 接口"
+  },
+  {
+    "id": 7,
+    "html": "<a class=\"anchor\" id=\"doc_addon_datetime_2\"></a>\n公共脚本接口"
+  },
+  {
+    "id": 8,
+    "html": "另请参阅"
+  },
+  {
+    "id": 9,
+    "html": "<a class=\"el\" href=\"doc_script_stdlib_datetime.html\">脚本语言中的 datetime</a> "
+  }
+]

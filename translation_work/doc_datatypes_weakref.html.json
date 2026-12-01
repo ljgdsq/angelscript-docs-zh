@@ -1,0 +1,78 @@
+[
+  {
+    "id": 0,
+    "html": "weakref "
+  },
+  {
+    "id": 1,
+    "html": "Note"
+  },
+  {
+    "id": 2,
+    "html": "<code>weakref</code> is only available in the scripts if the application <a class=\"el\" href=\"doc_addon_weakref.html\">registers the support for it</a>."
+  },
+  {
+    "id": 3,
+    "html": "An object handle will keep the object it refers to alive as long as the handle itself exists. A <code>weakref</code> object can be used in place of the handle where the reference to the object is needed but the object shouldn't be kept alive."
+  },
+  {
+    "id": 4,
+    "html": "<a class=\"anchor\" id=\"doc_datatypes_weakref_addon\"></a>\nSupporting weakref object"
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"anchor\" id=\"doc_datatypes_weakref_addon_construct\"></a>\nConstructors"
+  },
+  {
+    "id": 6,
+    "html": "<b>weakref&lt;T&gt;</b>()<br>\n <b>weakref&lt;T&gt;</b>(T@) explicit<br>\n <b>const_weakref&lt;T&gt;</b>()<br>\n <b>const_weakref&lt;T&gt;</b>(const T@) explicit<br>\n"
+  },
+  {
+    "id": 7,
+    "html": "<a class=\"anchor\" id=\"doc_datatypes_weakref_addon_ops\"></a>\nOperators"
+  },
+  {
+    "id": 8,
+    "html": "<b>@= handle assignment</b><br>\n"
+  },
+  {
+    "id": 9,
+    "html": "The handle assignment operator is used to set the object that the referred to by the ref type."
+  },
+  {
+    "id": 10,
+    "html": "<b>= value assignment</b><br>\n"
+  },
+  {
+    "id": 11,
+    "html": "The value assignment operator is used when one weakref object is copied to another."
+  },
+  {
+    "id": 12,
+    "html": "<b>is, !is identity operator</b><br>\n"
+  },
+  {
+    "id": 13,
+    "html": "The identity operators are used to compare the address of the object referred to by the ref type."
+  },
+  {
+    "id": 14,
+    "html": "<b>cast&lt;type&gt; implicit cast operator</b><br>\n"
+  },
+  {
+    "id": 15,
+    "html": "The implicit cast operator is used to cast the weak ref type to strong reference of the type. If the object referred to by the weakref is already dead this operator will return null."
+  },
+  {
+    "id": 16,
+    "html": "<a class=\"anchor\" id=\"doc_datatypes_weakref_addon_mthd\"></a>\nMethods"
+  },
+  {
+    "id": 17,
+    "html": "<b>T@ get() const</b><br>\n"
+  },
+  {
+    "id": 18,
+    "html": "This does the exact same thing as the implicit cast operator. It is just a more explicit way of writing it. "
+  }
+]

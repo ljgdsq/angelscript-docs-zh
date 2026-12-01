@@ -1,0 +1,22 @@
+[
+  {
+    "id": 0,
+    "html": "Template functions "
+  },
+  {
+    "id": 1,
+    "html": "Template functions can be implemented with the <a class=\"el\" href=\"doc_generic.html\">generic calling convention</a> and registered with the engine either as <a class=\"el\" href=\"classas_i_script_engine.html#a2f84b9b51733f22c68b8448b02c2f1c7\">global functions</a> or as <a class=\"el\" href=\"classas_i_script_engine.html#ad74043be9cc30f105c62f482ca720574\">class methods</a>."
+  },
+  {
+    "id": 2,
+    "html": "Once the template function is called, the function can determine the type of the arguments using the <a class=\"el\" href=\"classas_i_script_generic.html#a2bdce6872b371355665e932a962548cb\">asIScriptGeneric::GetArgTypeId</a>, or alternatively with <a class=\"el\" href=\"classas_i_script_function.html#a3b5e880849d1dd008acad8e708cbb54e\">asIScriptFunction::GetSubTypeId</a>."
+  },
+  {
+    "id": 3,
+    "html": "Note"
+  },
+  {
+    "id": 4,
+    "html": "Template functions do not yet support template specializations, so it is not possible to use ordinary functions that have the same function signature. "
+  }
+]

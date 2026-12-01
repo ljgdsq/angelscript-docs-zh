@@ -1,0 +1,54 @@
+[
+  {
+    "id": 0,
+    "html": "注册对象属性 "
+  },
+  {
+    "id": 1,
+    "html": "可以使用 <a class=\"el\" href=\"classas_i_script_engine.html#a0aa35bf824180fe6aed685b40f0e8c34\">RegisterObjectProperty</a> 注册类成员变量，使脚本无须调用任何方法即可直接访问它们。"
+  },
+  {
+    "id": 2,
+    "html": "如果类成员是间接存储的，即类保存着指向堆上成员的指针，则可以在注册属性时使用 &，告诉脚本引擎必须解引用才能访问该成员。"
+  },
+  {
+    "id": 3,
+    "html": "当然，宿主应用程序必须确保在脚本可能访问该成员的整个期间，指针都有效。"
+  },
+  {
+    "id": 4,
+    "html": "请注意，C++ 无法取得声明为引用的类成员本身的地址，因为此时 & 运算符给出的是该成员所引用对象的地址。因此，不能使用 asOFFSET 确定引用成员的偏移量。可以改为相对于相邻成员手动计算偏移量，但务必核实字节对齐以及编译器可能添加的填充。"
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"anchor\" id=\"doc_reg_objprop_composite\"></a>\n组合成员"
+  },
+  {
+    "id": 6,
+    "html": "如果要注册的宿主应用程序类采用组合方式，可以像这样注册组合成员的属性："
+  },
+  {
+    "id": 7,
+    "html": "最后一个参数表示访问组合成员的属性时是否需要解引用指针。如果组合成员直接内嵌在对象中，则应将此参数设为 false。"
+  },
+  {
+    "id": 8,
+    "html": "<a class=\"anchor\" id=\"doc_reg_objprop_accessor\"></a>\n属性访问器"
+  },
+  {
+    "id": 9,
+    "html": "也可以通过<a class=\"el\" href=\"doc_script_class_prop.html\">属性访问器</a>开放属性。属性访问器是一对带有 get_ 和 set_ 前缀、并使用 property 函数修饰符的类方法，分别用于获取和设置属性值。这些方法应使用 <a class=\"el\" href=\"doc_register_func.html\">RegisterObjectMethod</a> 注册。当无法确定属性偏移量，或属性类型未向脚本注册、需要进行转换时，这种方式尤其有用，例如从 <span class=\"tt\">char*</span> 转换为 <span class=\"tt\">string</span>。"
+  },
+  {
+    "id": 10,
+    "html": "如果宿主应用程序类包含 C++ 数组成员，与其尝试将 C++ 数组类型与 AngelScript 中已注册的类型相匹配，有时通过<a class=\"el\" href=\"doc_script_class_prop.html\">索引属性访问器</a>开放该数组会更合适。为此，可以编写几个简单的代理函数，将访问转换为相应的数组操作。"
+  },
+  {
+    "id": 11,
+    "html": "注意"
+  },
+  {
+    "id": 12,
+    "html": "可以通过引擎属性 <a class=\"el\" href=\"doc_adv_custom_options.html#doc_adv_custom_options_lang_mod\">asEP_PROPERTY_ACCESSOR_MODE</a> 自定义虚拟属性的行为。"
+  }
+]

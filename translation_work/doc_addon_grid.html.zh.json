@@ -1,0 +1,62 @@
+[
+  {
+    "id": 0,
+    "html": "grid 模板对象 "
+  },
+  {
+    "id": 1,
+    "html": "<b>路径：</b> /sdk/add_on/scriptgrid/"
+  },
+  {
+    "id": 2,
+    "html": "<code>grid</code> 类型是一种<a class=\"el\" href=\"doc_adv_template.html\">模板对象</a>，允许脚本声明任意元素类型的二维网格。它在许多方面与 <a class=\"el\" href=\"doc_addon_array.html\">array 模板对象</a>相似，但专门用于处理二维区域。"
+  },
+  {
+    "id": 3,
+    "html": "使用 <code>RegisterScriptGrid(asIScriptEngine *engine)</code> 注册此类型。"
+  },
+  {
+    "id": 4,
+    "html": "<a class=\"anchor\" id=\"doc_addon_grid_1\"></a>\n公共 C++ 接口"
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"anchor\" id=\"doc_addon_grid_2\"></a>\n公共脚本接口"
+  },
+  {
+    "id": 6,
+    "html": "<b>grid()</b><br>\n <b>grid(uint width, uint height)</b><br>\n <b>grid(uint width, height, const T &amp;in fillValue)</b><br>\n"
+  },
+  {
+    "id": 7,
+    "html": "这些构造函数用于初始化 grid 对象。默认构造函数会创建一个尺寸为零的网格。（译注：上方第三个声明在英文原文中遗漏了 height 的类型；SDK 实际注册的宽度和高度参数均为 uint。此处保留原声明，避免将原文错误混同于译文。）"
+  },
+  {
+    "id": 8,
+    "html": "<b>uint width() const</b><br>\n <b>uint height() const</b><br>\n"
+  },
+  {
+    "id": 9,
+    "html": "返回网格的宽度和高度。"
+  },
+  {
+    "id": 10,
+    "html": "<b>void resize(uint w, uint h)</b>"
+  },
+  {
+    "id": 11,
+    "html": "将网格调整为新的尺寸。仍处于新网格范围内的元素将保留原值。"
+  },
+  {
+    "id": 12,
+    "html": "<b>T &amp;opIndex(uint x, uint y)</b><br>\n <b>const T &amp;opIndex(uint x, uint y) const</b><br>\n"
+  },
+  {
+    "id": 13,
+    "html": "索引运算符返回某个元素的引用。如果索引越界，将引发脚本异常。"
+  },
+  {
+    "id": 14,
+    "html": "<a class=\"anchor\" id=\"doc_addon_grid_3\"></a>\n脚本用法示例"
+  }
+]

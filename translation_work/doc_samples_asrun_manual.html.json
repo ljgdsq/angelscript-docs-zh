@@ -1,0 +1,50 @@
+[
+  {
+    "id": 0,
+    "html": "asrun manual "
+  },
+  {
+    "id": 1,
+    "html": "asrun is a simple command-line tool that supports executing AngelScript files directly in order to perform simple batch tasks. The API provided by the tool allow the script to interact with the system to read and write files, and execute other system commands."
+  },
+  {
+    "id": 2,
+    "html": "On Windows it can be associated, for example with the file extension .as, to allow scripts to be executed directly from the file browser with a double click. This makes it a handy tool even without a terminal for command-line input. On Linux and UNIX based systems the shebang interpreter directive can be added as the first line on the script to make the script files executable."
+  },
+  {
+    "id": 3,
+    "html": "<a class=\"anchor\" id=\"doc_samples_asrun_usage\"></a>\nUsage"
+  },
+  {
+    "id": 4,
+    "html": "These usage instructions are also presented if the tool is executed without any arguments."
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"anchor\" id=\"doc_samples_asrun_script\"></a>\nScripts"
+  },
+  {
+    "id": 6,
+    "html": "As entry point for executing the scripts, asrun looks for one of the functions <span class=\"tt\">int main()</span> or <span class=\"tt\">void main()</span>. If neither of these functions are found an error will be reported."
+  },
+  {
+    "id": 7,
+    "html": "The scripts can use the full set of the script language and standard library described in <a class=\"el\" href=\"doc_script.html\">the script language</a> section of this manual."
+  },
+  {
+    "id": 8,
+    "html": "The script file informed as input on the command line may include additional files with the include directive <span class=\"tt\">#include \"&lt;file name&gt;\"</span>, so that the script files can be better organized and common logic shared between multiple scripts."
+  },
+  {
+    "id": 9,
+    "html": "<a class=\"anchor\" id=\"doc_samples_asrun_debug\"></a>\nHow to debug scripts"
+  },
+  {
+    "id": 10,
+    "html": "To run a script with the debugger, either add the command line argument -d or include <span class=\"tt\">#pragma debug</span> in the script. When this is done, the debugger will show a prompt like this:"
+  },
+  {
+    "id": 11,
+    "html": "This will then let you set up breakpoints, step through the code, inspect variables, etc. Type <span class=\"tt\">h</span> on the prompt to get the list of commands available. "
+  }
+]

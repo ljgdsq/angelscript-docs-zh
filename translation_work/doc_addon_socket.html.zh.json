@@ -1,0 +1,38 @@
+[
+  {
+    "id": 0,
+    "html": "socket 对象 "
+  },
+  {
+    "id": 1,
+    "html": "<b>路径：</b> /sdk/add_on/scriptsocket/"
+  },
+  {
+    "id": 2,
+    "html": "<code>CScriptSocket</code> 为脚本提供易于使用的 TCP 套接字。"
+  },
+  {
+    "id": 3,
+    "html": "注意"
+  },
+  {
+    "id": 4,
+    "html": "此扩展库目前仅支持 Windows。"
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"anchor\" id=\"doc_addon_socket_1\"></a>\n公共 C++ 接口"
+  },
+  {
+    "id": 6,
+    "html": "<a class=\"anchor\" id=\"doc_addon_socket_2\"></a>\n公共脚本接口"
+  },
+  {
+    "id": 7,
+    "html": "另请参阅"
+  },
+  {
+    "id": 8,
+    "html": "<a class=\"el\" href=\"doc_script_stdlib_socket.html\">脚本语言中的 socket</a> "
+  }
+]

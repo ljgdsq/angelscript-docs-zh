@@ -1,0 +1,50 @@
+[
+  {
+    "id": 0,
+    "html": "string 对象 "
+  },
+  {
+    "id": 1,
+    "html": "<b>路径：</b> /sdk/add_on/scriptstdstring/"
+  },
+  {
+    "id": 2,
+    "html": "此扩展库将 <code>std::string</code> 类型原样注册到 AngelScript 中，从而与参数或返回类型使用 <code>std::string</code> 的 C++ 函数完全兼容。"
+  },
+  {
+    "id": 3,
+    "html": "一个潜在缺点是，<code>std::string</code> 是值类型，因此在脚本代码中传递字符串值时，可能会增加复制次数。不过，这通常只会影响执行大量字符串操作的脚本。"
+  },
+  {
+    "id": 4,
+    "html": "使用 <code>RegisterStdString(asIScriptEngine*)</code> 注册此类型。使用 <code>RegisterStdStringUtils(asIScriptEngine*)</code> 注册可选的 split 方法和全局 join 函数。这些可选函数要求先注册 <a class=\"el\" href=\"doc_addon_array.html\">array 模板对象</a>。"
+  },
+  {
+    "id": 5,
+    "html": "编译此扩展库时定义预处理宏 AS_USE_STLNAMES=1，可让功能对应的方法沿用 C++ STL 的命名。虽然此扩展库没有实现 STL 的全部方法，但常用方法大多已有对应实现，采用相同名称有助于在脚本与 C++ 之间移植代码。"
+  },
+  {
+    "id": 6,
+    "html": "编译此扩展库时定义预处理宏 AS_USE_ACCESSORS=1，可将 length 注册为虚拟属性，而不是 length() 方法。"
+  },
+  {
+    "id": 7,
+    "html": "<a class=\"anchor\" id=\"doc_addon_std_string_1\"></a>\n公共 C++ 接口"
+  },
+  {
+    "id": 8,
+    "html": "请参阅所用编译器的 <code>std::string</code> 实现。"
+  },
+  {
+    "id": 9,
+    "html": "<a class=\"anchor\" id=\"doc_addon_std_string_2\"></a>\n公共脚本接口"
+  },
+  {
+    "id": 10,
+    "html": "另请参阅"
+  },
+  {
+    "id": 11,
+    "html": "<a class=\"el\" href=\"doc_script_stdlib_string.html\">脚本语言中的字符串</a> "
+  }
+]

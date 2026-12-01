@@ -1,0 +1,26 @@
+[
+  {
+    "id": 0,
+    "html": "Variadic arguments "
+  },
+  {
+    "id": 1,
+    "html": "Functions that take variadic arguments can be registered with the engine, though the function has to be implemented with the <a class=\"el\" href=\"doc_generic.html\">generic calling convention</a>."
+  },
+  {
+    "id": 2,
+    "html": "When a function is registered as taking variadic arguments, the compiler will push an extra hidden argument on the stack holding the number of arguments passed to the function. This is used by the <a class=\"el\" href=\"classas_i_script_generic.html\">asIScriptGeneric</a> interface to know how many arguments there are. The application doesn't have to explicitly read this hidden argument, but can just use the <a class=\"el\" href=\"classas_i_script_generic.html#aafdaf0ed1ff5023b2aaf4ae1adfa3714\">GetArgCount</a> method normally. The argument type for all the arguments passed to the variadic will be the same, which is the type that the application registered for it."
+  },
+  {
+    "id": 3,
+    "html": "A common option for the argument is <span class=\"tt\">const ?&amp;in ...</span> for taking a list of <a class=\"el\" href=\"doc_adv_var_type.html\">variable argument types</a> as input, or <span class=\"tt\">?&amp;out ...</span> for taking a list of output arguments of variable types. But it is perfectly fine to specify a single type, e.g. <span class=\"tt\">int ...</span>, if that is all that is required."
+  },
+  {
+    "id": 4,
+    "html": "See also"
+  },
+  {
+    "id": 5,
+    "html": "The implementation of <span class=\"tt\">format</span> and <span class=\"tt\">scan</span> in the <a class=\"el\" href=\"doc_addon_std_string.html\">string add-on</a> "
+  }
+]

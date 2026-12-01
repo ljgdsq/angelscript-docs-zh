@@ -1,0 +1,50 @@
+[
+  {
+    "id": 0,
+    "html": "Good practices "
+  },
+  {
+    "id": 1,
+    "html": "This article will try to explain some good practices, that will help you get going faster and easier find the solution when a problem occurs."
+  },
+  {
+    "id": 2,
+    "html": "<a class=\"anchor\" id=\"doc_checkretval\"></a>\nAlways check return values for registrations"
+  },
+  {
+    "id": 3,
+    "html": "When configuring the script engine you should always check the return values, at least in debug mode. All error codes are negative so a simple <code>assert( r &gt;= 0 )</code> where r is the returned value is sufficient to pinpoint where the configuration failed."
+  },
+  {
+    "id": 4,
+    "html": "If a function failed during the configuration, the <a class=\"el\" href=\"classas_i_script_module.html#a8acf107194c5f079d7f7507309ebe613\">Build</a> method will always fail with a return code of <a class=\"el\" href=\"angelscript_8h.html#a6e2a1647f02f2c5da931bab09e860f54a7416ebaf18f32e180595fb366a072754\">asINVALID_CONFIGURATION</a>. Unless you already verified the error codes for all the configuration calls, it will not be possible to determine what the error was."
+  },
+  {
+    "id": 5,
+    "html": "<code>assert()</code> can safely be used with engine registrations, since the engine will set the internal state to invalid configuration if a function fails. Even in release mode the failure is discovered when a script is built."
+  },
+  {
+    "id": 6,
+    "html": "<a class=\"anchor\" id=\"doc_usemsgcallbck\"></a>\nUse the message callback to receive detailed error messages"
+  },
+  {
+    "id": 7,
+    "html": "The return code from the register functions, <a class=\"el\" href=\"classas_i_script_module.html#a8acf107194c5f079d7f7507309ebe613\">Build</a>, and <a class=\"el\" href=\"classas_i_script_module.html#a1258d7cfeed965f36ba312beeb49e81c\">CompileFunction</a>, can only tell you that something was wrong, not what it was. To help identify the exact problem the message callback should be used. The script library will then send messages explaining the error or warning in clear text."
+  },
+  {
+    "id": 8,
+    "html": "See <a class=\"el\" href=\"doc_compile_script.html#doc_compile_script_msg\">Message callback</a> for more information on the message callback."
+  },
+  {
+    "id": 9,
+    "html": "<a class=\"anchor\" id=\"doc_checkexceptions\"></a>\nAlways verify return value after executing script function"
+  },
+  {
+    "id": 10,
+    "html": "The VM can provide detailed information on any exception that occur in the script, for example in which function and line of code the problem occurred. It is also possible to enumerate the callstack and even the local variables."
+  },
+  {
+    "id": 11,
+    "html": "See <a class=\"el\" href=\"doc_call_script_func.html#doc_call_script_4\">Exception handling</a> "
+  }
+]

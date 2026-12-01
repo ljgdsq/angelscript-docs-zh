@@ -1,0 +1,58 @@
+[
+  {
+    "id": 0,
+    "html": "The script language "
+  },
+  {
+    "id": 1,
+    "html": "This is the reference documentation for the AngelScript scripting language."
+  },
+  {
+    "id": 2,
+    "html": "<a class=\"el\" href=\"doc_script_global.html\">Global entities</a>"
+  },
+  {
+    "id": 3,
+    "html": "<a class=\"el\" href=\"doc_script_statements.html\">Statements</a>"
+  },
+  {
+    "id": 4,
+    "html": "<a class=\"el\" href=\"doc_expressions.html\">Expressions</a>"
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"el\" href=\"doc_datatypes.html\">Data types</a>"
+  },
+  {
+    "id": 6,
+    "html": "<a class=\"el\" href=\"doc_script_func.html\">Functions</a>"
+  },
+  {
+    "id": 7,
+    "html": "<a class=\"el\" href=\"doc_script_class.html\">Script classes</a>"
+  },
+  {
+    "id": 8,
+    "html": "<a class=\"el\" href=\"doc_script_handle.html\">Object handles</a>"
+  },
+  {
+    "id": 9,
+    "html": "<a class=\"el\" href=\"doc_script_shared.html\">Shared script entities</a>"
+  },
+  {
+    "id": 10,
+    "html": "<a class=\"el\" href=\"doc_operator_precedence.html\">Operator precedence</a>"
+  },
+  {
+    "id": 11,
+    "html": "<a class=\"el\" href=\"doc_reserved_keywords.html\">Reserved keywords and tokens</a>"
+  },
+  {
+    "id": 12,
+    "html": "<a class=\"el\" href=\"doc_script_bnf.html\">Script language grammar</a>"
+  },
+  {
+    "id": 13,
+    "html": "<a class=\"el\" href=\"doc_script_stdlib.html\">Standard library</a> "
+  }
+]

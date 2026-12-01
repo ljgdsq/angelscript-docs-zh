@@ -1,0 +1,250 @@
+[
+  {
+    "id": 0,
+    "html": "Compile the library "
+  },
+  {
+    "id": 1,
+    "html": "In the sdk/angelscript/projects directory you'll find project files for many of the popular compilers. However, these project files are not always up to date with the latest version of the library. If you get any compiler or linker errors please make sure the project file include all the files in the sdk/angelscript/source directory, and that the project settings are set according to this article."
+  },
+  {
+    "id": 2,
+    "html": "If you don't find a project file for your compiler, you can easily create your own project by adding all the files in the sdk/angelscript/source directory, and configuring the project apropriately. If you have a new compiler/target that hasn't been used with AngelScript before, you may need to edit the as_config.h file to make sure the library is compiled properly."
+  },
+  {
+    "id": 3,
+    "html": "See also"
+  },
+  {
+    "id": 4,
+    "html": "<a class=\"el\" href=\"#doc_compile_platforms\">Considerations for specific platforms</a>"
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"anchor\" id=\"doc_compile_lib_1\"></a>\nSet compile time options"
+  },
+  {
+    "id": 6,
+    "html": "The code tries to contain compiler differences in as few places as possible. The header as_config.h was created for that purpose. There you will find some #defines that allow different compilers to work. You'll probably not have to change this file, but if you're using a compiler not previously used and you're getting compiler errors it might be worth it to take a look at this file."
+  },
+  {
+    "id": 7,
+    "html": "There are also a couple of other #defines used in the code to alter the compilation. When compiling the library you might want to define ANGELSCRIPT_EXPORT so that library functions are exported. If you include the library source code directly in your application project you shouldn't have to define this flag."
+  },
+  {
+    "id": 8,
+    "html": "If AS_DEPRECATED is defined then some backwards compatibility is maintained, this can help you do the upgrade to the latest version a little more smoothly. There is no guarantee that the backwards compatibility will be maintained though so try to remove use of deprecated functions as soon as possible."
+  },
+  {
+    "id": 9,
+    "html": "<a class=\"anchor\" id=\"doc_compile_lib_2\"></a>\nLinking with the library"
+  },
+  {
+    "id": 10,
+    "html": "There are four ways of compiling and linking with AngelScript in order to use it. I recommend linking with a static library. Note that all four ways are interchangable with only a small change in your code, i.e a defined flag before including the header file, and possibly a routine for manually loading the dll. The rest of your code should look exactly the same for each of the alternatives."
+  },
+  {
+    "id": 11,
+    "html": "<a class=\"anchor\" id=\"doc_compile_lib_2_1\"></a>\n1. Include library source files in project"
+  },
+  {
+    "id": 12,
+    "html": "You can take the source files for AngelScript and include them directly in your own project. The advantage of this is that you can be sure that the same compiler options are used for the library and the host applications, e.g. multi-threaded or single-threaded CRT. The disadvantage is that your project will be poluted with the library files."
+  },
+  {
+    "id": 13,
+    "html": "The files that need to use the library should include the angelscript.h header with no need for any special settings."
+  },
+  {
+    "id": 14,
+    "html": "<a class=\"anchor\" id=\"doc_compile_lib_2_2\"></a>\n2. Compile a static library and link into project"
+  },
+  {
+    "id": 15,
+    "html": "The most recommended way is to compile a static library that your project will link with. When compiling the static library you have to make sure that the correct compiler settings are used so that you don't get conflicts in linkage with the CRT functions. This happens if you for example compile the library with dynamically linked multi-threaded CRT and your application with statically linked single-threaded CRT. (For Visual C++ you'll find these settings under Project -> Settings -> C/C++ -> Category: Code Generation)"
+  },
+  {
+    "id": 16,
+    "html": "To use the library you only need to include the angelscript.h header file."
+  },
+  {
+    "id": 17,
+    "html": "<a class=\"anchor\" id=\"doc_compile_lib_2_3\"></a>\n3. Compile a dynamically loaded library with an import library"
+  },
+  {
+    "id": 18,
+    "html": "With Microsoft Visual C++ it is possible to compile a dynamically loaded library with an import library. The import library will then take care of the work needed to load the dll and bind the functions. A possible disadvantage of this method is that you are not able to give any user-friendly error messages in case loading the library fails."
+  },
+  {
+    "id": 19,
+    "html": "To use the library you'll have to define ANGELSCRIPT_DLL_LIBRARY_IMPORT before including the angelscript.h header file."
+  },
+  {
+    "id": 20,
+    "html": "<a class=\"anchor\" id=\"doc_compile_lib_2_4\"></a>\n4. Load the dynamically loaded library manually"
+  },
+  {
+    "id": 21,
+    "html": "If you want to use a dll, e.g. to share code between applications, I recommend loading the library manually as you can treat any failures to load or bind functions graciously."
+  },
+  {
+    "id": 22,
+    "html": "To use manually loaded dll, you should define ANGELSCRIPT_DLL_MANUAL_IMPORT before including the angelscript.h header file. This will insure that the header file doesn't declare the function prototypes, as you will most likely want to use these names for the function pointers."
+  },
+  {
+    "id": 23,
+    "html": "<a class=\"anchor\" id=\"doc_compile_platforms\"></a>\nConsiderations for specific platforms"
+  },
+  {
+    "id": 24,
+    "html": "As mentioned before, for most platforms the compilation of the library is as easy as including all source files and compiling them. However, on some platforms specific actions needs to be performed to compile the library correctly."
+  },
+  {
+    "id": 25,
+    "html": "<a class=\"anchor\" id=\"doc_compile_win64\"></a>\nWindows 64bit"
+  },
+  {
+    "id": 26,
+    "html": "The MSVC compiler doesn't support inline assembler for the x86 64bit CPU family. To support this platform a separate assembler file has been created: as_callfunc_x64_msvc_asm.asm."
+  },
+  {
+    "id": 27,
+    "html": "To compile this file it is necessary to configure a custom build command with the following:"
+  },
+  {
+    "id": 28,
+    "html": "<a class=\"anchor\" id=\"doc_compile_msvc_sdk\"></a>\nMicrosoft Visual C++"
+  },
+  {
+    "id": 29,
+    "html": "While AngelScript doesn't use Microsoft's language extensions you may still face trouble compiling the library if you disable the language extensions. This is because Microsoft's own SDK may have code that relies on the language extensions, e.g. in version 6.0a you might get compiler errors due to the existance of $ in the macro definitions in the specstrings.h header from the Platform SDK. This particular problem was fixed by Microsoft in version 6.1 of their SDK, but there may be others so it might just easier to leave the language extensions turned on."
+  },
+  {
+    "id": 30,
+    "html": "<a class=\"anchor\" id=\"doc_compile_gnuc\"></a>\nGNUC based compilers"
+  },
+  {
+    "id": 31,
+    "html": "In order to properly intergrate with C++ without the need for wrappers AngelScript uses a lot of pointer casts. Unfortunately it is not possible to always guarantee strict aliasing because of this, so on GNUC based compilers it is necessary to disable compiler optimizations that assume strict aliasing."
+  },
+  {
+    "id": 32,
+    "html": "Use the following compiler argument to disable this:"
+  },
+  {
+    "id": 33,
+    "html": "<a class=\"anchor\" id=\"doc_compile_pocketpc\"></a>\nPocket PC with ARM CPU"
+  },
+  {
+    "id": 34,
+    "html": "The MSVC compiler doesn't support inline assembler for the ARM CPU, so a separate assembler file has been written with this code: as_callfunc_arm_msvc.asm."
+  },
+  {
+    "id": 35,
+    "html": "In order to compile this file properly it is necessary to configure a custom build command with the following:"
+  },
+  {
+    "id": 36,
+    "html": "<a class=\"anchor\" id=\"doc_compile_marmalade\"></a>\nMarmalade"
+  },
+  {
+    "id": 37,
+    "html": "Marmalade is a cross platform SDK created with mobile devices in mind. It functions by abstracting the underlying OS with its own C runtime library even though it uses the common C++ compilers, e.g. MSVC on Windows, and GNUC on Linux and Mac."
+  },
+  {
+    "id": 38,
+    "html": "When compiling AngelScript with Marmalade for iOS and Android scons must be used in order to properly compile the native ARM assembler routines. For Windows Phone you should be able to use MSVC normally."
+  },
+  {
+    "id": 39,
+    "html": "<a class=\"anchor\" id=\"doc_compile_size\"></a>\nSize of the library"
+  },
+  {
+    "id": 40,
+    "html": "The size of the library depends on many different factors, such as compiler brand, compiler flags, and also what features of AngelScript that are included. However, to give an idea of how much space the library will take up on the disk and memory I've compiled the <a class=\"el\" href=\"doc_samples_asrun.html\">asrun sample</a> in a few different ways and noted down the size."
+  },
+  {
+    "id": 41,
+    "html": "Options"
+  },
+  {
+    "id": 42,
+    "html": "Size of binary on disk"
+  },
+  {
+    "id": 43,
+    "html": "32 bit / multithreaded dll / optimize for speed<br>\nWithout including AngelScript"
+  },
+  {
+    "id": 44,
+    "html": "14KB"
+  },
+  {
+    "id": 45,
+    "html": "32 bit / multithreaded dll / optimize for speed<br>\nUsing AngelScript and add-ons"
+  },
+  {
+    "id": 46,
+    "html": "796KB"
+  },
+  {
+    "id": 47,
+    "html": "32 bit / multithreaded dll / optimize for speed<br>\nAngelScript without compiler (AS_NO_COMPILER) and add-ons"
+  },
+  {
+    "id": 48,
+    "html": "453KB"
+  },
+  {
+    "id": 49,
+    "html": "32 bit / multithreaded static / optimize for speed<br>\nUsing AngelScript but without add-ons"
+  },
+  {
+    "id": 50,
+    "html": "867KB"
+  },
+  {
+    "id": 51,
+    "html": "32 bit / multithreaded static / optimize for speed<br>\nUsing AngelScript and add-ons"
+  },
+  {
+    "id": 52,
+    "html": "1015KB"
+  },
+  {
+    "id": 53,
+    "html": "64 bit / multithreaded static / optimize for speed<br>\nUsing AngelScript and add-ons"
+  },
+  {
+    "id": 54,
+    "html": "1336KB"
+  },
+  {
+    "id": 55,
+    "html": "32 bit / multithreaded static / optimize for size<br>\nUsing AngelScript and add-ons"
+  },
+  {
+    "id": 56,
+    "html": "797KB"
+  },
+  {
+    "id": 57,
+    "html": "32 bit / multithreaded dll / optimize for size<br>\nUsing AngelScript and add-ons"
+  },
+  {
+    "id": 58,
+    "html": "582KB"
+  },
+  {
+    "id": 59,
+    "html": "Based on this we can draw the conclusion that the engine and VM takes up about 300KB when optimized for speed, the compiler adds another 350KB, and the add-ons yet another 150KB."
+  },
+  {
+    "id": 60,
+    "html": "Note"
+  },
+  {
+    "id": 61,
+    "html": "These tests were made with MSVC 2012 and version 2.30.2 of the library. "
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "id": 0,
+    "html": "辅助函数 "
+  },
+  {
+    "id": 1,
+    "html": "<b>路径：</b> /sdk/add_on/scripthelper/"
+  },
+  {
+    "id": 2,
+    "html": "这些辅助函数可以简化常见任务的实现。可以直接使用它们，也可以在此基础上构建自己的框架。"
+  },
+  {
+    "id": 3,
+    "html": "<a class=\"anchor\" id=\"doc_addon_helpers_1\"></a>\n公共 C++ 接口"
+  },
+  {
+    "id": 4,
+    "html": "<a class=\"anchor\" id=\"doc_addon_helpers_2\"></a>\n示例"
+  },
+  {
+    "id": 5,
+    "html": "要比较两个脚本对象，宿主应用程序可执行以下代码："
+  }
+]

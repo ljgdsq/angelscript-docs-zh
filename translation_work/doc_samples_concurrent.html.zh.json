@@ -1,0 +1,34 @@
+[
+  {
+    "id": 0,
+    "html": "并发脚本 "
+  },
+  {
+    "id": 1,
+    "html": "<b>路径：</b> /sdk/samples/concurrent/"
+  },
+  {
+    "id": 2,
+    "html": "此示例展示如何<a class=\"el\" href=\"doc_adv_concurrent.html\">并发</a>执行两个或更多长时间运行的脚本。脚本通过调用 sleep() 函数，主动将控制权交给队列中的下一个脚本。"
+  },
+  {
+    "id": 3,
+    "html": "<a class=\"el\" href=\"doc_addon_ctxmgr.html\">上下文管理器</a>"
+  },
+  {
+    "id": 4,
+    "html": "多个脚本并发运行"
+  },
+  {
+    "id": 5,
+    "html": "sleep()"
+  },
+  {
+    "id": 6,
+    "html": "字符串"
+  },
+  {
+    "id": 7,
+    "html": "已注册的全局函数 "
+  }
+]

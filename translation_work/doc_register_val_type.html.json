@@ -1,0 +1,246 @@
+[
+  {
+    "id": 0,
+    "html": "Registering a value type "
+  },
+  {
+    "id": 1,
+    "html": "When registering a value type, the size of the type must be given so that AngelScript knows how much space is needed for it. If the type doesn't require any special treatment, i.e. doesn't contain any pointers or other resource references that must be maintained, then the type can be registered with the flag <a class=\"el\" href=\"angelscript_8h.html#a9b57110d25931a3d200db71615eaf45ca8ad017ddf25368870b28ee0fba96495a\">asOBJ_POD</a>. In this case AngelScript doesn't require the default constructor, assignment behaviour, or destructor as it will be able to automatically handle these cases the same way it handles built-in primitives."
+  },
+  {
+    "id": 2,
+    "html": "If you plan on passing or returning the type by value to registered functions that uses native calling convention, you also need to inform <a class=\"el\" href=\"#doc_reg_val_2\">how the type is implemented in the application</a>, but if you only plan on using generic calling conventions, or don't pass these types by value then you don't need to worry about that."
+  },
+  {
+    "id": 3,
+    "html": "See also"
+  },
+  {
+    "id": 4,
+    "html": "The <a class=\"el\" href=\"doc_addon_std_string.html\">string object</a> or the <a class=\"el\" href=\"doc_addon_math.html\">complex type in the math add-on</a> for examples of value types "
+  },
+  {
+    "id": 5,
+    "html": "\n<a class=\"el\" href=\"doc_adv_generic_handle.html\">Registering a generic handle type</a> for a more specific example of a value type "
+  },
+  {
+    "id": 6,
+    "html": "\n<a class=\"el\" href=\"doc_gc_object.html\">Garbage collected objects</a> for when the type may form circular references when being a member of another type"
+  },
+  {
+    "id": 7,
+    "html": "<a class=\"anchor\" id=\"doc_reg_val_1\"></a>\nConstructor and destructor"
+  },
+  {
+    "id": 8,
+    "html": "If a constructor or destructor is needed they shall be registered the following way:"
+  },
+  {
+    "id": 9,
+    "html": "Remember to use unique names or namespaces for the wrapper functions, even if you create templated implementations. Otherwise the linker may end up taking the address of the wrong function when registering the wrapper with AngelScript, which is sure to result in unexpected behaviours."
+  },
+  {
+    "id": 10,
+    "html": "Note that you may need to include the <new> header to declare the placement new operator that is used to initialize a preallocated memory block."
+  },
+  {
+    "id": 11,
+    "html": "<a class=\"anchor\" id=\"doc_reg_val_3\"></a>\nList constructor"
+  },
+  {
+    "id": 12,
+    "html": "The list constructor is similar to <a class=\"el\" href=\"doc_reg_basicref.html#doc_reg_basicref_4\">the list factory function</a> for reference types. The constructor will receive a pointer to the initialization list buffer in the exact same way, and the expected list pattern should be registered in the same way. The difference is that the list constructor should be registered like a method, just as done for other <a class=\"el\" href=\"#doc_reg_val_1\">constructors</a>."
+  },
+  {
+    "id": 13,
+    "html": "Example registration of a list constructor:"
+  },
+  {
+    "id": 14,
+    "html": "See also"
+  },
+  {
+    "id": 15,
+    "html": "<a class=\"el\" href=\"doc_addon_math.html\">The complex math add-on</a> for an example value type with a list constructor."
+  },
+  {
+    "id": 16,
+    "html": "<a class=\"anchor\" id=\"doc_reg_val_2\"></a>\nValue types and native calling conventions"
+  },
+  {
+    "id": 17,
+    "html": "If the type will be passed to or from the application by value using native calling conventions it is important to inform AngelScript of its real type in C++, otherwise AngelScript won't be able to determine exactly how C++ is treating the type in a parameter or return value."
+  },
+  {
+    "id": 18,
+    "html": "If the flags that inform about the actual type are not informed and AngelScript needs them on the platform, you'll get an error message like \"Don't support passing/returning type 'MyType' by value to application in native calling convention on this platform\"."
+  },
+  {
+    "id": 19,
+    "html": "To inform AngelScript of the actual type in C++ the template function <a class=\"el\" href=\"group__api__principal__functions.html#ga863f2a1e60e6c19eea9c6b34690dcc00\">asGetTypeTraits</a> should preferably be used as it will automatically determine most of the flags to pass to <a class=\"el\" href=\"classas_i_script_engine.html#a576000fd0bb13ab795e8d2bb1f18a7a3\">RegisterObjectType</a> together with the asOBJ_VALUE flag."
+  },
+  {
+    "id": 20,
+    "html": "The following flags are covered by asGetTypeTraits:"
+  },
+  {
+    "id": 21,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a9b57110d25931a3d200db71615eaf45ca103297ed88696a3c30ec12e533d902c3\">asOBJ_APP_CLASS</a>   "
+  },
+  {
+    "id": 22,
+    "html": "The C++ type is a class, struct, or union"
+  },
+  {
+    "id": 23,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a9b57110d25931a3d200db71615eaf45cafd799c0705cee720a12ceb2838796024\">asOBJ_APP_CLASS_CONSTRUCTOR</a>   "
+  },
+  {
+    "id": 24,
+    "html": "The C++ type has a default constructor"
+  },
+  {
+    "id": 25,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a9b57110d25931a3d200db71615eaf45ca18d80c6d92e4bc104955da393c966917\">asOBJ_APP_CLASS_DESTRUCTOR</a>   "
+  },
+  {
+    "id": 26,
+    "html": "The C++ type has a destructor"
+  },
+  {
+    "id": 27,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a9b57110d25931a3d200db71615eaf45ca6bf9b7bead31a40e7983538d8cecc3a4\">asOBJ_APP_CLASS_ASSIGNMENT</a>   "
+  },
+  {
+    "id": 28,
+    "html": "The C++ type has a copy assignment operator"
+  },
+  {
+    "id": 29,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a9b57110d25931a3d200db71615eaf45ca925febfd30b150d97a84b7c6ee6a8677\">asOBJ_APP_CLASS_COPY_CONSTRUCTOR</a>   "
+  },
+  {
+    "id": 30,
+    "html": "The C++ type has a copy constructor"
+  },
+  {
+    "id": 31,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a9b57110d25931a3d200db71615eaf45ca539ede421d313b03464c88cb15f08c75\">asOBJ_APP_PRIMITIVE</a>   "
+  },
+  {
+    "id": 32,
+    "html": "The C++ type is a C++ primitive, but not a float or double"
+  },
+  {
+    "id": 33,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a9b57110d25931a3d200db71615eaf45ca7f7690d53d9bfc580e09ac7bf5868175\">asOBJ_APP_FLOAT</a>   "
+  },
+  {
+    "id": 34,
+    "html": "The C++ type is a float or double"
+  },
+  {
+    "id": 35,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a9b57110d25931a3d200db71615eaf45ca84a949c5cc6d4d872054baac1a085419\">asOBJ_APP_ARRAY</a>   "
+  },
+  {
+    "id": 36,
+    "html": "The C++ type is an array"
+  },
+  {
+    "id": 37,
+    "html": "Don't include the flags for constructor, destructor, assignment, and/or copy constructor if they have been declared as '= default' in the C++ class."
+  },
+  {
+    "id": 38,
+    "html": "Note"
+  },
+  {
+    "id": 39,
+    "html": "Unfortunately the native calling convention sometimes distinguish between user-defined constructors and compiler generated implicit constructors, but asGetTypeTraits cannot distinguish between them. A class like "
+  },
+  {
+    "id": 40,
+    "html": "On some platforms the native calling convention may require further knowledge about the class and its members that <a class=\"el\" href=\"group__api__principal__functions.html#ga863f2a1e60e6c19eea9c6b34690dcc00\">asGetTypeTraits</a> cannot determine in order to work properly. Whether or not the flags are needed depends on the compiler and target platform, but if the flags are not needed AngelScript will simply ignore them so there is no harm in informing them."
+  },
+  {
+    "id": 41,
+    "html": "Be careful to inform the correct flags, because if the wrong flags are used you may get unexpected behaviour when calling registered functions that passes or returns these types by value. Common problems are stack corruptions or invalid memory accesses. In some cases you may face more silent errors that may be difficult to detect, e.g. the function is not returning the expected values."
+  },
+  {
+    "id": 42,
+    "html": "AngelScript lets the application give information that cover the most common variants, e.g. the class should be treated as if all members are integers (or non-float primitives), or it should be treated as if all members are floats. It is also possible to inform if the class has more constructors than the traditional default and copy constructors. This last one normally only has importance if the default and copy constructors are defaulted."
+  },
+  {
+    "id": 43,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a8be59419b60065b1083c081927314c5e\">asOBJ_APP_CLASS_MORE_CONSTRUCTORS</a>   "
+  },
+  {
+    "id": 44,
+    "html": "The C++ class has additional constructors beyond the default and copy constructors"
+  },
+  {
+    "id": 45,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a9b57110d25931a3d200db71615eaf45ca5b8de58c5be3145aaa3e54008fb2edeb\">asOBJ_APP_CLASS_ALLINTS</a>   "
+  },
+  {
+    "id": 46,
+    "html": "The C++ class members can be treated as if all integers"
+  },
+  {
+    "id": 47,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a9b57110d25931a3d200db71615eaf45ca12afb6a0fa4ac874ce89815d3611823d\">asOBJ_APP_CLASS_ALLFLOATS</a>   "
+  },
+  {
+    "id": 48,
+    "html": "The C++ class members can be treated as if all floats or doubles"
+  },
+  {
+    "id": 49,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a9b57110d25931a3d200db71615eaf45ca244efb813b401b3a6d087c3add802818\">asOBJ_APP_CLASS_ALIGN8</a>   "
+  },
+  {
+    "id": 50,
+    "html": "The C++ class contains members that may require 8byte alignment, e.g. a double."
+  },
+  {
+    "id": 51,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a5e636dadabcee64766b27091ef8314f1\">asOBJ_APP_CLASS_UNION</a>   "
+  },
+  {
+    "id": 52,
+    "html": "The C++ class contains unions as members."
+  },
+  {
+    "id": 53,
+    "html": "Here are some examples to better illustrate the use of the flags:"
+  },
+  {
+    "id": 54,
+    "html": "It is difficult to explain exactly when one or the other should be used as it requires in-depth knowledge of the ABI for the respective system, so if you find that you really need to use these flags, make sure you perform adequate testing to guarantee that your functions are called correctly by the script engine. If neither of these flags work, and you're not able to change the class to work without them, then the only other option is to use the generic calling convention, preferably with the <a class=\"el\" href=\"doc_addon_autowrap.html\">auto wrappers</a>."
+  },
+  {
+    "id": 55,
+    "html": "<a class=\"anchor\" id=\"doc_reg_val_2_nocpp11\"></a>\nFor compilers that don't support C++11 and asGetTypeTraits"
+  },
+  {
+    "id": 56,
+    "html": "If your compiler doesn't support C++11 features the <a class=\"el\" href=\"group__api__principal__functions.html#ga863f2a1e60e6c19eea9c6b34690dcc00\">asGetTypeTraits</a> function will not be available. In this case you have no option but to inform the correct flags manually."
+  },
+  {
+    "id": 57,
+    "html": "Note that the flags don't represent how the type will behave in the script language, only what the real type is in the host application. So if you want to register a C++ class that you want to behave as a primitive type in the script language you should still use the flag <a class=\"el\" href=\"angelscript_8h.html#a9b57110d25931a3d200db71615eaf45ca103297ed88696a3c30ec12e533d902c3\">asOBJ_APP_CLASS</a>. The same thing for the flags to identify that the class has a constructor, destructor, assignment operator, or copy constructor. These flags tell AngelScript that the class has the respective function, but not that the type in the script language should have these behaviours."
+  },
+  {
+    "id": 58,
+    "html": "Observe that the C++ compiler may provide some functions automatically if one of the members of the class is of a type that requires it. So even if the type you want to register doesn't have a declared default constructor it may still be necessary to register the type with the flag asOBJ_APP_CLASS_CONSTRUCTOR. The same for the other functions."
+  },
+  {
+    "id": 59,
+    "html": "For class types there is also a shorter form of the flags for each combination of the 5 flags. They are of the form <a class=\"el\" href=\"angelscript_8h.html#a9b57110d25931a3d200db71615eaf45ca12d358962300537f2b0da20106eb270c\">asOBJ_APP_CLASS_CDAK</a>, where the existence of the last letters determine if the constructor, destructor, and/or assignment behaviour are available. For example <a class=\"el\" href=\"angelscript_8h.html#a9b57110d25931a3d200db71615eaf45ca12d358962300537f2b0da20106eb270c\">asOBJ_APP_CLASS_CDAK</a> is defined as <a class=\"el\" href=\"angelscript_8h.html#a9b57110d25931a3d200db71615eaf45ca103297ed88696a3c30ec12e533d902c3\">asOBJ_APP_CLASS</a> | <a class=\"el\" href=\"angelscript_8h.html#a9b57110d25931a3d200db71615eaf45cafd799c0705cee720a12ceb2838796024\">asOBJ_APP_CLASS_CONSTRUCTOR</a> | <a class=\"el\" href=\"angelscript_8h.html#a9b57110d25931a3d200db71615eaf45ca18d80c6d92e4bc104955da393c966917\">asOBJ_APP_CLASS_DESTRUCTOR</a> | <a class=\"el\" href=\"angelscript_8h.html#a9b57110d25931a3d200db71615eaf45ca6bf9b7bead31a40e7983538d8cecc3a4\">asOBJ_APP_CLASS_ASSIGNMENT</a> | <a class=\"el\" href=\"angelscript_8h.html#a9b57110d25931a3d200db71615eaf45ca925febfd30b150d97a84b7c6ee6a8677\">asOBJ_APP_CLASS_COPY_CONSTRUCTOR</a>."
+  },
+  {
+    "id": 60,
+    "html": " where the members have initializations but no explicit constructor is defined will give that the class has a constructor, but in the ABI it is treated as it doesn't, so in this case asGetTypeTraits cannot be used."
+  }
+]

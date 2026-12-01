@@ -1,0 +1,30 @@
+[
+  {
+    "id": 0,
+    "html": "Include directive "
+  },
+  {
+    "id": 1,
+    "html": "<b>Path:</b> /sdk/samples/include/"
+  },
+  {
+    "id": 2,
+    "html": "This sample shows how to implement a very simple preprocessor to add support for the #include directive, which allow the script writer to reuse common script code. The preprocessor simply adds the included scripts as multiple script sections, which is ok as AngelScript is able to resolve global declarations independently of their order. The preprocessor also makes sure that a script file is only included once, so the script writer doesn't have to take extra care to avoid multiple includes or even complicated circular includes."
+  },
+  {
+    "id": 3,
+    "html": "<a class=\"el\" href=\"doc_addon_build.html\">Script builder</a>"
+  },
+  {
+    "id": 4,
+    "html": "LineCallback() functions which aborts execution when the time is up"
+  },
+  {
+    "id": 5,
+    "html": "Processing the #include directive"
+  },
+  {
+    "id": 6,
+    "html": "Circular #includes are resolved automatically "
+  }
+]

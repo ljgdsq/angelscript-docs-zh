@@ -1,0 +1,86 @@
+[
+  {
+    "id": 0,
+    "html": "Debugging scripts "
+  },
+  {
+    "id": 1,
+    "html": "AngelScript offers a rich interface to support the debugging of scripts. It is easy to build an embedded debugger that can set break points, inspect/manipulate variables in functions, visualize the call stack, etc."
+  },
+  {
+    "id": 2,
+    "html": "Observe that the CDebugMgr class used in the examples below doesn't exist. It is only used as an abstraction to avoid having to write fictional debug routines."
+  },
+  {
+    "id": 3,
+    "html": "See also"
+  },
+  {
+    "id": 4,
+    "html": "<a class=\"el\" href=\"doc_addon_debugger.html\">Debugger</a> for a standard implementation"
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"anchor\" id=\"doc_debug_1\"></a>\nSetting line breaks"
+  },
+  {
+    "id": 6,
+    "html": "In order to break at a specified line in the code the debugger can set the line callback function in the script context. The VM will then invoke the callback for each statement executed, allowing the debugger to decide whether to proceed to the next statement or not."
+  },
+  {
+    "id": 7,
+    "html": "The line callback is set on the context with the following call:"
+  },
+  {
+    "id": 8,
+    "html": "When the line callback suspends the execution the context's <a class=\"el\" href=\"classas_i_script_context.html#a8e52894432737acac2e1a422e496bf84\">Execute</a> function will return with the code <a class=\"el\" href=\"angelscript_8h.html#a867f14b4137dd4602fda1e616b217a69a7b5644be315c46f2fa44f032731242c7\">asEXECUTION_SUSPENDED</a>. The application can then go into a special message loop where the debug routines can be handled, e.g. to <a class=\"el\" href=\"#doc_debug_2\">view the call stack</a>, <a class=\"el\" href=\"#doc_debug_3\">examine variables</a>, etc. Once the execution should continue, simply call the Execute method again to resume it."
+  },
+  {
+    "id": 9,
+    "html": "An alternative to suspending the script execution might be to start the message loop directly within the line callback, in which case resuming the execution is done simply by returning from the line callback function. Which is the easiest to implement depends on how you have implemented your application."
+  },
+  {
+    "id": 10,
+    "html": "<a class=\"anchor\" id=\"doc_debug_2\"></a>\nViewing the call stack"
+  },
+  {
+    "id": 11,
+    "html": "The <a class=\"el\" href=\"classas_i_script_context.html\" title=\"The interface to the virtual machine.\">asIScriptContext</a> exposes the call stack for viewing purposes, so that you can easily track the origin of calls. It is also possible to <a class=\"el\" href=\"#doc_debug_3\">print the value of variables</a> at each level in the callstack."
+  },
+  {
+    "id": 12,
+    "html": "Here's an example of how the entire call stack can be printed:"
+  },
+  {
+    "id": 13,
+    "html": "<a class=\"anchor\" id=\"doc_debug_3\"></a>\nInspecting variables"
+  },
+  {
+    "id": 14,
+    "html": "Through the context interface it is possible to inspect and even modify the value of the local variables on the stack. This can be done for each level in the call stack, and not just the current function that is being executed."
+  },
+  {
+    "id": 15,
+    "html": "Here is an example for how the variables may be printed:"
+  },
+  {
+    "id": 16,
+    "html": "The above code is only an example to give an idea of how it can be done. It is not complete and only recognizes a few types. To make it useful it would have to be expanded to recognize all types, and perhaps add some generic way of converting an object to human readable string for printing."
+  },
+  {
+    "id": 17,
+    "html": "For script objects that conversion can be done by enumerating the members of an object through the <a class=\"el\" href=\"classas_i_script_object.html\">asIScriptObject</a> interface."
+  },
+  {
+    "id": 18,
+    "html": "The debugger may also need to be able to inspect the global variables that the functions access. As the global variables are stored in the module, there is the place to look for them. The <a class=\"el\" href=\"classas_i_script_module.html\">asIScriptModule</a> interface can be obtained by querying the module name from the function, and then getting the module pointer from the engine. Once the module is determined the global variables are enumerated much the same way as in the example above, except that the appropriate methods on the <a class=\"el\" href=\"classas_i_script_module.html\" title=\"The interface to the script modules.\">asIScriptModule</a> interface are used instead."
+  },
+  {
+    "id": 19,
+    "html": "<a class=\"anchor\" id=\"doc_debug_4\"></a>\nDebugging internally executed scripts"
+  },
+  {
+    "id": 20,
+    "html": "Some script execution is not initiated by the application, e.g. the initialization of global variables or the call to the script class destructor when destroying objects from the garbage collector. If these executions should be debugged, the application must set the context callback functions with a call to <a class=\"el\" href=\"classas_i_script_engine.html#ae5ba9fe99b72c60392cdaeef164f2c65\">asIScriptEngine::SetContextCallbacks</a>. The engine will invoke these callbacks to request a context from the application when it will execute a script internally. The application can then <br>\n attach the debugger to the context it provides to the engine. "
+  }
+]

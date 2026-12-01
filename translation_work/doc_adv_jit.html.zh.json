@@ -1,0 +1,126 @@
+[
+  {
+    "id": 0,
+    "html": "如何实现 JIT 编译器 "
+  },
+  {
+    "id": 1,
+    "html": "AngelScript 没有内置 JIT 编译器，而是提供了公共接口，允许接入外部实现的 JIT 编译器。"
+  },
+  {
+    "id": 2,
+    "html": "要使用 JIT 编译，需要在脚本字节码中加入少量额外指令，为 JIT 编译器提供提示，并标出虚拟机可以将控制权交给 JIT 函数的入口。默认情况下不会生成这些指令，必须通过引擎属性 <a class=\"el\" href=\"angelscript_8h.html#a53c2e8a74ade77c928316396394ebe0fa7ff74f4afa490b55839daaf217cf898c\">asEP_INCLUDE_JIT_INSTRUCTIONS</a> 显式开启。"
+  },
+  {
+    "id": 3,
+    "html": "目前支持两个版本的 JIT 编译器接口。默认使用版本 1；若要使用版本 2，需要调用 <a class=\"el\" href=\"classas_i_script_engine.html#a1bce4e5f573a2ca0ff55163e28f761dd\">SetEngineProperty</a>，将 <a class=\"el\" href=\"angelscript_8h.html#a53c2e8a74ade77c928316396394ebe0fae8543c9d253e4165cdb51bed5a42de7c\">asEP_JIT_INTERFACE_VERSION</a> 设置为 2。"
+  },
+  {
+    "id": 4,
+    "html": "<a class=\"anchor\" id=\"doc_adv_jit_v1\"></a>\nJIT 接口版本 1"
+  },
+  {
+    "id": 5,
+    "html": "使用版本 1 时，宿主应用程序设置 <a class=\"el\" href=\"classas_i_j_i_t_compiler.html\">asIJITCompiler</a>（调用 <a class=\"el\" href=\"classas_i_script_engine.html#a1b0a8474729b67cb6f7583707f0984c3\">SetJITCompiler</a>）后，AngelScript 会自动调用 <a class=\"el\" href=\"classas_i_j_i_t_compiler.html#aa6270727e61d8708d651a0f5faada695\">CompileFunction</a>，处理每个新编译或<a class=\"el\" href=\"doc_adv_precompile.html\">从预编译字节码加载</a>的脚本函数。生成的 <a class=\"el\" href=\"angelscript_8h.html#af9d3986a33c1bda5c4f82a7aaa0dfeeb\">asJITFunction</a> 会与脚本函数关联，并在该脚本函数的有效期内保持关联。脚本函数销毁时，AngelScript 会调用 <a class=\"el\" href=\"classas_i_j_i_t_compiler.html#afbf9390868269c9224df85d49aabd451\">ReleaseJITFunction</a> 进行清理。"
+  },
+  {
+    "id": 6,
+    "html": "版本 1 无法进行全局优化：JIT 编译器在生成机器码时只能看到当前正在编译的脚本函数，之后也不能回头更新已经生成的 JIT 函数。"
+  },
+  {
+    "id": 7,
+    "html": "<a class=\"anchor\" id=\"doc_adv_jit_v2\"></a>\nJIT 接口版本 2"
+  },
+  {
+    "id": 8,
+    "html": "使用版本 2 时，宿主应用程序设置 <a class=\"el\" href=\"classas_i_j_i_t_compiler_v2.html\">asIJITCompilerV2</a>（调用 <a class=\"el\" href=\"classas_i_script_engine.html#a1b0a8474729b67cb6f7583707f0984c3\">SetJITCompiler</a>）后，AngelScript 同样会自动调用 <a class=\"el\" href=\"classas_i_j_i_t_compiler_v2.html#a65ee6e2fe697ec05b7b642d74a0cfeac\">NewFunction</a>，处理每个新编译或<a class=\"el\" href=\"doc_adv_precompile.html\">从预编译字节码加载</a>的脚本函数。"
+  },
+  {
+    "id": 9,
+    "html": "区别在于，版本 2 不要求此时立即提供 JIT 函数。JIT 编译器可以等到整个脚本编译或加载完毕后再开始编译，这样就能查看全部函数，进行内联等全局优化。生成 <a class=\"el\" href=\"angelscript_8h.html#af9d3986a33c1bda5c4f82a7aaa0dfeeb\">asJITFunction</a> 后，需要调用 <a class=\"el\" href=\"classas_i_script_function.html#a614095fdaf5e06aeb2a42da432875d85\">SetJITFunction</a>，将它关联到相应的脚本函数。"
+  },
+  {
+    "id": 10,
+    "html": "如果不想通过 NewFunction 回调建立所有脚本函数的映射，也可以使用 <a class=\"el\" href=\"classas_i_script_engine.html#a861cafb5476e6f81d58d64708d670bff\">GetLastFunctionId</a> 和 <a class=\"el\" href=\"classas_i_script_engine.html#afc723dad40484bb3742574aa076d627f\">GetFunctionById</a> 遍历现有的脚本函数。"
+  },
+  {
+    "id": 11,
+    "html": "替换脚本函数关联的 JIT 函数，或销毁脚本函数时，AngelScript 都会调用 <a class=\"el\" href=\"classas_i_j_i_t_compiler_v2.html#aa907fbe6f38cb7fd55d5d768f1e15bca\">CleanFunction</a>。<a class=\"el\" href=\"classas_i_j_i_t_compiler_v2.html#aa907fbe6f38cb7fd55d5d768f1e15bca\">CleanFunction</a> 会对所有脚本函数调用，即使从未对某个脚本函数调用过 <a class=\"el\" href=\"classas_i_script_function.html#a614095fdaf5e06aeb2a42da432875d85\">SetJITFunction</a> 也不例外，以便 JIT 编译器清理在 <a class=\"el\" href=\"classas_i_j_i_t_compiler_v2.html#a65ee6e2fe697ec05b7b642d74a0cfeac\">NewFunction</a> 期间保存的数据。"
+  },
+  {
+    "id": 12,
+    "html": "<a class=\"anchor\" id=\"doc_adv_jit_3\"></a>\nJIT 函数的结构"
+  },
+  {
+    "id": 13,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#af9d3986a33c1bda5c4f82a7aaa0dfeeb\">JIT 编译后的函数</a>必须遵守一些规则，才能与虚拟机正确协作。设计上，虚拟机先将控制权交给 JIT 函数；需要挂起执行时，JIT 函数应更新虚拟机内部状态，再交还控制权，让虚拟机以后能够恢复执行。每次交还控制权前，都必须根据已执行的代码更新<a class=\"el\" href=\"structas_s_v_m_registers.html\">虚拟机寄存器</a>及栈中的值。"
+  },
+  {
+    "id": 14,
+    "html": "字节码中的特殊指令 <a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a6705ee9692b45f118cfe0ea24581fae5\">JitEntry</a> 标出虚拟机可以跳转到 JIT 函数的位置。这些指令通常出现在每条脚本语句处，以及调用其他函数的指令之后。因此，JIT 函数必须能根据 JitEntry 的操作数，从不同的位置开始执行。操作数的取值和解释方式由 JIT 编译器决定，但 0 是保留值，表示不应将控制权交给 JIT 函数。"
+  },
+  {
+    "id": 15,
+    "html": "有些字节码指令不应转换为原生代码，通常是会影响虚拟机整体状态的指令，例如建立新的脚本函数调用或从调用中返回。遇到这些指令时，JIT 函数应将控制权交还虚拟机，由虚拟机执行相应指令。"
+  },
+  {
+    "id": 16,
+    "html": "另一些指令可以只在 JIT 函数中实现部分逻辑，例如可能在特定条件下抛出异常的指令。以除法为例，除数为 0 时，虚拟机会设置异常并中止执行。对于这类指令，建议由 JIT 代码处理正常路径；需要抛出异常时，则退出 JIT 函数，转交虚拟机处理。"
+  },
+  {
+    "id": 17,
+    "html": "下面是一种可行的 JIT 函数结构："
+  },
+  {
+    "id": 18,
+    "html": "<a class=\"anchor\" id=\"doc_adv_jit_2\"></a>\n遍历字节码"
+  },
+  {
+    "id": 19,
+    "html": "读取字节码指令的操作数时，应使用以下宏。操作数的布局由 <a class=\"el\" href=\"angelscript_8h.html#ac58d23b688ddd6d6e788b034daf25df7\">asBCInfo</a> 数组确定。"
+  },
+  {
+    "id": 20,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a7b3dbfcc3928ddd853a4ee53cbc13b69\">asBC_DWORDARG</a>"
+  },
+  {
+    "id": 21,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a290586f7a153d5e8717b01680262b667\">asBC_INTARG</a>"
+  },
+  {
+    "id": 22,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a92e1437ea399e8c545e15bffd651f45f\">asBC_QWORDARG</a>"
+  },
+  {
+    "id": 23,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a0183edd413564ff4897eb4a2473d01f6\">asBC_FLOATARG</a>"
+  },
+  {
+    "id": 24,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#aac9eb586274fc44bb1b838d833963996\">asBC_PTRARG</a>"
+  },
+  {
+    "id": 25,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a942798ec89a8ac96550523d80570c703\">asBC_WORDARG0</a>"
+  },
+  {
+    "id": 26,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a0a704bf4db31deda2a69d3216312618c\">asBC_WORDARG1</a>"
+  },
+  {
+    "id": 27,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a2287157faea7f6d32b316c17e0858ddf\">asBC_SWORDARG0</a>"
+  },
+  {
+    "id": 28,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a92601565873cf5d29a6876c2638d7fec\">asBC_SWORDARG1</a>"
+  },
+  {
+    "id": 29,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a698449bbbe369b8a479fb0dd82c9b18e\">asBC_SWORDARG2</a>"
+  },
+  {
+    "id": 30,
+    "html": "每条<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0\">字节码</a>指令的作用可查阅<a class=\"el\" href=\"doc_adv_jit_1.html\">字节码指令</a>。如果需要了解精确行为，最好直接查看虚拟机的实现，即 asCScriptContext::ExecuteNext 方法。 "
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "id": 0,
+    "html": "游戏 "
+  },
+  {
+    "id": 1,
+    "html": "<b>路径：</b> /sdk/samples/game/"
+  },
+  {
+    "id": 2,
+    "html": "此示例展示将脚本库集成到游戏引擎中的一种方式。这是一个简单的游戏，玩家需要设法避免被僵尸吃掉。每种游戏对象类型都有独立的脚本控制其行为，这些脚本分别加载到各自的模块中。"
+  },
+  {
+    "id": 3,
+    "html": "<a class=\"el\" href=\"classas_i_script_module.html\">asIScriptModule</a>"
+  },
+  {
+    "id": 4,
+    "html": "<a class=\"el\" href=\"classas_i_type_info.html#a444104ea5c96540bc700d6f5c8b97d34\">asITypeInfo::SetUserData</a>"
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"el\" href=\"doc_global_interface.html\">接口</a>"
+  },
+  {
+    "id": 6,
+    "html": "<a class=\"el\" href=\"doc_script_class.html\">脚本类</a>"
+  },
+  {
+    "id": 7,
+    "html": "<a class=\"el\" href=\"doc_addon_build.html\">脚本构建器</a>"
+  },
+  {
+    "id": 8,
+    "html": "<a class=\"el\" href=\"doc_addon_handle.html\">ref 对象</a>"
+  },
+  {
+    "id": 9,
+    "html": "<a class=\"el\" href=\"doc_script_shared.html\">共享脚本实体</a> "
+  }
+]

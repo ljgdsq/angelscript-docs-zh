@@ -1,0 +1,146 @@
+[
+  {
+    "id": 0,
+    "html": "Template types "
+  },
+  {
+    "id": 1,
+    "html": "A template type in AngelScript works similarly to how templates work in C++. The scripts will be able to instantiate different forms of the template type by specifying which subtype that should be used. The methods for the instance will then be adapted to this subtype, so that the correct handling of parameters and return types will be applied."
+  },
+  {
+    "id": 2,
+    "html": "The implementation of the template type is not a C++ template though, instead it must be implemented as a generic class that can determine what to do dynamically at runtime based on the subtype for which it was instantiated. This is obviously a lot less efficient than having specific implementations for each type, and for that reason AngelScript permits the application to register a template specialization where the extra performance is needed."
+  },
+  {
+    "id": 3,
+    "html": "This gives the best of both worlds, performance where the subtype is known before hand, and support for all other types that cannot be pre-determined."
+  },
+  {
+    "id": 4,
+    "html": "<a class=\"anchor\" id=\"doc_adv_template_1\"></a>\nRegistering the template type"
+  },
+  {
+    "id": 5,
+    "html": "Template types can be either <a class=\"el\" href=\"doc_reg_basicref.html\">reference types</a> or <a class=\"el\" href=\"doc_register_val_type.html\">value types</a>. Both are registered in a similar manner with only a few differences."
+  },
+  {
+    "id": 6,
+    "html": "The name of the type is formed by the name of the template type plus the name of the subtype with angle brackets. Multiple subtypes can be informed, separated by comma. The type flag asOBJ_TEMPLATE must used to tell AngelScript that it is a template type that is being registered."
+  },
+  {
+    "id": 7,
+    "html": "The template type doesn't have to be <a class=\"el\" href=\"doc_gc_object.html\">garbage collected</a>, but since you may not know which subtypes it will be instantiated for, it is usually best to implement that support."
+  },
+  {
+    "id": 8,
+    "html": "When registering the behaviours, methods, and properties for the template type the type is identified with the name and subtype within angle brackets, but without the class token, e.g. <span class=\"tt\">myTemplate&lt;T&gt;</span>. The sub type is identified by just the name of the subtype as it was declared in the call to RegisterObjectType."
+  },
+  {
+    "id": 9,
+    "html": "The factory/construct behaviour for the template type is also different. In order for the implementation to know which subtype it is instantiated for, the factory/constructor receives the <a class=\"el\" href=\"classas_i_type_info.html\">asITypeInfo</a> of the template instance as a hidden first parameter. When registering the factory/constructor this hidden parameter is reflected in the declaration, for example as <span class=\"tt\">int &amp;in</span>."
+  },
+  {
+    "id": 10,
+    "html": "The list factory/constructor, used to instantiate objects with initialization lists, is registered in the same way, i.e.:"
+  },
+  {
+    "id": 11,
+    "html": "Remember that since the subtype must be determined dynamically at runtime, it is not possible to declare functions to receive the subtype by value, nor to return it by value. Instead you'll have to design the methods and behaviours to take the type by reference. It is possible to use object handles, but then the script engine won't be able to instantiate the template type for primitives and other values types."
+  },
+  {
+    "id": 12,
+    "html": "The same goes for object properties. Templates can have properties just like any other class, but the properties must not be of the template subtype, since it is not known at the time of registration the size of this type."
+  },
+  {
+    "id": 13,
+    "html": "See also"
+  },
+  {
+    "id": 14,
+    "html": "<a class=\"el\" href=\"doc_addon_array.html\">array template object</a>"
+  },
+  {
+    "id": 15,
+    "html": "<a class=\"anchor\" id=\"doc_adv_template_1_1\"></a>\nOn subtype replacement for template instances"
+  },
+  {
+    "id": 16,
+    "html": "When a template type is instanced in a declaration, e.g. a variable, the compiler enumerates all the members of the template type to verify if any subtype is used which requires replacement. In most cases the replacement is a direct one-to-one mapping, but in cases where the subtype is used as a const parameter reference, then an additional instruction may be needed to get the expected behaviour."
+  },
+  {
+    "id": 17,
+    "html": "The following shows a method registered to take the subtype T as a const ref."
+  },
+  {
+    "id": 18,
+    "html": "If this template is instantiated with a handle as a subtype, e.g. <span class=\"tt\">array&lt;Obj@&gt;</span>, then the method will become:"
+  },
+  {
+    "id": 19,
+    "html": "This means that that the parameter takes the handle to a non-read only Obj. The actual handle cannot be modified, but the object the handle refers to can still be modified by the method. This in turn makes it impossible for a script to call the method if the handle the script has is read only."
+  },
+  {
+    "id": 20,
+    "html": "To allow the application developer to say that the method should allow handles to read only objects, a special keyword <span class=\"tt\">if_handle_then_const</span> should be used."
+  },
+  {
+    "id": 21,
+    "html": "Now this becomes:"
+  },
+  {
+    "id": 22,
+    "html": "This means that the parameter takes a const handle to a read only Obj, i.e. both the handle itself and the object instance it refers to cannot be modified by the method. Now the script will be able to call the method both with read only handles and non-read only handles."
+  },
+  {
+    "id": 23,
+    "html": "<a class=\"anchor\" id=\"doc_adv_template_1_child\"></a>\nChild funcdefs of templates"
+  },
+  {
+    "id": 24,
+    "html": "If you want to implement a callback method on the template type that takes a funcdef, and that funcdef itself depends on the template subtypes, then you must register the funcdef as a child of the template type."
+  },
+  {
+    "id": 25,
+    "html": "The callback itself is used normally, as in <a class=\"el\" href=\"doc_callbacks.html\">Funcdefs and script callback functions</a>."
+  },
+  {
+    "id": 26,
+    "html": "See also"
+  },
+  {
+    "id": 27,
+    "html": "The sort method on the <a class=\"el\" href=\"doc_addon_array.html\">script array add-on</a>"
+  },
+  {
+    "id": 28,
+    "html": "<a class=\"anchor\" id=\"doc_adv_template_4\"></a>\nValidating template instantiations at compile time"
+  },
+  {
+    "id": 29,
+    "html": "In order to avoid unnecessary runtime validations of invalid template instantiations, the application should preferably register the <a class=\"el\" href=\"angelscript_8h.html#a7e38df5b10ec8cbf2a688f1d114097c5a8c9afe12ff833cd09bd893e1408b9103\">asBEHAVE_TEMPLATE_CALLBACK</a> behaviour. This is a special behaviour function that the script engine will invoke every time a new template instance type is generated. The callback function can then perform necessary validations to verify if the type can be handled, and if not tell the engine that the instance isn't supported."
+  },
+  {
+    "id": 30,
+    "html": "The callback function must be a global function that receives an <a class=\"el\" href=\"classas_i_type_info.html\" title=\"The interface for describing types This interface is used to describe the types in the script engine.\">asITypeInfo</a> pointer, and should return a boolean. If the template instance is valid the return value should be true."
+  },
+  {
+    "id": 31,
+    "html": "The function should also take a second parameter with an output reference to a boolean. This parameter should be set to true by the function if the template instance should not be garbage collected, which will make AngelScript clear the asOBJ_GC flag for the object type. If the template instance cannot form any circular references, then it doesn't need to be garbage collected, which reduces the work that has to be done by the garbage collector."
+  },
+  {
+    "id": 32,
+    "html": "Here's an example callback function:"
+  },
+  {
+    "id": 33,
+    "html": "<a class=\"anchor\" id=\"doc_adv_template_2\"></a>\nTemplate specializations"
+  },
+  {
+    "id": 34,
+    "html": "When registering a template specialization you override the template instance that AngelScript would normally do when compiling a declaration with the template type. This allow the application to register a completely different object with its own implementation for template specializations. Obviously it is recommended that the template specialization is registered so that to the script writer it is transparent, i.e. try to avoid having different method names or behaviours for the template type and template specializations."
+  },
+  {
+    "id": 35,
+    "html": "With the exception of the type name, a template specialization is registered exactly like a <a class=\"el\" href=\"doc_register_type.html\">normal type</a>. The template specialization must be registered in the same namespace as the template itself."
+  }
+]

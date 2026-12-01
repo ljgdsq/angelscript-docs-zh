@@ -1,0 +1,30 @@
+[
+  {
+    "id": 0,
+    "html": "Exception routines "
+  },
+  {
+    "id": 1,
+    "html": "<b>Path:</b> /sdk/add_on/scripthelper/"
+  },
+  {
+    "id": 2,
+    "html": "The exception handling routines are registered by the application with a call to RegisterExceptionRoutines."
+  },
+  {
+    "id": 3,
+    "html": "<a class=\"anchor\" id=\"doc_addon_helpers_try_1\"></a>\nPublic C++ interface"
+  },
+  {
+    "id": 4,
+    "html": "<a class=\"anchor\" id=\"doc_add_helpers_try_2\"></a>\nPublic script interface"
+  },
+  {
+    "id": 5,
+    "html": "See also"
+  },
+  {
+    "id": 6,
+    "html": "<a class=\"el\" href=\"doc_script_stdlib_exception.html\">Exception handling</a> "
+  }
+]

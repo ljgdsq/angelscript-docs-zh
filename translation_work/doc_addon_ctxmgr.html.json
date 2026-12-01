@@ -1,0 +1,54 @@
+[
+  {
+    "id": 0,
+    "html": "Context manager "
+  },
+  {
+    "id": 1,
+    "html": "<b>Path:</b> /sdk/add_on/contextmgr/"
+  },
+  {
+    "id": 2,
+    "html": "The <code>CContextMgr</code> is a class designed to aid the management of multiple simultaneous scripts executing in parallel. It supports both <a class=\"el\" href=\"doc_adv_concurrent.html\">concurrent script threads</a> and <a class=\"el\" href=\"doc_adv_coroutine.html\">co-routines</a>."
+  },
+  {
+    "id": 3,
+    "html": "If the application doesn't need multiple contexts, i.e. all scripts that are executed always complete before the next script is executed, then this class is not necessary."
+  },
+  {
+    "id": 4,
+    "html": "The context manager uses <a class=\"el\" href=\"classas_i_script_engine.html#a14fcb46b5193d8fd43680a5513d60200\">asIScriptEngine::RequestContext</a> to take advantage of any context callbacks registered with the engine, e.g. for debugging or pooling."
+  },
+  {
+    "id": 5,
+    "html": "Multiple context managers can be used, for example when you have a group of scripts controlling in-game objects, and another group of scripts controlling GUI elements, then each of these groups may be managed by different context managers."
+  },
+  {
+    "id": 6,
+    "html": "Observe that the context manager class hasn't been designed for multi-threading, so you need to be careful if your application needs to execute scripts from multiple threads."
+  },
+  {
+    "id": 7,
+    "html": "See also"
+  },
+  {
+    "id": 8,
+    "html": "The samples <a class=\"el\" href=\"doc_samples_concurrent.html\">Concurrent scripts</a> and <a class=\"el\" href=\"doc_samples_corout.html\">Co-routines</a> for uses"
+  },
+  {
+    "id": 9,
+    "html": "<a class=\"anchor\" id=\"doc_addon_ctxmgr_1\"></a>\nPublic C++ interface"
+  },
+  {
+    "id": 10,
+    "html": "<a class=\"anchor\" id=\"doc_addon_ctxmgr_2\"></a>\nPublic script interface"
+  },
+  {
+    "id": 11,
+    "html": "See also"
+  },
+  {
+    "id": 12,
+    "html": "<a class=\"el\" href=\"doc_script_stdlib_coroutine.html\">Co-routines</a> "
+  }
+]

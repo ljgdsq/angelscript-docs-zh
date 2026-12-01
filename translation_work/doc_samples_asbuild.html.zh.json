@@ -1,0 +1,46 @@
+[
+  {
+    "id": 0,
+    "html": "通用编译器 "
+  },
+  {
+    "id": 1,
+    "html": "<b>路径：</b> /sdk/samples/asbuild/"
+  },
+  {
+    "id": 2,
+    "html": "此示例展示如何构建通用字节码编译器，以便离线编译脚本。它读取定义宿主应用程序接口的配置文件，使用占位函数和属性注册该接口，然后编译脚本，并将字节码保存到磁盘文件。"
+  },
+  {
+    "id": 3,
+    "html": "建议调用 <a class=\"el\" href=\"doc_addon_helpers.html\">WriteConfigToFile</a> 辅助函数，自动生成配置文件。应由将来执行这些字节码的宿主应用程序，在完整注册其接口后调用此函数。"
+  },
+  {
+    "id": 4,
+    "html": "<a class=\"el\" href=\"doc_adv_precompile.html\">预编译字节码</a>"
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"el\" href=\"doc_addon_build.html\">脚本构建器</a>"
+  },
+  {
+    "id": 6,
+    "html": "<a class=\"el\" href=\"classas_i_script_engine.html#a74192fe950808eb72a64e3e371f0ea02\">asIScriptEngine::SetMessageCallback</a>"
+  },
+  {
+    "id": 7,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a53c2e8a74ade77c928316396394ebe0facac241d97facce4eaf9e5b0ca40dfcf1\">asEP_INIT_GLOBAL_VARS_AFTER_BUILD</a>"
+  },
+  {
+    "id": 8,
+    "html": "<a class=\"el\" href=\"classas_i_script_engine.html#a57ecbd86ae9370684877c755e83cef0d\">asIScriptEngine::ParseToken</a>"
+  },
+  {
+    "id": 9,
+    "html": "<a class=\"el\" href=\"classas_i_script_module.html#ac6cd95dd97cc6abf28ab4d82257f5aeb\">asIScriptModule::SaveByteCode</a>"
+  },
+  {
+    "id": 10,
+    "html": "<a class=\"el\" href=\"classas_i_binary_stream.html\">asIBinaryStream</a> "
+  }
+]

@@ -1,0 +1,150 @@
+[
+  {
+    "id": 0,
+    "html": "序列化 "
+  },
+  {
+    "id": 1,
+    "html": "要序列化脚本，宿主应用程序必须能够遍历与脚本有关的所有变量和对象，并以日后可以恢复的方式保存其内容。对于简单值，这很容易；但对于对象和句柄，情况会更复杂，因为需要跟踪对象之间的引用关系，以及脚本定义类和宿主应用程序注册类型的内部结构。"
+  },
+  {
+    "id": 2,
+    "html": "如何遍历变量和对象成员，已在<a class=\"el\" href=\"doc_adv_reflection.html\">反射</a>一文中介绍，因此本文将重点说明值的保存和恢复。"
+  },
+  {
+    "id": 3,
+    "html": "可以查看<a class=\"el\" href=\"doc_addon_serializer.html\">序列化器</a>扩展库的源代码，了解序列化的示例实现。"
+  },
+  {
+    "id": 4,
+    "html": "另请参阅"
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"el\" href=\"doc_adv_dynamic_build.html#doc_adv_dynamic_build_hot\">脚本热重载</a>"
+  },
+  {
+    "id": 6,
+    "html": "<a class=\"anchor\" id=\"doc_serialization_modules\"></a>\n模块的序列化"
+  },
+  {
+    "id": 7,
+    "html": "要序列化脚本模块，需要枚举所有全局变量，并<a class=\"el\" href=\"#doc_serialization_vars\">逐个进行序列化</a>。"
+  },
+  {
+    "id": 8,
+    "html": "反序列化模块时，先按正常方式从<a class=\"el\" href=\"doc_compile_script.html\">脚本源代码</a>进行编译，或<a class=\"el\" href=\"doc_adv_precompile.html\">加载预编译字节码</a>；不过，在此之前，必须<a class=\"el\" href=\"classas_i_script_engine.html#a1bce4e5f573a2ca0ff55163e28f761dd\">关闭引擎属性 asEP_INIT_GLOBAL_VARS_AFTER_BUILD</a>，禁用全局变量初始化。"
+  },
+  {
+    "id": 9,
+    "html": "<a class=\"anchor\" id=\"doc_serialization_vars\"></a>\n全局变量的序列化"
+  },
+  {
+    "id": 10,
+    "html": "要序列化全局变量，需要用其名称和命名空间作为变量的键，并获取变量的类型 ID 和地址。可以通过 <a class=\"el\" href=\"classas_i_script_module.html#a939e6caf004c6fdae78fe89bb244d962\">asIScriptModule::GetGlobalVar</a> 和 <a class=\"el\" href=\"classas_i_script_module.html#aa305c506281141e0da4cb77b944d9494\">asIScriptModule::GetAddressOfGlobalVar</a> 方法获取这些信息。如果类型 ID 表示基本类型，可以直接保存其值。如果是句柄或引用，则需要序列化引用本身及其所引用的对象。如果类型 ID 表示对象类型，则应<a class=\"el\" href=\"#doc_serialization_objects\">序列化对象</a>及其内容。"
+  },
+  {
+    "id": 11,
+    "html": "反序列化全局变量时，先使用名称和命名空间查找它，再通过 GetAddressOfGlobalVar 获取需要用序列化内容恢复的内存地址。"
+  },
+  {
+    "id": 12,
+    "html": "<a class=\"anchor\" id=\"doc_serialization_objects\"></a>\n对象的序列化"
+  },
+  {
+    "id": 13,
+    "html": "序列化脚本对象时，应使用 <a class=\"el\" href=\"classas_i_script_object.html\">asIScriptObject</a> 接口遍历成员并保存其内容。请记住，对象可以持有指向其他对象、甚至指向自身的引用，因此必须跟踪已序列化的对象实例；同一对象再次出现时，只需保存一个引用。"
+  },
+  {
+    "id": 14,
+    "html": "反序列化脚本对象时，应先使用 <a class=\"el\" href=\"classas_i_script_engine.html#ae1ce277867b06582353348f33a6837aa\">asIScriptEngine::CreateUninitializedScriptObject</a> 分配内存，避免执行构造函数，然后遍历成员以恢复其内容。"
+  },
+  {
+    "id": 15,
+    "html": "对于宿主应用程序注册的类型，显然需要自行提供实现，因为脚本引擎不了解这些类型的完整内容，因而无法提供序列化接口。"
+  },
+  {
+    "id": 16,
+    "html": "<a class=\"anchor\" id=\"doc_serialization_contexts\"></a>\n上下文的序列化"
+  },
+  {
+    "id": 17,
+    "html": "序列化脚本上下文时，需要保存完整的调用栈，包括所有函数调用、局部变量、寄存器等。为此，应使用 <a class=\"el\" href=\"classas_i_script_context.html\">asIScriptContext</a> 接口。"
+  },
+  {
+    "id": 18,
+    "html": "使用 <a class=\"el\" href=\"classas_i_script_context.html#aab359abc4563a8439338bfd655824bd7\">GetCallstackSize</a> 获取调用栈的大小"
+  },
+  {
+    "id": 19,
+    "html": "对每个调用栈条目，执行以下操作："
+  },
+  {
+    "id": 20,
+    "html": "使用 <a class=\"el\" href=\"classas_i_script_context.html#a84b6df2e303216afdc9859157e92fd12\">GetCallStateRegisters</a> 保存寄存器，即程序指针、栈指针等"
+  },
+  {
+    "id": 21,
+    "html": "使用 <a class=\"el\" href=\"classas_i_script_context.html#a3d735c6c7c5a166302cc4ba8ea38e3e8\">GetVarCount</a>、<a class=\"el\" href=\"classas_i_script_context.html#a624d083a5890e2de678eae3277b450d7\">GetVar</a> 和 <a class=\"el\" href=\"classas_i_script_context.html#a1f9f028a1fb9e9834487eece12d06f8a\">GetAddressOfVar</a> 保存所有局部变量，包括未命名的临时变量"
+  },
+  {
+    "id": 22,
+    "html": "使用 <a class=\"el\" href=\"classas_i_script_context.html#a7f5635bba06dc5ee2fd4b0dd05a03dcb\">GetArgsOnStackCount</a> 和 <a class=\"el\" href=\"classas_i_script_context.html#a058814abeabfd6819120499b8517f9c9\">GetArgOnStack</a> 保存为后续函数调用而压入栈中的值"
+  },
+  {
+    "id": 23,
+    "html": "使用 <a class=\"el\" href=\"classas_i_script_context.html#a7301c742aaca2d95278fd0a2c3725637\">GetStateRegisters</a> 保存其他上下文寄存器<br>\n"
+  },
+  {
+    "id": 24,
+    "html": "要反序列化上下文，请按以下步骤操作："
+  },
+  {
+    "id": 25,
+    "html": "调用 <a class=\"el\" href=\"classas_i_script_context.html#a6a1460706a70c27ec4542dbcb7379391\">StartDeserialization</a>，通知上下文即将进行反序列化"
+  },
+  {
+    "id": 26,
+    "html": "对于先前保存的每个调用栈条目，执行以下操作："
+  },
+  {
+    "id": 27,
+    "html": "调用 <a class=\"el\" href=\"classas_i_script_context.html#a4bb456f49a8caaa36db7c971c58b56c7\">PushFunction</a>，为一个调用栈条目预留空间"
+  },
+  {
+    "id": 28,
+    "html": "调用 <a class=\"el\" href=\"classas_i_script_context.html#a99dcf986ed3c381e727276a7f19d200c\">SetCallStateRegisters</a> 恢复寄存器"
+  },
+  {
+    "id": 29,
+    "html": "使用 <a class=\"el\" href=\"classas_i_script_context.html#a624d083a5890e2de678eae3277b450d7\">GetVar</a> 和 <a class=\"el\" href=\"classas_i_script_context.html#a1f9f028a1fb9e9834487eece12d06f8a\">GetAddressOfVar</a> 恢复所有局部变量"
+  },
+  {
+    "id": 30,
+    "html": "使用 <a class=\"el\" href=\"classas_i_script_context.html#a058814abeabfd6819120499b8517f9c9\">GetArgOnStack</a> 恢复压入栈中的值"
+  },
+  {
+    "id": 31,
+    "html": "调用 <a class=\"el\" href=\"classas_i_script_context.html#a9585faeead1cbe82065132b85ffb2db8\">SetStateRegisters</a> 恢复其他上下文寄存器"
+  },
+  {
+    "id": 32,
+    "html": "调用 <a class=\"el\" href=\"classas_i_script_context.html#ae804cb97a93a4524c0cd374d82ebaa9c\">FinishDeserialization</a>，完成反序列化并允许恢复执行"
+  },
+  {
+    "id": 33,
+    "html": "<a class=\"anchor\" id=\"Limitations\"></a>\n限制"
+  },
+  {
+    "id": 34,
+    "html": "上下文序列化存在以下一些限制："
+  },
+  {
+    "id": 35,
+    "html": "序列化依赖平台，即不能在 32 位平台上序列化上下文后，再在 64 位平台上反序列化，反之亦然"
+  },
+  {
+    "id": 36,
+    "html": "对修改后的脚本进行<a class=\"el\" href=\"doc_adv_dynamic_build.html#doc_adv_dynamic_build_hot\">热重载</a>后，再尝试反序列化上下文会产生未定义行为，而且很可能导致崩溃 "
+  }
+]

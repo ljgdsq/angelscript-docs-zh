@@ -1,0 +1,42 @@
+[
+  {
+    "id": 0,
+    "html": "Debugger "
+  },
+  {
+    "id": 1,
+    "html": "<b>Path:</b> /sdk/add_on/debugger/"
+  },
+  {
+    "id": 2,
+    "html": "The <code>CDebugger</code> implements common debugging functionality for scripts, e.g. setting breakpoints, stepping through the code, examining values of variables, etc."
+  },
+  {
+    "id": 3,
+    "html": "To use the debugger the line callback should be set in the context. This will allow the debugger to take over whenever a breakpoint is reached, so the script can be debugged."
+  },
+  {
+    "id": 4,
+    "html": "By default the debugger uses the standard in and standard out streams to interact with the user, but this can be easily overloaded by deriving from the <code>CDebugger</code> class and implementing the methods <code>TakeCommands</code> and <code>Output</code>. With this it is possible to implement a graphical interface, or even remote debugging for an application."
+  },
+  {
+    "id": 5,
+    "html": "The application developer may also be interested in registering to-string callbacks for registered types with calls to <code>RegisterToStringCallback</code>. Optionally the <code>ToString</code> method in the debugger can be overridden to implement custom to-string logic."
+  },
+  {
+    "id": 6,
+    "html": "See also"
+  },
+  {
+    "id": 7,
+    "html": "The sample <a class=\"el\" href=\"doc_samples_asrun.html\">Command line runner</a> for a complete example of how to use the debugger"
+  },
+  {
+    "id": 8,
+    "html": "<a class=\"anchor\" id=\"doc_addon_debugger_1\"></a>\nPublic C++ interface"
+  },
+  {
+    "id": 9,
+    "html": "<a class=\"anchor\" id=\"doc_addon_debugger_2\"></a>\nExample usage"
+  }
+]

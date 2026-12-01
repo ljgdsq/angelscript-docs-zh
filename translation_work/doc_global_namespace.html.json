@@ -1,0 +1,38 @@
+[
+  {
+    "id": 0,
+    "html": "Namespaces "
+  },
+  {
+    "id": 1,
+    "html": "Namespaces can be used to organize large projects in logical units that may be easier to remember. When using namespaces it is also not necessary to worry about using names for entities that may exist in a different part of the project under a different namespace."
+  },
+  {
+    "id": 2,
+    "html": "Observe that in order to refer to an entity from a different namespace the scoping operator must be used, unless it is a parent namespace in which case it is only necessary if the child namespace declare the same entity."
+  },
+  {
+    "id": 3,
+    "html": "A namespace can have same name as a class. This is useful to indicate that the global entities declared in the namespace are related to the class."
+  },
+  {
+    "id": 4,
+    "html": "<a class=\"anchor\" id=\"doc_global_using_ns\"></a>\nUsing namespace"
+  },
+  {
+    "id": 5,
+    "html": "In order to avoid having to always prefix symbols with their namespace it is also possible to use 'using namespace' to tell the compiler to also search for symbols in a specific namespace."
+  },
+  {
+    "id": 6,
+    "html": "If 'using namespace' is used globally or within a namespace, the symbols from the given namespace will be visible throughout the entire enclosing namespace."
+  },
+  {
+    "id": 7,
+    "html": "See also"
+  },
+  {
+    "id": 8,
+    "html": "<a class=\"el\" href=\"doc_script_statements.html#using_ns\">Statement 'using namespace'</a> "
+  }
+]

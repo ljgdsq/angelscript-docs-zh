@@ -1,0 +1,18 @@
+[
+  {
+    "id": 0,
+    "html": "扩展库 "
+  },
+  {
+    "id": 1,
+    "html": "本页简要介绍 /sdk/add_on/ 文件夹中提供的扩展库。"
+  },
+  {
+    "id": 2,
+    "html": "<a class=\"el\" href=\"doc_addon_application.html\">宿主应用程序模块</a>"
+  },
+  {
+    "id": 3,
+    "html": "<a class=\"el\" href=\"doc_addon_script.html\">脚本扩展</a> "
+  }
+]

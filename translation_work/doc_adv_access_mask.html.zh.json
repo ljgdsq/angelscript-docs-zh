@@ -1,0 +1,42 @@
+[
+  {
+    "id": 0,
+    "html": "访问掩码与不同接口的开放方式 "
+  },
+  {
+    "id": 1,
+    "html": "宿主应用程序可能需要向不同类型的脚本开放不同的接口。例如，游戏实体可能只能访问特定的一组函数，而 GUI 脚本则可以访问完全不同的一组函数。"
+  },
+  {
+    "id": 2,
+    "html": "为此，宿主应用程序可以在注册接口时设置位掩码，然后在构建脚本时使用该位掩码，决定脚本能够或不能访问哪些内容。"
+  },
+  {
+    "id": 3,
+    "html": "可以为宿主应用程序接口中的以下实体定义访问掩码："
+  },
+  {
+    "id": 4,
+    "html": "<a class=\"el\" href=\"classas_i_script_engine.html#a2f84b9b51733f22c68b8448b02c2f1c7\">全局函数</a>"
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"el\" href=\"classas_i_script_engine.html#aacd32f32b2922b8ffaed204812013169\">全局属性</a>"
+  },
+  {
+    "id": 6,
+    "html": "<a class=\"el\" href=\"classas_i_script_engine.html#a576000fd0bb13ab795e8d2bb1f18a7a3\">对象类型</a>"
+  },
+  {
+    "id": 7,
+    "html": "<a class=\"el\" href=\"classas_i_script_engine.html#ad74043be9cc30f105c62f482ca720574\">类型的各个方法</a>"
+  },
+  {
+    "id": 8,
+    "html": "<a class=\"el\" href=\"classas_i_script_engine.html#a0aa35bf824180fe6aed685b40f0e8c34\">类型的各个属性</a>"
+  },
+  {
+    "id": 9,
+    "html": "<a class=\"el\" href=\"classas_i_script_engine.html#a9f122dd87394f3a83ac766ea19f37317\">各个对象行为</a> "
+  }
+]

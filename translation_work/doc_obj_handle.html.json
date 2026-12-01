@@ -1,0 +1,54 @@
+[
+  {
+    "id": 0,
+    "html": "Object handles to the application "
+  },
+  {
+    "id": 1,
+    "html": "In AngelScript an object handle is a reference counted pointer to an object. In the scripts they are used to pass the objects around by reference instead of by value. Depending on how an application type is registered the type will support handles."
+  },
+  {
+    "id": 2,
+    "html": "See also"
+  },
+  {
+    "id": 3,
+    "html": "<a class=\"el\" href=\"doc_register_type.html\">Registering an object type</a>, <a class=\"el\" href=\"doc_script_handle.html\">Object handles</a> in the script language"
+  },
+  {
+    "id": 4,
+    "html": "<a class=\"anchor\" id=\"doc_obj_handle_3\"></a>\nManaging the reference counter in functions"
+  },
+  {
+    "id": 5,
+    "html": "Whenever the object handle is passed by value from the application to the script engine, or vice versa its reference should be accounted for. This means that the application must release any object handles it receives as parameters when it no longer needs them, it also means that the application must increase the reference counter for any object handle being returned to the script engine. This also applies to the <a class=\"el\" href=\"doc_generic.html\">generic calling convention</a>."
+  },
+  {
+    "id": 6,
+    "html": "A function that creates an object and returns it to the script engine might look like this:"
+  },
+  {
+    "id": 7,
+    "html": "A function that receives an object handle from the script and stores it in a global variable might look like this:"
+  },
+  {
+    "id": 8,
+    "html": "A function that retrieves a previously stored object handle might look like this:"
+  },
+  {
+    "id": 9,
+    "html": "A function that receives an object handle in the parameter, but doesn't store it looks like this:"
+  },
+  {
+    "id": 10,
+    "html": "<a class=\"anchor\" id=\"doc_obj_handle_4\"></a>\nAuto handles can make it easier"
+  },
+  {
+    "id": 11,
+    "html": "The application can use auto handles (@+) to alleviate some of the work of managing the reference counter. When registering the function or method with AngelScript, add a plus sign to the object handles that AngelScript should automatically manage. For parameters AngelScript will then release the reference after the function returns, and for the return value AngelScript will increase the reference on the returned pointer. The reference for the returned value is increased before the parameters are released, so it is possible to have the function return one of the parameters."
+  },
+  {
+    "id": 12,
+    "html": "The auto handles works the same way for the <a class=\"el\" href=\"doc_generic.html\">generic calling convention</a>. "
+  }
+]

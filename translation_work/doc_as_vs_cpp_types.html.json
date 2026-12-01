@@ -1,0 +1,402 @@
+[
+  {
+    "id": 0,
+    "html": "Datatypes in AngelScript and C++ "
+  },
+  {
+    "id": 1,
+    "html": "<a class=\"anchor\" id=\"doc_as_vs_cpp_types_1\"></a>\nPrimitives"
+  },
+  {
+    "id": 2,
+    "html": "Primitives in AngelScript have direct matches in C++."
+  },
+  {
+    "id": 3,
+    "html": "AngelScript"
+  },
+  {
+    "id": 4,
+    "html": "C++"
+  },
+  {
+    "id": 5,
+    "html": "Size (bits)"
+  },
+  {
+    "id": 6,
+    "html": "void "
+  },
+  {
+    "id": 7,
+    "html": "void "
+  },
+  {
+    "id": 8,
+    "html": "0 "
+  },
+  {
+    "id": 9,
+    "html": "int8 "
+  },
+  {
+    "id": 10,
+    "html": "signed char "
+  },
+  {
+    "id": 11,
+    "html": "8 "
+  },
+  {
+    "id": 12,
+    "html": "int16 "
+  },
+  {
+    "id": 13,
+    "html": "signed short "
+  },
+  {
+    "id": 14,
+    "html": "16 "
+  },
+  {
+    "id": 15,
+    "html": "int "
+  },
+  {
+    "id": 16,
+    "html": "signed int (*) "
+  },
+  {
+    "id": 17,
+    "html": "32 "
+  },
+  {
+    "id": 18,
+    "html": "int64 "
+  },
+  {
+    "id": 19,
+    "html": "signed int64_t "
+  },
+  {
+    "id": 20,
+    "html": "64 "
+  },
+  {
+    "id": 21,
+    "html": "uint8 "
+  },
+  {
+    "id": 22,
+    "html": "unsigned char "
+  },
+  {
+    "id": 23,
+    "html": "8 "
+  },
+  {
+    "id": 24,
+    "html": "uint16"
+  },
+  {
+    "id": 25,
+    "html": "unsigned short "
+  },
+  {
+    "id": 26,
+    "html": "16 "
+  },
+  {
+    "id": 27,
+    "html": "uint "
+  },
+  {
+    "id": 28,
+    "html": "unsigned int (*) "
+  },
+  {
+    "id": 29,
+    "html": "32 "
+  },
+  {
+    "id": 30,
+    "html": "uint64"
+  },
+  {
+    "id": 31,
+    "html": "unsigned uint64_t "
+  },
+  {
+    "id": 32,
+    "html": "64 "
+  },
+  {
+    "id": 33,
+    "html": "float "
+  },
+  {
+    "id": 34,
+    "html": "float "
+  },
+  {
+    "id": 35,
+    "html": "32 "
+  },
+  {
+    "id": 36,
+    "html": "double"
+  },
+  {
+    "id": 37,
+    "html": "double "
+  },
+  {
+    "id": 38,
+    "html": "64 "
+  },
+  {
+    "id": 39,
+    "html": "bool "
+  },
+  {
+    "id": 40,
+    "html": "bool "
+  },
+  {
+    "id": 41,
+    "html": "8 (**)"
+  },
+  {
+    "id": 42,
+    "html": "(*) An int can actually be of varying size on different platforms in C++, but most commonly it is 32 bits long. AngelScript will always assume 32 bits though."
+  },
+  {
+    "id": 43,
+    "html": "(**) On 32 bit PowerPC platforms the bool type commonly have the size of 32 bit, when compiled on such platforms AngelScript also uses 32 bits for the bool type"
+  },
+  {
+    "id": 44,
+    "html": "<a class=\"anchor\" id=\"doc_as_vs_cpp_types_5\"></a>\nStrings"
+  },
+  {
+    "id": 45,
+    "html": "AngelScript expects the application to register its own <a class=\"el\" href=\"doc_strings.html\">string type</a>, so the string types should match perfectly."
+  },
+  {
+    "id": 46,
+    "html": "The char* string type that is so convenient in C++ is however very difficult to use in a scripted environment where you do not have full control over how it is used. For that reason it is recommended that you wrap any functions that use the char* string type so that the string is properly converted to an object that can be safely handled by both the application and the script engine, e.g. std::string or another class of your preference."
+  },
+  {
+    "id": 47,
+    "html": "<a class=\"anchor\" id=\"doc_as_vs_cpp_types_2\"></a>\nArrays"
+  },
+  {
+    "id": 48,
+    "html": "AngelScript also expects the application to register the type that should be used for <a class=\"el\" href=\"doc_arrays.html\">dynamic arrays</a>. Normally this is done by registering the <a class=\"el\" href=\"doc_addon_array.html\">array template object</a> add-on, but the application is free to do it differently."
+  },
+  {
+    "id": 49,
+    "html": "It is also possible to have different object types for different array types, so the application can match the array type exactly with the types used in C++."
+  },
+  {
+    "id": 50,
+    "html": "<a class=\"anchor\" id=\"doc_as_vs_cpp_types_3\"></a>\nObject handles"
+  },
+  {
+    "id": 51,
+    "html": "The AngelScript object handles are reference counted pointers to objects. This means that for object handles to work, the object must have some way of counting references, for example an AddRef/Release method pair."
+  },
+  {
+    "id": 52,
+    "html": "When AngelScript passes an object handle by value to a function it increases the reference count to count for the argument instance, thus the function is responsible for releasing the reference once it is finished with it. In the same manner AngelScript expects any handle returned from a function to already have the reference accounted for."
+  },
+  {
+    "id": 53,
+    "html": "However, when registering functions/methods with AngelScript the application can tell the library that it should automatically take care of releasing the handle references once a function return, likewise for returned handles. This is done by adding a + sign to the @ type modifier. When doing this an object handle can be safely passed to a C++ function that expects a normal pointer, but don't release it afterwards."
+  },
+  {
+    "id": 54,
+    "html": "The syntax for using object handles in AngelScript is similar to C++ references, except the handles can be null and can be reassigned."
+  },
+  {
+    "id": 55,
+    "html": "AngelScript handle"
+  },
+  {
+    "id": 56,
+    "html": "C++ pointer"
+  },
+  {
+    "id": 57,
+    "html": "C++ reference"
+  },
+  {
+    "id": 58,
+    "html": "obj @m_obj;"
+  },
+  {
+    "id": 59,
+    "html": "obj *m_obj = nullptr;"
+  },
+  {
+    "id": 60,
+    "html": "n/a"
+  },
+  {
+    "id": 61,
+    "html": "obj @m_obj = aReference;"
+  },
+  {
+    "id": 62,
+    "html": "obj *m_obj = aReference;"
+  },
+  {
+    "id": 63,
+    "html": "obj &m_obj = *aReference;"
+  },
+  {
+    "id": 64,
+    "html": "m_obj = aValue;"
+  },
+  {
+    "id": 65,
+    "html": "*m_obj = aValue;"
+  },
+  {
+    "id": 66,
+    "html": "m_obj = aValue;"
+  },
+  {
+    "id": 67,
+    "html": "@m_obj = aReference;"
+  },
+  {
+    "id": 68,
+    "html": "m_obj = aReference;"
+  },
+  {
+    "id": 69,
+    "html": "n/a"
+  },
+  {
+    "id": 70,
+    "html": "m_obj.callMe();"
+  },
+  {
+    "id": 71,
+    "html": "m_obj->callMe();"
+  },
+  {
+    "id": 72,
+    "html": "m_obj.callMe()"
+  },
+  {
+    "id": 73,
+    "html": "See also"
+  },
+  {
+    "id": 74,
+    "html": "<a class=\"el\" href=\"doc_obj_handle.html\">Object handles to the application</a>"
+  },
+  {
+    "id": 75,
+    "html": "<a class=\"anchor\" id=\"doc_as_vc_cpp_types_5\"></a>\nScript classes and interfaces"
+  },
+  {
+    "id": 76,
+    "html": "All script classes and interfaces are seen as the <a class=\"el\" href=\"classas_i_script_object.html\">asIScriptObject</a> type by the application. The <a class=\"el\" href=\"classas_i_script_object.html\">asIScriptObject</a> interface has methods to determine the actual type of the script class or interface, as well as to interact with the actual object instance."
+  },
+  {
+    "id": 77,
+    "html": "See also"
+  },
+  {
+    "id": 78,
+    "html": "<a class=\"el\" href=\"doc_use_script_class.html\">Using script classes</a>"
+  },
+  {
+    "id": 79,
+    "html": "<a class=\"anchor\" id=\"doc_as_vc_cpp_types_6\"></a>\nFunction pointers"
+  },
+  {
+    "id": 80,
+    "html": "All script function pointers are seen as the <a class=\"el\" href=\"classas_i_script_function.html\">asIScriptFunction</a> type by the application. The <a class=\"el\" href=\"classas_i_script_function.html\">asIScriptFunction</a> type has methods to obtain the name of the function and the parameter and return types, etc."
+  },
+  {
+    "id": 81,
+    "html": "<a class=\"anchor\" id=\"doc_as_vs_cpp_types_4\"></a>\nParameter references"
+  },
+  {
+    "id": 82,
+    "html": "Because AngelScript needs to guarantee validity of pointers at all times, it doesn't always pass references to the true object to the function parameter. Instead it creates a copy of the object, whose reference is passed to the function, and if the reference is marked to return a value, the clone is copied back to the original object (if it still exists) once the function returns."
+  },
+  {
+    "id": 83,
+    "html": "Because of this, AngelScript's parameter references are mostly compatible with C++ references, or pointers, except that the address normally shouldn't be stored for later use, since the object may be destroyed once the function returns."
+  },
+  {
+    "id": 84,
+    "html": "If it is necessary to store the address of the object, then object handles should be used instead."
+  },
+  {
+    "id": 85,
+    "html": "Reference"
+  },
+  {
+    "id": 86,
+    "html": "Description"
+  },
+  {
+    "id": 87,
+    "html": "&in"
+  },
+  {
+    "id": 88,
+    "html": "A copy of the value is always taken and the reference to the copy is passed to the function. For script functions this is not useful, but it is maintained for compatibility with application registered functions."
+  },
+  {
+    "id": 89,
+    "html": "const &in"
+  },
+  {
+    "id": 90,
+    "html": "If the life time of the value can be guaranteed to be valid during the execution of the function, the reference to the true object is passed to the function, otherwise a copy is made."
+  },
+  {
+    "id": 91,
+    "html": "&out"
+  },
+  {
+    "id": 92,
+    "html": "A reference to an uninitialized value is passed to the function. When the function returns the value is copied to the true reference. The argument expression is evaluated only after the function call. This is the best way to have functions return multiple values."
+  },
+  {
+    "id": 93,
+    "html": "const &out"
+  },
+  {
+    "id": 94,
+    "html": "Useless as the function wouldn't be able to modify the value."
+  },
+  {
+    "id": 95,
+    "html": "&inout"
+  },
+  {
+    "id": 96,
+    "html": "The true reference is always passed to the function. Only objects that support object handles can be used with this type as they can always be guaranteed to stay alive during the call."
+  },
+  {
+    "id": 97,
+    "html": "const &inout"
+  },
+  {
+    "id": 98,
+    "html": "The referred to object will be read-only."
+  },
+  {
+    "id": 99,
+    "html": "If the application wants parameter references that work like they do in C++, then this can be allowed by <a class=\"el\" href=\"doc_adv_custom_options.html#doc_adv_custom_options_lang_mod\">setting an engine property</a>. "
+  }
+]

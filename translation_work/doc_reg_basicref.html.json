@@ -1,0 +1,170 @@
+[
+  {
+    "id": 0,
+    "html": "Registering a reference type "
+  },
+  {
+    "id": 1,
+    "html": "The basic reference type should be registered with the following behaviours: <a class=\"el\" href=\"angelscript_8h.html#a7e38df5b10ec8cbf2a688f1d114097c5a0b3db16eea35213b6f41f8d19dc1bd4c\">asBEHAVE_FACTORY</a>, <a class=\"el\" href=\"angelscript_8h.html#a7e38df5b10ec8cbf2a688f1d114097c5a1dfa5b72ad69a7bf70636d4fcb1b1d84\">asBEHAVE_ADDREF</a>, and <a class=\"el\" href=\"angelscript_8h.html#a7e38df5b10ec8cbf2a688f1d114097c5a7134ce13c81967191af401a1e5170a0c\">asBEHAVE_RELEASE</a>."
+  },
+  {
+    "id": 2,
+    "html": "See also"
+  },
+  {
+    "id": 3,
+    "html": "The <a class=\"el\" href=\"doc_addon_any.html\">any</a> add-on for an example of a reference type."
+  },
+  {
+    "id": 4,
+    "html": "\n<a class=\"el\" href=\"doc_gc_object.html\">Garbage collected objects</a>, <a class=\"el\" href=\"doc_adv_class_hierarchy.html\">Class hierarchies</a>, <a class=\"el\" href=\"doc_adv_scoped_type.html\">Registering a scoped reference type</a>, and <a class=\"el\" href=\"doc_adv_single_ref_type.html\">Registering a single-reference type</a> for more advanced types."
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"anchor\" id=\"doc_reg_basicref_1\"></a>\nFactory function"
+  },
+  {
+    "id": 6,
+    "html": "The factory function is the one that AngelScript will use to instantiate objects of this type when a variable is declared. It is responsible for allocating and initializing the object memory."
+  },
+  {
+    "id": 7,
+    "html": "The default factory function doesn't take any parameters and should return an object handle for the new object. Make sure the object's reference counter is accounting for the reference being returned by the factory function, so that the object is properly released when all references to it are removed."
+  },
+  {
+    "id": 8,
+    "html": "You may also register factory functions that take parameters, which may then be used when initializing the object."
+  },
+  {
+    "id": 9,
+    "html": "The factory function must be registered as a global function, but can be implemented as a static class method, common global function, or a global function following the generic calling convention."
+  },
+  {
+    "id": 10,
+    "html": "Even though a factory function returns an object handle, it must not return a null handle unless it also sets an exception to signal that the instantiation of the object failed."
+  },
+  {
+    "id": 11,
+    "html": "The behaviour is undefined if a factory function returns null without setting an exception."
+  },
+  {
+    "id": 12,
+    "html": "<a class=\"anchor\" id=\"doc_reg_basicref_1_1\"></a>\nFactory function with auxiliary object"
+  },
+  {
+    "id": 13,
+    "html": "Also factory functions are supposed to be global functions it is possible to use an auxiliary object, e.g. a factory singleton, to aid in the construction of the objects. To do this the application must use the calling convention asCALL_CDECL_OBJFIRST or asCALL_CDECL_OBJLAST and inform the address of the auxiliary object when registering the factory function."
+  },
+  {
+    "id": 14,
+    "html": "The factory function will then receive the address of the auxiliary object as the first or last parameter depending on the calling convention informed."
+  },
+  {
+    "id": 15,
+    "html": "<a class=\"anchor\" id=\"doc_reg_basicref_4\"></a>\nList factory function"
+  },
+  {
+    "id": 16,
+    "html": "The list factory function is a special <a class=\"el\" href=\"#doc_reg_basicref_1\">factory function</a> that can be registered to allow a type to be created from an initialization list. The list factory function takes only a single pointer as argument. AngelScript will pass a pointer to the initialization list buffer in that argument. The buffer will contain all the values necessary to create and initialize the object."
+  },
+  {
+    "id": 17,
+    "html": "In order for the script engine to know what information must be placed in the buffer the application must provide the list pattern when registering the list factory. The list pattern is declared with a special syntax involving datatypes and the following tokens: {, }, ?, repeat, and repeat_same."
+  },
+  {
+    "id": 18,
+    "html": "The tokens { } are used to declare that the list pattern expects a list of values or a sublist of values. The repeat token is used to signal that the next type or sub list can be repeated 0 or more times. The repeat_same token is similar to repeat except that it also tells the compiler that every time the same list is repeated it should have the same length. Any data type can be used in the list pattern, as long as it can be passed by value. When a variable type is desired the token ? can be used."
+  },
+  {
+    "id": 19,
+    "html": "Here's a couple of examples for registering list factories with list patterns:"
+  },
+  {
+    "id": 20,
+    "html": "The list buffer passed to the factory function will be populated using the following rules:"
+  },
+  {
+    "id": 21,
+    "html": "Whenever the pattern expects a repeat, the buffer will contain a 32bit integer with the number of repeated values that will come afterwards"
+  },
+  {
+    "id": 22,
+    "html": "Whenever the pattern expects a ?, then the buffer will contain a 32bit integer representing the typeId of the value that comes after."
+  },
+  {
+    "id": 23,
+    "html": "Whenever the pattern expects a reference type, the buffer will contain a pointer to the object"
+  },
+  {
+    "id": 24,
+    "html": "Whenever the pattern expects a value type, the buffer will contain the object itself"
+  },
+  {
+    "id": 25,
+    "html": "All values in the buffer will be aligned to a 32bit boundary, unless the size of the value placed in the buffer is smaller than 32bits."
+  },
+  {
+    "id": 26,
+    "html": "The compiler will prepare the buffer with temporary values that can be moved into the storage space of the object. Reference types will be stored as pointers, while value types will be stored inline."
+  },
+  {
+    "id": 27,
+    "html": "For reference types and handles ideally the pointer is directly moved to the destination, without increasing the reference counter. The source buffer must then be cleared so that AngelScript will not attempt to release the pointer afterwards."
+  },
+  {
+    "id": 28,
+    "html": "For value types either the objects are copied or moved to the destination depending on the implementation of the type. AngelScript will call the registered destructor on each of the objects in the source buffer."
+  },
+  {
+    "id": 29,
+    "html": "See also"
+  },
+  {
+    "id": 30,
+    "html": "<a class=\"el\" href=\"doc_addon_array.html\">array template object</a> and <a class=\"el\" href=\"doc_addon_dict.html\">dictionary object</a> for example implementations of list factories."
+  },
+  {
+    "id": 31,
+    "html": "<a class=\"anchor\" id=\"doc_reg_basicref_2\"></a>\nAddref and release behaviours"
+  },
+  {
+    "id": 32,
+    "html": "If the instances of this object will be shared between multiple threads, remember to guarantee that the reference counter is thread safe by making the increments and decrements with atomic instructions."
+  },
+  {
+    "id": 33,
+    "html": "See also"
+  },
+  {
+    "id": 34,
+    "html": "<a class=\"el\" href=\"doc_adv_multithread.html\">Multithreading</a>"
+  },
+  {
+    "id": 35,
+    "html": "<a class=\"anchor\" id=\"doc_reg_nocount\"></a>\nReference types without reference counting"
+  },
+  {
+    "id": 36,
+    "html": "If the application provides its own memory management that isn't based on reference counting, then it is possible to register the type without the addref and release behaviours if the flag, asOBJ_NOCOUNT is informed in the call to RegisterObjectType, i.e."
+  },
+  {
+    "id": 37,
+    "html": "Without the addref and release behaviours the application must be careful to not destroy any objects that may potentially still be referenced by the script engine, e.g. in a global variable, or other location."
+  },
+  {
+    "id": 38,
+    "html": "Unless the objects are guaranteed to stay alive as long as the script engine is instantiated, you may want to consider disabling global variables with engine property <a class=\"el\" href=\"angelscript_8h.html#a53c2e8a74ade77c928316396394ebe0fab81c81f4fdeb616dd6487da48a0c3456\">asEP_DISALLOW_GLOBAL_VARS</a>. This will make it much easier for the application to know where references to the objects are kept. An alternative to disabling all global variables, is to selectively disallow only the global variables, that can eventually store a reference to the object type. This can be done by <a class=\"el\" href=\"classas_i_script_module.html#a87e29773f7e6f2980d75288faaa74d02\">enumerating the compiled global variables</a> after script has been built and giving an error to the user in case he includes a variable he shouldn't."
+  },
+  {
+    "id": 39,
+    "html": "<a class=\"anchor\" id=\"doc_reg_noinst\"></a>\nRegistering an uninstantiable reference type"
+  },
+  {
+    "id": 40,
+    "html": "Sometimes it may be useful to register types that cannot be instantiated by the scripts, yet can be interacted with. You can do this by registering the type as a normal reference type, but omit the registration of the factory behaviour. You can later register global properties, or functions that allow the scripts to access objects created by the application via object handles."
+  },
+  {
+    "id": 41,
+    "html": "This would be used when the application has a limited number of objects available and doesn't want to create new ones. For example singletons, or pooled objects. "
+  }
+]

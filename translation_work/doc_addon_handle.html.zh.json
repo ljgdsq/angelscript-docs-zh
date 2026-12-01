@@ -1,0 +1,74 @@
+[
+  {
+    "id": 0,
+    "html": "ref 对象 "
+  },
+  {
+    "id": 1,
+    "html": "<b>路径：</b> /sdk/add_on/scripthandle/"
+  },
+  {
+    "id": 2,
+    "html": "<code>ref</code> 类型是一种可存储任意句柄的通用容器。它是值类型，但行为与对象句柄十分相似。"
+  },
+  {
+    "id": 3,
+    "html": "使用 <code>RegisterScriptHandle(asIScriptEngine*)</code> 注册此类型。"
+  },
+  {
+    "id": 4,
+    "html": "另请参阅"
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"el\" href=\"doc_adv_generic_handle.html\">注册通用句柄类型</a>"
+  },
+  {
+    "id": 6,
+    "html": "<a class=\"anchor\" id=\"doc_addon_handle_1\"></a>\n公共 C++ 接口"
+  },
+  {
+    "id": 7,
+    "html": "<a class=\"anchor\" id=\"doc_addon_handle_3\"></a>\n公共脚本接口"
+  },
+  {
+    "id": 8,
+    "html": "另请参阅"
+  },
+  {
+    "id": 9,
+    "html": "<a class=\"el\" href=\"doc_datatypes_ref.html\">脚本语言中的 ref</a>"
+  },
+  {
+    "id": 10,
+    "html": "<a class=\"anchor\" id=\"doc_addon_handle_4\"></a>\nC++ 用法示例"
+  },
+  {
+    "id": 11,
+    "html": "虽然 CScriptHandle 是值类型，但注册该类型的属性时，应将其注册为句柄。函数参数和返回类型也应如此。"
+  },
+  {
+    "id": 12,
+    "html": "要在宿主应用程序中将对象指针存入句柄，请调用 Set() 方法，传入对象的指针及其类型。"
+  },
+  {
+    "id": 13,
+    "html": "要在宿主应用程序中获取对象指针，请调用 Cast() 方法，传入接收结果的指针的地址以及期望的类型 ID。如果给定的类型 ID 与已存储的句柄不匹配，返回的指针将为 null。"
+  },
+  {
+    "id": 14,
+    "html": "要获取类型未知的对象，请先使用 GetType() 或 GetTypeId() 确定句柄中存储的类型，再使用 Cast() 方法。"
+  },
+  {
+    "id": 15,
+    "html": "<a class=\"anchor\" id=\"doc_addon_handle_5\"></a>\n从 C++ 返回新注册函数的示例"
+  },
+  {
+    "id": 16,
+    "html": "下面是一个更实用的示例，展示如何使用 CScriptHandle 返回刚刚注册的函数。例如，此函数可以根据脚本提供的函数信息和名称，从共享库中加载。"
+  },
+  {
+    "id": 17,
+    "html": "在脚本中，可按以下方式使用："
+  }
+]

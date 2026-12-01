@@ -1,0 +1,26 @@
+[
+  {
+    "id": 0,
+    "html": "Script class overview "
+  },
+  {
+    "id": 1,
+    "html": "With classes the script writer can declare new data types that hold groups of properties and <a class=\"el\" href=\"doc_script_class_methods.html\">methods</a> to manipulate them."
+  },
+  {
+    "id": 2,
+    "html": "Script classes are reference types, which means that multiple references or <a class=\"el\" href=\"doc_script_handle.html\">handles</a> can be held for the same object instance. The classes uses automatic memory management so the object instances are only destroyed when the last reference to the instance is cleared."
+  },
+  {
+    "id": 3,
+    "html": "A class can implement specific methods to <a class=\"el\" href=\"doc_script_class_ops.html\">overload operators</a>. This can simplify how the object instances are used in expressions, so that it is not necessary to explicitly name each function, e.g. the opAdd method translates to the + operator."
+  },
+  {
+    "id": 4,
+    "html": "Another useful feature is the ability to implement <a class=\"el\" href=\"doc_script_class_prop.html\">property accessors</a>, which can be used either to provide virtual properties, i.e. that look like properties but really aren't, or to implement specific routines that must be executed everytime a property is accessed."
+  },
+  {
+    "id": 5,
+    "html": "A script class can also <a class=\"el\" href=\"doc_script_class_inheritance.html\">inherit</a> from other classes, and implement <a class=\"el\" href=\"doc_global_interface.html\">interfaces</a>. "
+  }
+]

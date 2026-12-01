@@ -1,0 +1,18 @@
+[
+  {
+    "id": 0,
+    "html": "Add-ons "
+  },
+  {
+    "id": 1,
+    "html": "This page gives a brief description of the add-ons that you'll find in the /sdk/add_on/ folder."
+  },
+  {
+    "id": 2,
+    "html": "<a class=\"el\" href=\"doc_addon_application.html\">Application modules</a>"
+  },
+  {
+    "id": 3,
+    "html": "<a class=\"el\" href=\"doc_addon_script.html\">Script extensions</a> "
+  }
+]

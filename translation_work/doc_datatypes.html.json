@@ -1,0 +1,38 @@
+[
+  {
+    "id": 0,
+    "html": "Data types "
+  },
+  {
+    "id": 1,
+    "html": "Note that the host application may add types specific to that application, refer to the application's manual for more information."
+  },
+  {
+    "id": 2,
+    "html": "<a class=\"el\" href=\"doc_datatypes_primitives.html\">Primitives</a>"
+  },
+  {
+    "id": 3,
+    "html": "<a class=\"el\" href=\"doc_datatypes_obj.html\">Objects and handles</a>"
+  },
+  {
+    "id": 4,
+    "html": "<a class=\"el\" href=\"doc_datatypes_funcptr.html\">Function handles</a>"
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"el\" href=\"doc_datatypes_strings.html\">Strings</a>"
+  },
+  {
+    "id": 6,
+    "html": "<a class=\"el\" href=\"doc_datatypes_auto.html\">Auto declarations</a>"
+  },
+  {
+    "id": 7,
+    "html": "See also"
+  },
+  {
+    "id": 8,
+    "html": "<a class=\"el\" href=\"doc_script_stdlib.html\">Standard library</a> "
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "id": 0,
+    "html": "Class destructor "
+  },
+  {
+    "id": 1,
+    "html": "It is normally not necessary to implement the class destructor as AngelScript will by default free up any resources the objects holds when it is destroyed. However, there may be situations where a more explicit cleanup routine must be done as part of the destruction of the object."
+  },
+  {
+    "id": 2,
+    "html": "The destructor is declared similarly to the constructor, except that it must be prefixed with the ~ symbol (also known as the bitwise not operator)."
+  },
+  {
+    "id": 3,
+    "html": "Observe that AngelScript uses automatic memory management with garbage collection so it may not always be easy to predict when the destructor is executed. AngelScript will also call the destructor only once, even if the object is resurrected by adding a reference to it while executing the destructor."
+  },
+  {
+    "id": 4,
+    "html": "It is not possible to directly invoke the destructor. If you need to be able to directly invoke the cleanup, then you should implement a public method for that. "
+  }
+]

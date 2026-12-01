@@ -1,0 +1,16 @@
+[
+  {"id":0,"html":"脚本语言 "},
+  {"id":1,"html":"这是 AngelScript 脚本语言的参考文档。"},
+  {"id":2,"html":"<a class=\"el\" href=\"doc_script_global.html\">全局实体</a>"},
+  {"id":3,"html":"<a class=\"el\" href=\"doc_script_statements.html\">语句</a>"},
+  {"id":4,"html":"<a class=\"el\" href=\"doc_expressions.html\">表达式</a>"},
+  {"id":5,"html":"<a class=\"el\" href=\"doc_datatypes.html\">数据类型</a>"},
+  {"id":6,"html":"<a class=\"el\" href=\"doc_script_func.html\">函数</a>"},
+  {"id":7,"html":"<a class=\"el\" href=\"doc_script_class.html\">脚本类</a>"},
+  {"id":8,"html":"<a class=\"el\" href=\"doc_script_handle.html\">对象句柄</a>"},
+  {"id":9,"html":"<a class=\"el\" href=\"doc_script_shared.html\">共享脚本实体</a>"},
+  {"id":10,"html":"<a class=\"el\" href=\"doc_operator_precedence.html\">运算符优先级</a>"},
+  {"id":11,"html":"<a class=\"el\" href=\"doc_reserved_keywords.html\">保留关键字和词法符号</a>"},
+  {"id":12,"html":"<a class=\"el\" href=\"doc_script_bnf.html\">脚本语言语法</a>"},
+  {"id":13,"html":"<a class=\"el\" href=\"doc_script_stdlib.html\">标准库</a> "}
+]

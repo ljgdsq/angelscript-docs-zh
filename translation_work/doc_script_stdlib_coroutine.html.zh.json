@@ -1,0 +1,12 @@
+[
+  {"id":0,"html":"协程 "},
+  {"id":1,"html":"注意"},
+  {"id":2,"html":"只有应用程序<a class=\"el\" href=\"doc_addon_ctxmgr.html\">注册了相应支持</a>，脚本才能使用协程。"},
+  {"id":3,"html":"<a class=\"anchor\" id=\"doc_script_stdlib_coroutine_1\"></a>\n函数"},
+  {"id":4,"html":"<b>funcdef void coroutine(dictionary@)</b><br>\n <b>void createCoRoutine(coroutine @, dictionary @)</b>"},
+  {"id":5,"html":"此函数用于创建协程。新建的协程处于让出执行权的状态，只有当前线程将控制权交给它时，才会开始执行。"},
+  {"id":6,"html":"可以创建多个协程，它们会按轮转顺序依次执行。"},
+  {"id":7,"html":"<b>void yield()</b>"},
+  {"id":8,"html":"将执行控制权让给队列中的下一个协程。"},
+  {"id":9,"html":"协程获得控制权后，会从上一次调用 yield 的位置继续执行；如果是首次执行，则从入口点开始。 "}
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "id": 0,
+    "html": "Concurrent scripts "
+  },
+  {
+    "id": 1,
+    "html": "The script engine can run multiple scripts in parallel, i.e. concurrent scripts. This can be done easily using <a class=\"el\" href=\"doc_adv_multithread.html\">multithreading</a> where each thread runs its own script context, but this article is going to explain how it is done without multithreading."
+  },
+  {
+    "id": 2,
+    "html": "In order to execute multiple scripts in parallel, each script must have it's own <a class=\"el\" href=\"classas_i_script_context.html\">asIScriptContext</a>, where the context is set up as for a <a class=\"el\" href=\"doc_call_script_func.html\">normal function call</a>. Then the application needs to set a timeout for each context. When the timeout is reached, the context should be <a class=\"el\" href=\"classas_i_script_context.html#ad4ac8be3586c46069b5870e40c86544a\">suspended</a>, so that the next context can execute for a while."
+  },
+  {
+    "id": 3,
+    "html": "Here's a very simple example of how this can be done:"
+  },
+  {
+    "id": 4,
+    "html": "The application can manage the execution of the scripts in a simple round-robin fashion, where each script gets equal amount of execution time, or a more intricate management algorithm can be built, e.g. to give more execution time to high priority scripts etc."
+  },
+  {
+    "id": 5,
+    "html": "The time out function, i.e. SetTimeoutForContext in the example above, can be implemented in two different ways. Through the use of <a class=\"el\" href=\"classas_i_script_context.html#a068e4cd2efd717a19f484174599150da\">line callbacks</a>, where the context will invoke the callback for each statement in the script. The callback can then check if the timeout limit has been reached and suspend the context."
+  },
+  {
+    "id": 6,
+    "html": "The other way is through the use of a timeout thread, where the thread simply sleeps until the timeout limit has been reached, and when the thread wakes up it suspends the context (if it is still running)."
+  },
+  {
+    "id": 7,
+    "html": "The timeout thread is probably the easiest to implement, and also doesn't impact the performance as much as the line callback. The line callback may still have to be used if the target OS doesn't support multithreading though."
+  },
+  {
+    "id": 8,
+    "html": "Here's a simple example of how to implement the timeout function with a separate thread:"
+  },
+  {
+    "id": 9,
+    "html": "Observe that the routines for multithreading usually differ a lot depending on the target system. The above code is for Windows and will most likely require adaption to work on any other system."
+  },
+  {
+    "id": 10,
+    "html": "See also"
+  },
+  {
+    "id": 11,
+    "html": "<a class=\"el\" href=\"doc_addon_ctxmgr.html\">Context manager</a>, <a class=\"el\" href=\"doc_samples_concurrent.html\">Concurrent scripts</a>, <a class=\"el\" href=\"doc_adv_coroutine.html\">Co-routines</a> "
+  }
+]

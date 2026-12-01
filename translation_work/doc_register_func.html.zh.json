@@ -1,0 +1,98 @@
+[
+  {
+    "id": 0,
+    "html": "注册函数 "
+  },
+  {
+    "id": 1,
+    "html": "本文介绍如何向 AngelScript 注册函数，以及注册脚本所用的宿主应用程序接口时，开发者需要了解的 C++ 与 AngelScript 之间的一些差异。这里介绍的原则适用于多处，例如 <a class=\"el\" href=\"classas_i_script_engine.html#a2f84b9b51733f22c68b8448b02c2f1c7\">RegisterGlobalFunction</a>、<a class=\"el\" href=\"classas_i_script_engine.html#ad74043be9cc30f105c62f482ca720574\">RegisterObjectMethod</a>、<a class=\"el\" href=\"classas_i_script_engine.html#a9f122dd87394f3a83ac766ea19f37317\">RegisterObjectBehaviour</a> 等。"
+  },
+  {
+    "id": 2,
+    "html": "<a class=\"anchor\" id=\"doc_register_func_1\"></a>\n如何获取宿主应用程序函数或方法的地址"
+  },
+  {
+    "id": 3,
+    "html": "宏 <a class=\"el\" href=\"angelscript_8h.html#a78f8f2c7f1c88b12e74a5ac47b4184ae\">asFUNCTION</a>、<a class=\"el\" href=\"angelscript_8h.html#a153aee5a6228913a469b6e6867e54efb\">asFUNCTIONPR</a>、<a class=\"el\" href=\"angelscript_8h.html#a7345e6b3afabec24efd0ff77886d49a6\">asMETHOD</a> 和 <a class=\"el\" href=\"angelscript_8h.html#ac45ccb5854326cce38d721e2c00f1563\">asMETHODPR</a> 用于简化获取函数指针并将其传给脚本引擎的工作。"
+  },
+  {
+    "id": 4,
+    "html": "asFUNCTION 接受函数名作为参数，适用于所有没有重载的全局函数。如果使用了重载，即多个函数名称相同但形参不同，就需要改用 asFUNCTIONPR。该宏接受函数名、形参列表和返回类型，使 C++ 编译器能够准确确定要取得哪个重载函数的地址。"
+  },
+  {
+    "id": 5,
+    "html": "asMETHOD 与 asMETHODPR 也是如此。它们与 asFUNCTION/asFUNCTIONPR 的区别是，还需要将类名作为参数传入。"
+  },
+  {
+    "id": 6,
+    "html": "注意"
+  },
+  {
+    "id": 7,
+    "html": "asMETHOD 对多重继承的类可能无法正常工作。某些编译器由于自身限制，会使方法指针最终指向错误的基类。此时应改用 asMETHODPR 宏。"
+  },
+  {
+    "id": 8,
+    "html": "可以将类方法注册为供脚本像全局函数一样调用的函数。向脚本接口开放单例时常用这种方式，这样单例的方法看起来就像普通全局函数。此时，宿主应用程序在注册时必须持有该对象的引用，并且必须保证对象一直存活，直到脚本不再可能调用该方法。"
+  },
+  {
+    "id": 9,
+    "html": "<a class=\"anchor\" id=\"doc_register_func_2\"></a>\n调用约定"
+  },
+  {
+    "id": 10,
+    "html": "AngelScript 支持 C++ 常用的大多数调用约定，即 cdecl、stdcall 和 thiscall。此外还提供通用调用约定，例如可用于目标平台不支持原生调用约定的情况。"
+  },
+  {
+    "id": 11,
+    "html": "注册所有函数和行为时，必须使用 <a class=\"el\" href=\"angelscript_8h.html#a3ec92ea3c4762e44c2df788ceccdd1e4a68ae43cc91cdfc3fa4590c9e6164e4f4\">asCALL_CDECL</a>、<a class=\"el\" href=\"angelscript_8h.html#a3ec92ea3c4762e44c2df788ceccdd1e4a138a08e8363ebc695636dfe987674e2e\">asCALL_STDCALL</a>、<a class=\"el\" href=\"angelscript_8h.html#a3ec92ea3c4762e44c2df788ceccdd1e4aea516c8742acc1edff6a43dc1bb09e96\">asCALL_THISCALL</a> 或 <a class=\"el\" href=\"angelscript_8h.html#a3ec92ea3c4762e44c2df788ceccdd1e4a750c26b6a6e0c9ccbb93078f532ef8ce\">asCALL_GENERIC</a> 标志，告诉 AngelScript 宿主应用程序函数采用的调用约定。凡是接受 asCALL_THISCALL 的地方，也可以使用特殊约定 <a class=\"el\" href=\"angelscript_8h.html#a3ec92ea3c4762e44c2df788ceccdd1e4ac08652c72f1cc0dc81c37812fab0e253\">asCALL_CDECL_OBJLAST</a> 和 <a class=\"el\" href=\"angelscript_8h.html#a3ec92ea3c4762e44c2df788ceccdd1e4a7c3e88628c2722d0a103b411d4aceaa0\">asCALL_CDECL_OBJFIRST</a>，通过全局函数模拟类方法。也可以使用函数对象，通过 <a class=\"el\" href=\"angelscript_8h.html#a3ec92ea3c4762e44c2df788ceccdd1e4aa241a0c1deedaa2d55eb99a83829efad\">asCALL_THISCALL_ASGLOBAL</a> 约定模拟全局函数，或通过 <a class=\"el\" href=\"angelscript_8h.html#a3ec92ea3c4762e44c2df788ceccdd1e4a613a388ed51315f6fce19f3824d6b17a\">asCALL_THISCALL_OBJFIRST</a> 和 <a class=\"el\" href=\"angelscript_8h.html#a3ec92ea3c4762e44c2df788ceccdd1e4a491f0ab2b66032a7b5541364f7f225b1\">asCALL_THISCALL_OBJLAST</a> 约定模拟类方法。"
+  },
+  {
+    "id": 12,
+    "html": "注册时若指定了错误的调用约定，脚本引擎调用该函数时，宿主应用程序很可能因栈损坏而崩溃。cdecl 是 C++ 程序所有全局函数的默认调用约定，因此不确定时可以先尝试 asCALL_CDECL。只有函数显式声明采用其他调用约定，或编译器选项将默认调用约定改为其他约定时，才会与 cdecl 不同。"
+  },
+  {
+    "id": 13,
+    "html": "类方法只使用 thiscall 调用约定，静态方法除外，因为静态方法实际上是类命名空间中的全局函数。普通方法、虚方法以及多重继承类的方法，都以相同方式使用 asCALL_THISCALL 注册。"
+  },
+  {
+    "id": 14,
+    "html": "采用<a class=\"el\" href=\"#doc_register_func_4\">虚继承的类不受原生支持</a>，因此必须为其编写包装函数。这些包装函数既可以手动实现，也可以使用<a class=\"el\" href=\"doc_addon_autowrap.html\">扩展库</a>提供的基于模板的自动包装函数。"
+  },
+  {
+    "id": 15,
+    "html": "另请参阅"
+  },
+  {
+    "id": 16,
+    "html": "<a class=\"el\" href=\"doc_generic.html\">通用调用约定</a>"
+  },
+  {
+    "id": 17,
+    "html": "<a class=\"anchor\" id=\"doc_register_func_3\"></a>\n类型差异简介"
+  },
+  {
+    "id": 18,
+    "html": "AngelScript 支持的大多数类型与 C++ 相同，但注册函数、方法和行为时，仍有一些差异需要了解。请务必阅读并理解<a class=\"el\" href=\"doc_as_vs_cpp_types.html\">AngelScript 与 C++ 的数据类型</a>。"
+  },
+  {
+    "id": 19,
+    "html": "注册接受引用的函数时，必须使用正确的关键字说明引用中数据的用途。例如，用于输入的引用形参，应在 & 后加上 in；输出引用则应使用 out。<a class=\"el\" href=\"doc_reg_basicref.html\">引用类型</a>可以通过引用同时用于输入和输出，此时可以使用 inout，也可以不写关键字。而<a class=\"el\" href=\"doc_register_val_type.html\">值类型</a>不能使用 inout 引用，因为 AngelScript 无法保证引用在函数的整个执行期间都有效。"
+  },
+  {
+    "id": 20,
+    "html": "注册接受指针的函数时，需要确定指针所代表的含义。如果指向值类型，则只能注册为引用；如果指向引用类型，则可以注册为<a class=\"el\" href=\"doc_obj_handle.html\">对象句柄</a>或普通引用。选择对象句柄时，必须留意类型的引用计数，避免内存泄漏，或因对象过早销毁而导致崩溃。"
+  },
+  {
+    "id": 21,
+    "html": "<a class=\"anchor\" id=\"doc_register_func_4\"></a>\n不支持虚继承"
+  },
+  {
+    "id": 22,
+    "html": "由于实现复杂，不支持直接注册虚继承类的类方法。各编译器对此类方法指针的实现不同，要保持代码可移植非常困难。不过，这个限制影响不大，因为虚继承类相对少见，而且在确实用到时，很容易编写简单的代理函数。"
+  },
+  {
+    "id": 23,
+    "html": "如果存在大量虚继承类，可以考虑编写模板代理函数，以免逐个手动编写所有代理函数。 "
+  }
+]

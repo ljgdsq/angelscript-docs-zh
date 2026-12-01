@@ -1,0 +1,234 @@
+[
+  {
+    "id": 0,
+    "html": "array "
+  },
+  {
+    "id": 1,
+    "html": "Note"
+  },
+  {
+    "id": 2,
+    "html": "Arrays are only available in the scripts if the application <a class=\"el\" href=\"doc_addon_array.html\">registers the support for them</a>."
+  },
+  {
+    "id": 3,
+    "html": "The syntax for using arrays may differ for the application you're working with so consult the application's manual for more details."
+  },
+  {
+    "id": 4,
+    "html": "It is possible to declare array variables with the array identifier followed by the type of the elements within angle brackets."
+  },
+  {
+    "id": 5,
+    "html": "Example:"
+  },
+  {
+    "id": 6,
+    "html": "<code>a</code>, <code>b</code>, and <code>c</code> are now arrays of integers, and <code>d</code> is an array of handles to objects of the Foo type."
+  },
+  {
+    "id": 7,
+    "html": "When declaring arrays it is possible to define the initial size of the array by passing the length as a parameter to the constructor. The elements can also be individually initialized by specifying an initialization list. Example:"
+  },
+  {
+    "id": 8,
+    "html": "Multidimensional arrays are supported as arrays of arrays, for example:"
+  },
+  {
+    "id": 9,
+    "html": "Each element in the array is accessed with the indexing operator. The indices are zero based, i.e. the range of valid indices are from 0 to length - 1."
+  },
+  {
+    "id": 10,
+    "html": "When the array stores <a class=\"el\" href=\"doc_script_handle.html\">handles</a> the elements are assigned using the <a class=\"el\" href=\"doc_expressions.html#handle\">handle assignment</a>."
+  },
+  {
+    "id": 11,
+    "html": "Arrays can also be created and initialized within expressions as <a class=\"el\" href=\"doc_expressions.html#anonobj\">anonymous objects</a>."
+  },
+  {
+    "id": 12,
+    "html": "The array object supports <a class=\"el\" href=\"doc_script_statements.html#while\">foreach loops</a> to easily iterate over all contained elements."
+  },
+  {
+    "id": 13,
+    "html": "<a class=\"anchor\" id=\"doc_datatypes_arrays_addon\"></a>\nSupporting array object"
+  },
+  {
+    "id": 14,
+    "html": "The array object supports a number of operators and has several class methods to facilitate the manipulation of arrays."
+  },
+  {
+    "id": 15,
+    "html": "The array object is a <a class=\"el\" href=\"doc_datatypes_obj.html\">reference type</a> even if the elements are not, so it's possible to use handles to the array object when passing it around to avoid costly copies."
+  },
+  {
+    "id": 16,
+    "html": "<a class=\"anchor\" id=\"doc_datatypes_array_addon_ops\"></a>\nOperators"
+  },
+  {
+    "id": 17,
+    "html": "<b>= assignment</b>"
+  },
+  {
+    "id": 18,
+    "html": "The assignment operator performs a shallow copy of the content."
+  },
+  {
+    "id": 19,
+    "html": "<b>[] index operator</b>"
+  },
+  {
+    "id": 20,
+    "html": "The index operator returns the reference of an element allowing it to be inspected or modified. If the index is out of range, then an exception will be raised."
+  },
+  {
+    "id": 21,
+    "html": "<b>==, != equality</b>"
+  },
+  {
+    "id": 22,
+    "html": "Performs a value comparison on each of the elements in the two arrays and returns true if all match the used operator."
+  },
+  {
+    "id": 23,
+    "html": "<a class=\"anchor\" id=\"doc_datatypes_array_addon_mthd\"></a>\nMethods"
+  },
+  {
+    "id": 24,
+    "html": "<b>uint length() const</b>"
+  },
+  {
+    "id": 25,
+    "html": "Returns the length of the array."
+  },
+  {
+    "id": 26,
+    "html": "<b>void resize(uint)</b>"
+  },
+  {
+    "id": 27,
+    "html": "Sets the new length of the array."
+  },
+  {
+    "id": 28,
+    "html": "<b>void reverse()</b>"
+  },
+  {
+    "id": 29,
+    "html": "Reverses the order of the elements in the array."
+  },
+  {
+    "id": 30,
+    "html": "<b>void insertAt(uint index, const T&amp; in value)</b><br>\n <b>void insertAt(uint index, const array&lt;T&gt;&amp; arr)</b><br>\n"
+  },
+  {
+    "id": 31,
+    "html": "Inserts a new element, or another array of elements, into the array at the specified index."
+  },
+  {
+    "id": 32,
+    "html": "<b>void insertLast(const T&amp; in)</b>"
+  },
+  {
+    "id": 33,
+    "html": "Appends an element at the end of the array."
+  },
+  {
+    "id": 34,
+    "html": "<b>void removeAt(uint index)</b>"
+  },
+  {
+    "id": 35,
+    "html": "Removes the element at the specified index."
+  },
+  {
+    "id": 36,
+    "html": "<b>void removeLast()</b>"
+  },
+  {
+    "id": 37,
+    "html": "Removes the last element of the array."
+  },
+  {
+    "id": 38,
+    "html": "<b>void removeRange(uint start, uint count)</b>"
+  },
+  {
+    "id": 39,
+    "html": "Removes <em class=\"arg\">count</em> elements starting from <em class=\"arg\">start</em>."
+  },
+  {
+    "id": 40,
+    "html": "<b>void sortAsc()</b><br>\n <b>void sortAsc(uint startAt, uint count)</b><br>\n"
+  },
+  {
+    "id": 41,
+    "html": "Sorts the elements in the array in ascending order. For object types, this will use the type's opCmp method."
+  },
+  {
+    "id": 42,
+    "html": "The second variant will sort only the elements starting at index <em class=\"arg\">startAt</em> and the following <em class=\"arg\">count</em> elements."
+  },
+  {
+    "id": 43,
+    "html": "<b>void sortDesc()</b><br>\n <b>void sortDesc(uint startAt, uint count)</b><br>\n"
+  },
+  {
+    "id": 44,
+    "html": "These does the same thing as sortAsc except sorts the elements in descending order."
+  },
+  {
+    "id": 45,
+    "html": "<b>void sort(const less &amp;in compareFunc, uint startAt = 0, uint count = uint(-1))</b><br>\n"
+  },
+  {
+    "id": 46,
+    "html": "This method takes as input a callback function to use for comparing two elements when sorting the array."
+  },
+  {
+    "id": 47,
+    "html": "The callback function should take as parameters two references of the same type of the array elements and it should return a bool. The return value should be true if the first argument should be placed before the second argument."
+  },
+  {
+    "id": 48,
+    "html": "The example shows how to use the sort method with a callback to an <a class=\"el\" href=\"doc_script_anonfunc.html\">anonymous function</a>."
+  },
+  {
+    "id": 49,
+    "html": "Here's another example where the callback function is declared explicitly:"
+  },
+  {
+    "id": 50,
+    "html": "<b>int find(const T&amp; in)</b><br>\n <b>int find(uint startAt, const T&amp; in)</b><br>\n"
+  },
+  {
+    "id": 51,
+    "html": "These will return the index of the first element that has the same value as the wanted value."
+  },
+  {
+    "id": 52,
+    "html": "For object types, this will use the type's opEquals or opCmp method to compare the value. For arrays of handles any null handle will be skipped."
+  },
+  {
+    "id": 53,
+    "html": "If no match is found the methods will return a negative value."
+  },
+  {
+    "id": 54,
+    "html": "<b>int findByRef(const T&amp; in)</b><br>\n <b>int findByRef(uint startAt, const T&amp; in)</b><br>\n"
+  },
+  {
+    "id": 55,
+    "html": "These will search for a matching address. These are especially useful for arrays of handles where specific instances of objects are desired, and not just objects that happen to have equal value."
+  },
+  {
+    "id": 56,
+    "html": "If no match is found the methods will return a negative value."
+  },
+  {
+    "id": 57,
+    "html": "<a class=\"anchor\" id=\"doc_datatypes_array_addon_example\"></a>\nScript example"
+  }
+]

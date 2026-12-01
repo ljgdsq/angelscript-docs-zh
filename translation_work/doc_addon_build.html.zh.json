@@ -1,0 +1,86 @@
+[
+  {
+    "id": 0,
+    "html": "脚本构建器 "
+  },
+  {
+    "id": 1,
+    "html": "<b>路径：</b> /sdk/add_on/scriptbuilder/"
+  },
+  {
+    "id": 2,
+    "html": "此辅助类用于加载和构建脚本，内置一个基本的预处理器，支持条件编译、include 指令、pragma 指令和元数据声明。"
+  },
+  {
+    "id": 3,
+    "html": "默认情况下，脚本构建器处理 include 指令时，会以包含该指令的文件所在目录为基准，按相对路径加载被包含的文件。如果需要其他处理方式，应实现 <a class=\"el\" href=\"#doc_addon_build_1_1\">include 回调</a>，以便自定义 include 指令的处理逻辑，例如从内存加载被包含的文件，或支持多个搜索路径。include 回调应调用 AddSectionFromFile 或 AddSectionFromMemory，将脚本节加入当前构建。"
+  },
+  {
+    "id": 4,
+    "html": "如果宿主应用程序需要支持 pragma 指令，就必须注册 <a class=\"el\" href=\"#doc_addon_build_1_2\">pragma 回调</a>，以处理 pragma 指令提供的文本。若未注册此回调，脚本构建器遇到 pragma 指令时会报错。"
+  },
+  {
+    "id": 5,
+    "html": "脚本构建器还会将所有以 <span class=\"tt\">#!</span> 开头的行作为注释移除，以支持 Linux 和基于 UNIX 的操作系统中常用的 shebang 解释器指令。"
+  },
+  {
+    "id": 6,
+    "html": "如果不需要处理元数据，可以在编译此扩展库时将 AS_PROCESS_METADATA 定义为 0，以排除相关处理代码。此宏既可在项目设置中定义，也可直接在头文件中定义。"
+  },
+  {
+    "id": 7,
+    "html": "<a class=\"anchor\" id=\"doc_addon_build_1\"></a>\n公共 C++ 接口"
+  },
+  {
+    "id": 8,
+    "html": "<a class=\"anchor\" id=\"doc_addon_build_1_1\"></a>\ninclude 回调签名"
+  },
+  {
+    "id": 9,
+    "html": "<a class=\"anchor\" id=\"doc_addon_build_1_2\"></a>\npragma 回调签名"
+  },
+  {
+    "id": 10,
+    "html": "<a class=\"anchor\" id=\"doc_addon_build_2\"></a>\ninclude 指令"
+  },
+  {
+    "id": 11,
+    "html": "使用 include 指令的脚本示例："
+  },
+  {
+    "id": 12,
+    "html": "<a class=\"anchor\" id=\"doc_addon_build_condition\"></a>\n条件编译"
+  },
+  {
+    "id": 13,
+    "html": "构建器通过 #if/#endif 预处理指令支持条件编译。宿主应用程序可调用 DefineWord() 定义一个符号，脚本随后可在代码中检查该符号是否已定义，据此包含或排除部分代码。"
+  },
+  {
+    "id": 14,
+    "html": "当多个不同的二进制程序共用脚本时，这尤其有用，例如客户端/服务器应用程序。"
+  },
+  {
+    "id": 15,
+    "html": "使用条件编译的脚本示例："
+  },
+  {
+    "id": 16,
+    "html": "<a class=\"anchor\" id=\"doc_addon_build_metadata\"></a>\n脚本中的元数据"
+  },
+  {
+    "id": 17,
+    "html": "可以在脚本类、接口、函数和全局变量的声明之前添加元数据。构建器类会从脚本中移除元数据并保存起来，以便在构建完成后通过类型 ID、函数 ID 或变量索引查询。"
+  },
+  {
+    "id": 18,
+    "html": "元数据的具体格式由宿主应用程序决定。构建器类不施加任何格式规则，只要求将元数据放在方括号 [] 中。脚本构建完成后，宿主应用程序可获取元数据字符串，并按需要解释其内容。每个实体都可以定义多个元数据块，即多组 []。"
+  },
+  {
+    "id": 19,
+    "html": "包含元数据的脚本示例："
+  },
+  {
+    "id": 20,
+    "html": "用法示例："
+  }
+]

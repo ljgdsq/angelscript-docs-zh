@@ -1,0 +1,26 @@
+[
+  {
+    "id": 0,
+    "html": "Helper functions "
+  },
+  {
+    "id": 1,
+    "html": "<b>Path:</b> /sdk/add_on/scripthelper/"
+  },
+  {
+    "id": 2,
+    "html": "These helper functions simplify the implementation of common tasks. They can be used as is or can serve as the starting point for your own framework."
+  },
+  {
+    "id": 3,
+    "html": "<a class=\"anchor\" id=\"doc_addon_helpers_1\"></a>\nPublic C++ interface"
+  },
+  {
+    "id": 4,
+    "html": "<a class=\"anchor\" id=\"doc_addon_helpers_2\"></a>\nExample"
+  },
+  {
+    "id": 5,
+    "html": "To compare two script objects the application can execute the following code:"
+  }
+]

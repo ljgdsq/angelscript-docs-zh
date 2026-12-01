@@ -1,0 +1,38 @@
+[
+  {
+    "id": 0,
+    "html": "注册全局属性 "
+  },
+  {
+    "id": 1,
+    "html": "向脚本引擎注册全局属性后，脚本就可以直接查看和／或修改宿主应用程序中的变量，无须为此编写专门的函数。"
+  },
+  {
+    "id": 2,
+    "html": "注册属性时，只需调用 <a class=\"el\" href=\"classas_i_script_engine.html#aacd32f32b2922b8ffaed204812013169\">RegisterGlobalProperty</a> 方法，传入声明和指向属性的指针即可。请注意，只要该注册在引擎中仍有效，已注册的属性就必须始终存活。"
+  },
+  {
+    "id": 3,
+    "html": "请务必向 AngelScript 提供正确的指针。指针应指向声明所对应的值：如果声明是整数，指针就应指向整数值；如果声明是对象句柄，指针就应指向保存对象指针的位置，依此类推。遗憾的是，AngelScript 无法验证指针是否正确，因此传入错误指针后，只有在运行时看到宿主应用程序出现异常行为，才能发现问题。"
+  },
+  {
+    "id": 4,
+    "html": "也可以通过<a class=\"el\" href=\"doc_script_class_prop.html\">属性访问器</a>开放属性。属性访问器是一对带有 get_ 和 set_ 前缀、并使用 property 函数修饰符的函数，分别用于获取和设置属性值。这些函数应使用 <a class=\"el\" href=\"doc_register_func.html\">RegisterGlobalFunction</a> 注册。当无法确定属性偏移量，或属性类型未向脚本注册、需要进行转换时，这种方式尤其有用，例如从 <span class=\"tt\">char*</span> 转换为 <span class=\"tt\">string</span>。"
+  },
+  {
+    "id": 5,
+    "html": "注意"
+  },
+  {
+    "id": 6,
+    "html": "可以通过引擎属性 <a class=\"el\" href=\"doc_adv_custom_options.html#doc_adv_custom_options_lang_mod\">asEP_PROPERTY_ACCESSOR_MODE</a> 自定义虚拟属性的行为。"
+  },
+  {
+    "id": 7,
+    "html": "另请参阅"
+  },
+  {
+    "id": 8,
+    "html": "<a class=\"el\" href=\"doc_register_type.html\">注册对象类型</a> "
+  }
+]

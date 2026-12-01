@@ -1,0 +1,50 @@
+[
+  {
+    "id": 0,
+    "html": "asrun 使用手册 "
+  },
+  {
+    "id": 1,
+    "html": "asrun 是一个简单的命令行工具，支持直接执行 AngelScript 文件，以完成简单的批处理任务。该工具提供的 API 允许脚本与系统交互，读写文件并执行其他系统命令。"
+  },
+  {
+    "id": 2,
+    "html": "在 Windows 上，可以将它与 .as 等文件扩展名关联，从而在文件浏览器中双击脚本即可执行。因此，即使不打开终端输入命令，它也十分方便。在 Linux 和基于 UNIX 的系统上，可以在脚本第一行添加 shebang 解释器指令，使脚本文件能够直接执行。"
+  },
+  {
+    "id": 3,
+    "html": "<a class=\"anchor\" id=\"doc_samples_asrun_usage\"></a>\n用法"
+  },
+  {
+    "id": 4,
+    "html": "不带任何命令行参数运行此工具时，也会显示这些用法说明。"
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"anchor\" id=\"doc_samples_asrun_script\"></a>\n脚本"
+  },
+  {
+    "id": 6,
+    "html": "asrun 会查找 <span class=\"tt\">int main()</span> 或 <span class=\"tt\">void main()</span> 函数，作为脚本执行的入口点。如果两个函数都未找到，则会报错。"
+  },
+  {
+    "id": 7,
+    "html": "脚本可以使用本手册<a class=\"el\" href=\"doc_script.html\">脚本语言</a>部分介绍的全部语言功能和标准库。"
+  },
+  {
+    "id": 8,
+    "html": "命令行中指定的输入脚本文件可以通过 <span class=\"tt\">#include \"&lt;file name&gt;\"</span> 指令包含其他文件，以便更好地组织脚本文件，并让多个脚本共享通用逻辑。"
+  },
+  {
+    "id": 9,
+    "html": "<a class=\"anchor\" id=\"doc_samples_asrun_debug\"></a>\n如何调试脚本"
+  },
+  {
+    "id": 10,
+    "html": "要在调试器中运行脚本，可以添加命令行选项 -d，也可以在脚本中加入 <span class=\"tt\">#pragma debug</span>。启用调试后，调试器会显示如下提示符："
+  },
+  {
+    "id": 11,
+    "html": "随后即可设置断点、单步执行代码、查看变量等。在提示符处输入 <span class=\"tt\">h</span> 可查看可用命令列表。 "
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "id": 0,
+    "html": "模板函数 "
+  },
+  {
+    "id": 1,
+    "html": "模板函数可以使用<a class=\"el\" href=\"doc_generic.html\">通用调用约定</a>实现，并作为<a class=\"el\" href=\"classas_i_script_engine.html#a2f84b9b51733f22c68b8448b02c2f1c7\">全局函数</a>或<a class=\"el\" href=\"classas_i_script_engine.html#ad74043be9cc30f105c62f482ca720574\">类方法</a>注册到引擎中。"
+  },
+  {
+    "id": 2,
+    "html": "模板函数被调用后，可以通过 <a class=\"el\" href=\"classas_i_script_generic.html#a2bdce6872b371355665e932a962548cb\">asIScriptGeneric::GetArgTypeId</a> 确定实参的类型，也可以通过 <a class=\"el\" href=\"classas_i_script_function.html#a3b5e880849d1dd008acad8e708cbb54e\">asIScriptFunction::GetSubTypeId</a> 获取类型信息。"
+  },
+  {
+    "id": 3,
+    "html": "注意"
+  },
+  {
+    "id": 4,
+    "html": "模板函数尚不支持模板特化，因此不能使用具有相同函数签名的普通函数来提供特化实现。 "
+  }
+]

@@ -1,0 +1,722 @@
+[
+  {
+    "id": 0,
+    "html": "Expressions "
+  },
+  {
+    "id": 1,
+    "html": "<a class=\"el\" href=\"#assignment\">Assignments</a>"
+  },
+  {
+    "id": 2,
+    "html": "<a class=\"el\" href=\"#function\">Function call</a>"
+  },
+  {
+    "id": 3,
+    "html": "<a class=\"el\" href=\"#math\">Math operators</a>"
+  },
+  {
+    "id": 4,
+    "html": "<a class=\"el\" href=\"#bits\">Bitwise operators</a>"
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"el\" href=\"#compound\">Compound assignments</a>"
+  },
+  {
+    "id": 6,
+    "html": "<a class=\"el\" href=\"#logic\">Logic operators</a>"
+  },
+  {
+    "id": 7,
+    "html": "<a class=\"el\" href=\"#equal\">Equality comparison operators</a>"
+  },
+  {
+    "id": 8,
+    "html": "<a class=\"el\" href=\"#relation\">Relational comparison operators</a>"
+  },
+  {
+    "id": 9,
+    "html": "<a class=\"el\" href=\"#identity\">Identity comparison operators</a>"
+  },
+  {
+    "id": 10,
+    "html": "<a class=\"el\" href=\"#increment\">Increment operators</a>"
+  },
+  {
+    "id": 11,
+    "html": "<a class=\"el\" href=\"#opindex\">Indexing operator</a>"
+  },
+  {
+    "id": 12,
+    "html": "<a class=\"el\" href=\"#condition\">Conditional expression</a>"
+  },
+  {
+    "id": 13,
+    "html": "<a class=\"el\" href=\"#member\">Member access</a>"
+  },
+  {
+    "id": 14,
+    "html": "<a class=\"el\" href=\"#handle\">Handle-of</a>"
+  },
+  {
+    "id": 15,
+    "html": "<a class=\"el\" href=\"#parenthesis\">Parenthesis</a>"
+  },
+  {
+    "id": 16,
+    "html": "<a class=\"el\" href=\"#scope\">Scope resolution</a>"
+  },
+  {
+    "id": 17,
+    "html": "<a class=\"el\" href=\"#conversion\">Type conversions</a>"
+  },
+  {
+    "id": 18,
+    "html": "<a class=\"el\" href=\"#anonobj\">Anonymous objects</a>"
+  },
+  {
+    "id": 19,
+    "html": "<a class=\"anchor\" id=\"assignment\"></a>\nAssignments"
+  },
+  {
+    "id": 20,
+    "html": "<code>lvalue</code> must be an expression that evaluates to a memory location where the expression value can be stored, e.g. a variable. An assignment evaluates to the same value and type of the data stored. The right hand expression is always computed before the left."
+  },
+  {
+    "id": 21,
+    "html": "<a class=\"anchor\" id=\"function\"></a>\nFunction call"
+  },
+  {
+    "id": 22,
+    "html": "Functions are called to perform an action, and possibly return a value that can be used in further operations. If a function takes more than one argument, the argument expressions are evaluated in the reverse order, i.e. the last argument is evaluated first."
+  },
+  {
+    "id": 23,
+    "html": "Some functions are declared with output reference parameters to return multiple values. When calling such functions the output parameter must be given as an expression that can be assigned with the returned value. If the additional output value won't be used use the special argument 'void' to tell the compiler that."
+  },
+  {
+    "id": 24,
+    "html": "Arguments can also be named and passed to a specific argument independent of the order the parameters were declared in. No positional arguments may follow any named arguments."
+  },
+  {
+    "id": 25,
+    "html": "For function templates it is necessary to explicitly inform the subtypes so the compiler can evaluate the correct function template instance to call."
+  },
+  {
+    "id": 26,
+    "html": "<a class=\"anchor\" id=\"math\"></a>\nMath operators"
+  },
+  {
+    "id": 27,
+    "html": "<b>operator</b>"
+  },
+  {
+    "id": 28,
+    "html": "<b>description</b>"
+  },
+  {
+    "id": 29,
+    "html": "<b>left hand</b>"
+  },
+  {
+    "id": 30,
+    "html": "<b>right hand</b>"
+  },
+  {
+    "id": 31,
+    "html": "<b>result</b>"
+  },
+  {
+    "id": 32,
+    "html": "<code>+</code>"
+  },
+  {
+    "id": 33,
+    "html": "unary positive"
+  },
+  {
+    "id": 34,
+    "html": "<em>NUM</em>"
+  },
+  {
+    "id": 35,
+    "html": "<em>NUM</em>"
+  },
+  {
+    "id": 36,
+    "html": "<code>-</code>"
+  },
+  {
+    "id": 37,
+    "html": "unary negative"
+  },
+  {
+    "id": 38,
+    "html": "<em>NUM</em>"
+  },
+  {
+    "id": 39,
+    "html": "<em>NUM</em>"
+  },
+  {
+    "id": 40,
+    "html": "<code>+</code>"
+  },
+  {
+    "id": 41,
+    "html": "addition"
+  },
+  {
+    "id": 42,
+    "html": "<em>NUM</em>"
+  },
+  {
+    "id": 43,
+    "html": "<em>NUM</em>"
+  },
+  {
+    "id": 44,
+    "html": "<em>NUM</em>"
+  },
+  {
+    "id": 45,
+    "html": "<code>-</code>"
+  },
+  {
+    "id": 46,
+    "html": "subtraction"
+  },
+  {
+    "id": 47,
+    "html": "<em>NUM</em>"
+  },
+  {
+    "id": 48,
+    "html": "<em>NUM</em>"
+  },
+  {
+    "id": 49,
+    "html": "<em>NUM</em>"
+  },
+  {
+    "id": 50,
+    "html": "<code>*</code>"
+  },
+  {
+    "id": 51,
+    "html": "multiplication"
+  },
+  {
+    "id": 52,
+    "html": "<em>NUM</em>"
+  },
+  {
+    "id": 53,
+    "html": "<em>NUM</em>"
+  },
+  {
+    "id": 54,
+    "html": "<em>NUM</em>"
+  },
+  {
+    "id": 55,
+    "html": "<code>/</code>"
+  },
+  {
+    "id": 56,
+    "html": "division"
+  },
+  {
+    "id": 57,
+    "html": "<em>NUM</em>"
+  },
+  {
+    "id": 58,
+    "html": "<em>NUM</em>"
+  },
+  {
+    "id": 59,
+    "html": "<em>NUM</em>"
+  },
+  {
+    "id": 60,
+    "html": "<code>%</code>"
+  },
+  {
+    "id": 61,
+    "html": "modulos"
+  },
+  {
+    "id": 62,
+    "html": "<em>NUM</em>"
+  },
+  {
+    "id": 63,
+    "html": "<em>NUM</em>"
+  },
+  {
+    "id": 64,
+    "html": "<em>NUM</em>"
+  },
+  {
+    "id": 65,
+    "html": "<code>**</code>"
+  },
+  {
+    "id": 66,
+    "html": "exponent"
+  },
+  {
+    "id": 67,
+    "html": "<em>NUM</em>"
+  },
+  {
+    "id": 68,
+    "html": "<em>NUM</em>"
+  },
+  {
+    "id": 69,
+    "html": "<em>NUM</em>"
+  },
+  {
+    "id": 70,
+    "html": "Plus and minus can be used as unary operators as well. NUM can be exchanged for any numeric type, e.g. <code>int</code> or <code>float</code>. Both terms of the dual operations will be implicitly converted to have the same type. The result is always the same type as the original terms. One exception is unary negative which is not available for <code>uint</code>."
+  },
+  {
+    "id": 71,
+    "html": "<a class=\"anchor\" id=\"bits\"></a>\nBitwise operators"
+  },
+  {
+    "id": 72,
+    "html": "<b>operator</b>"
+  },
+  {
+    "id": 73,
+    "html": "<b>description</b>"
+  },
+  {
+    "id": 74,
+    "html": "<b>left hand</b>"
+  },
+  {
+    "id": 75,
+    "html": "<b>right hand</b>"
+  },
+  {
+    "id": 76,
+    "html": "<b>result</b>"
+  },
+  {
+    "id": 77,
+    "html": "<code>~</code>"
+  },
+  {
+    "id": 78,
+    "html": "bitwise complement"
+  },
+  {
+    "id": 79,
+    "html": "<em>NUM</em>"
+  },
+  {
+    "id": 80,
+    "html": "<em>NUM</em>"
+  },
+  {
+    "id": 81,
+    "html": "<code>&amp;</code>"
+  },
+  {
+    "id": 82,
+    "html": "bitwise and"
+  },
+  {
+    "id": 83,
+    "html": "<em>NUM</em>"
+  },
+  {
+    "id": 84,
+    "html": "<em>NUM</em>"
+  },
+  {
+    "id": 85,
+    "html": "<em>NUM</em>"
+  },
+  {
+    "id": 86,
+    "html": "<code>|</code>"
+  },
+  {
+    "id": 87,
+    "html": "bitwise or"
+  },
+  {
+    "id": 88,
+    "html": "<em>NUM</em>"
+  },
+  {
+    "id": 89,
+    "html": "<em>NUM</em>"
+  },
+  {
+    "id": 90,
+    "html": "<em>NUM</em>"
+  },
+  {
+    "id": 91,
+    "html": "<code>^</code>"
+  },
+  {
+    "id": 92,
+    "html": "bitwise xor"
+  },
+  {
+    "id": 93,
+    "html": "<em>NUM</em>"
+  },
+  {
+    "id": 94,
+    "html": "<em>NUM</em>"
+  },
+  {
+    "id": 95,
+    "html": "<em>NUM</em>"
+  },
+  {
+    "id": 96,
+    "html": "<code>&lt;&lt;</code>"
+  },
+  {
+    "id": 97,
+    "html": "left shift"
+  },
+  {
+    "id": 98,
+    "html": "<em>NUM</em>"
+  },
+  {
+    "id": 99,
+    "html": "<em>NUM</em>"
+  },
+  {
+    "id": 100,
+    "html": "<em>NUM</em>"
+  },
+  {
+    "id": 101,
+    "html": "<code>&gt;&gt;</code>"
+  },
+  {
+    "id": 102,
+    "html": "right shift"
+  },
+  {
+    "id": 103,
+    "html": "<em>NUM</em>"
+  },
+  {
+    "id": 104,
+    "html": "<em>NUM</em>"
+  },
+  {
+    "id": 105,
+    "html": "<em>NUM</em>"
+  },
+  {
+    "id": 106,
+    "html": "<code>&gt;&gt;&gt;</code>"
+  },
+  {
+    "id": 107,
+    "html": "arithmetic right shift"
+  },
+  {
+    "id": 108,
+    "html": "<em>NUM</em>"
+  },
+  {
+    "id": 109,
+    "html": "<em>NUM</em>"
+  },
+  {
+    "id": 110,
+    "html": "<em>NUM</em>"
+  },
+  {
+    "id": 111,
+    "html": "All except <code>~</code> are dual operators."
+  },
+  {
+    "id": 112,
+    "html": "Both operands will be converted to integers while keeping the sign of the original type before the operation. The resulting type will be the same as the left hand operand."
+  },
+  {
+    "id": 113,
+    "html": "<a class=\"anchor\" id=\"compound\"></a>\nCompound assignments"
+  },
+  {
+    "id": 114,
+    "html": "A compound assignment is a combination of an operator followed by the assignment. The two expressions above means practically the same thing. Except that first one is more efficient in that the lvalue is only evaluated once, which can make a difference if the lvalue is complex expression in itself."
+  },
+  {
+    "id": 115,
+    "html": "Available operators: <code>+= -= *= /= %= **= &amp;= |= ^= &lt;&lt;= &gt;&gt;= &gt;&gt;&gt;=</code>"
+  },
+  {
+    "id": 116,
+    "html": "<a class=\"anchor\" id=\"logic\"></a>\nLogic operators"
+  },
+  {
+    "id": 117,
+    "html": "<b>operator</b>"
+  },
+  {
+    "id": 118,
+    "html": "<b>description</b>"
+  },
+  {
+    "id": 119,
+    "html": "<b>left hand</b>"
+  },
+  {
+    "id": 120,
+    "html": "<b>right hand</b>"
+  },
+  {
+    "id": 121,
+    "html": "<b>result</b>"
+  },
+  {
+    "id": 122,
+    "html": "<code>not</code>"
+  },
+  {
+    "id": 123,
+    "html": "logical not"
+  },
+  {
+    "id": 124,
+    "html": "<code>bool</code>"
+  },
+  {
+    "id": 125,
+    "html": "<code>bool</code>"
+  },
+  {
+    "id": 126,
+    "html": "<code>and</code>"
+  },
+  {
+    "id": 127,
+    "html": "logical and"
+  },
+  {
+    "id": 128,
+    "html": "<code>bool</code>"
+  },
+  {
+    "id": 129,
+    "html": "<code>bool</code>"
+  },
+  {
+    "id": 130,
+    "html": "<code>bool</code>"
+  },
+  {
+    "id": 131,
+    "html": "<code>or</code>"
+  },
+  {
+    "id": 132,
+    "html": "logical or"
+  },
+  {
+    "id": 133,
+    "html": "<code>bool</code>"
+  },
+  {
+    "id": 134,
+    "html": "<code>bool</code>"
+  },
+  {
+    "id": 135,
+    "html": "<code>bool</code>"
+  },
+  {
+    "id": 136,
+    "html": "<code>xor</code>"
+  },
+  {
+    "id": 137,
+    "html": "logical exclusive or"
+  },
+  {
+    "id": 138,
+    "html": "<code>bool</code>"
+  },
+  {
+    "id": 139,
+    "html": "<code>bool</code>"
+  },
+  {
+    "id": 140,
+    "html": "<code>bool</code>"
+  },
+  {
+    "id": 141,
+    "html": "Boolean operators only evaluate necessary terms. For example in expression <code>a and b</code>, <code>b</code> is only evaluated if <code>a</code> is <code>true</code>."
+  },
+  {
+    "id": 142,
+    "html": "Each of the logic operators can be written as symbols as well, i.e. <code>||</code> for <code>or</code>, <code>&amp;&amp;</code> for <code>and</code>, <code>^^</code> for <code>xor</code>, and <code>!</code> for <code>not</code>."
+  },
+  {
+    "id": 143,
+    "html": "<a class=\"anchor\" id=\"equal\"></a>\nEquality comparison operators"
+  },
+  {
+    "id": 144,
+    "html": "The operators <code>==</code> and <code>!=</code> are used to compare two values to determine if they are equal or not equal, respectively. The result of this operation is always a boolean value."
+  },
+  {
+    "id": 145,
+    "html": "<a class=\"anchor\" id=\"relation\"></a>\nRelational comparison operators"
+  },
+  {
+    "id": 146,
+    "html": "The operators <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, and <code>&gt;=</code> are used to compare two values to determine their relationship. The result is always a boolean value."
+  },
+  {
+    "id": 147,
+    "html": "<a class=\"anchor\" id=\"identity\"></a>\nIdentity comparison operators"
+  },
+  {
+    "id": 148,
+    "html": "The operators <code>is</code> and <code>!is</code> are used to compare the identity of two objects, i.e. to determine if the two are the same object or not. These operators are only valid for reference types as they compare the address of two objects. The result is always a boolean value."
+  },
+  {
+    "id": 149,
+    "html": "<a class=\"anchor\" id=\"increment\"></a>\nIncrement operators"
+  },
+  {
+    "id": 150,
+    "html": "These operators can be placed either before or after an lvalue to increment/decrement its value either before or after the value is used in the expression. The value is always incremented or decremented with 1."
+  },
+  {
+    "id": 151,
+    "html": "<a class=\"anchor\" id=\"opindex\"></a>\nIndexing operator"
+  },
+  {
+    "id": 152,
+    "html": "This operator is used to access an element contained within the object. Depending on the object type, the expression between the <code>[]</code> needs to be of different types."
+  },
+  {
+    "id": 153,
+    "html": "<a class=\"anchor\" id=\"condition\"></a>\nConditional expression"
+  },
+  {
+    "id": 154,
+    "html": "If the value of <code>choose</code> is <code>true</code> then the expression returns <code>a</code> otherwise it will return <code>b</code>."
+  },
+  {
+    "id": 155,
+    "html": "Both <code>a</code> and <code>b</code> must be of the same type. If they are not, the compiler will attempt an implicit conversion by following the principle of least cost, i.e. the expression that will be converted is the one that cost less to convert. This cost is determined the same way as is done for <a class=\"el\" href=\"doc_script_func_overload.html\">matching arguments in function calls</a>."
+  },
+  {
+    "id": 156,
+    "html": "If the conversion doesn't work, or the conversion of either expression cost the same, then the compiler will give an error."
+  },
+  {
+    "id": 157,
+    "html": "The conditional expression can be used as an lvalue, i.e. on the left value of an assignment expression, if both <code>a</code> and <code>b</code> are lvalues of the same type."
+  },
+  {
+    "id": 158,
+    "html": "<a class=\"anchor\" id=\"member\"></a>\nMember access"
+  },
+  {
+    "id": 159,
+    "html": "<code>object</code> must be an expression resulting in a data type that have members. <code>property</code> is the name of a member variable that can be read/set directly. <code>method</code> is the name of a member method that can be called on the object."
+  },
+  {
+    "id": 160,
+    "html": "<a class=\"anchor\" id=\"handle\"></a>\nHandle-of"
+  },
+  {
+    "id": 161,
+    "html": "Object handles are references to an object. More than one handle can reference the same object, and only when no more handles reference an object is the object destroyed."
+  },
+  {
+    "id": 162,
+    "html": "The members of the object that the handle references are accessed the same way through the handle as if accessed directly through the object variable, i.e. with <code>.</code> operator."
+  },
+  {
+    "id": 163,
+    "html": "See also"
+  },
+  {
+    "id": 164,
+    "html": "<a class=\"el\" href=\"doc_script_handle.html\">Object handles</a>"
+  },
+  {
+    "id": 165,
+    "html": "<a class=\"anchor\" id=\"parenthesis\"></a>\nParenthesis"
+  },
+  {
+    "id": 166,
+    "html": "Parenthesis are used to group expressions when the <a class=\"el\" href=\"doc_operator_precedence.html\">operator precedence</a> does not give the desired order of evaluation."
+  },
+  {
+    "id": 167,
+    "html": "<a class=\"anchor\" id=\"scope\"></a>\nScope resolution"
+  },
+  {
+    "id": 168,
+    "html": "The scope resolution operator <code>::</code> can be used to access variables or functions from another scope when the name is overloaded by a local variable or function. Write the scope name on the left (or blank for the global scope) and the name of the variable/function on the right."
+  },
+  {
+    "id": 169,
+    "html": "See also"
+  },
+  {
+    "id": 170,
+    "html": "<a class=\"el\" href=\"doc_global_namespace.html\">Namespaces</a>"
+  },
+  {
+    "id": 171,
+    "html": "<a class=\"anchor\" id=\"conversion\"></a>\nType conversions"
+  },
+  {
+    "id": 172,
+    "html": "Object handles can be converted to other object handles with the cast operator. If the cast is valid, i.e. the true object implements the class or interface being requested, the operator returns a valid handle. If the cast is not valid, the cast returns a null handle."
+  },
+  {
+    "id": 173,
+    "html": "The above is called a reference cast, and only works for types that support object handles. In this case the handle still refers to the same object, it is just exposed through a different interface."
+  },
+  {
+    "id": 174,
+    "html": "Types that do not support object handles can be converted with a value cast instead. In this case a new value is constructed, or in case of objects a new instance of the object is created."
+  },
+  {
+    "id": 175,
+    "html": "In most cases an explicit cast is not necessary for primitive types, however, as the compiler is usually able to do an implicit cast to the correct type."
+  },
+  {
+    "id": 176,
+    "html": "<a class=\"anchor\" id=\"anonobj\"></a>\nAnonymous objects"
+  },
+  {
+    "id": 177,
+    "html": "Anonymous objects, i.e. objects that are created without being declared as variables, can be instantiated in expressions by calling invoking the object's constructor as if it was a function. Both reference types and value types can be created like this."
+  },
+  {
+    "id": 178,
+    "html": "For types that support it, the anonymous objects can also be initialized with initialization lists."
+  },
+  {
+    "id": 179,
+    "html": "If the desired type for the anonymous object is a template, it may be necessary to explicitly inform the template type;"
+  }
+]

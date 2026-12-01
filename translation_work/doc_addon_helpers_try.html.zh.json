@@ -1,0 +1,30 @@
+[
+  {
+    "id": 0,
+    "html": "异常处理例程 "
+  },
+  {
+    "id": 1,
+    "html": "<b>路径：</b> /sdk/add_on/scripthelper/"
+  },
+  {
+    "id": 2,
+    "html": "宿主应用程序调用 RegisterExceptionRoutines 即可注册异常处理例程。"
+  },
+  {
+    "id": 3,
+    "html": "<a class=\"anchor\" id=\"doc_addon_helpers_try_1\"></a>\n公共 C++ 接口"
+  },
+  {
+    "id": 4,
+    "html": "<a class=\"anchor\" id=\"doc_add_helpers_try_2\"></a>\n公共脚本接口"
+  },
+  {
+    "id": 5,
+    "html": "另请参阅"
+  },
+  {
+    "id": 6,
+    "html": "<a class=\"el\" href=\"doc_script_stdlib_exception.html\">异常处理</a> "
+  }
+]

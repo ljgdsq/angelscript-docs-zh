@@ -1,0 +1,18 @@
+[
+  {
+    "id": 0,
+    "html": "Class methods "
+  },
+  {
+    "id": 1,
+    "html": "The class methods are implemented the same way as <a class=\"el\" href=\"doc_script_func.html\">global functions</a>, with the addition that the class method can access the class instance properties either directly or through the 'this' keyword in the case a local variable has the same name."
+  },
+  {
+    "id": 2,
+    "html": "<a class=\"anchor\" id=\"doc_script_class_const\"></a>\nConst methods"
+  },
+  {
+    "id": 3,
+    "html": "Classes add a new type of <a class=\"el\" href=\"doc_script_func_overload.html\">function overload</a>, i.e. const overload. When a class method is accessed through a read-only reference or handle, only methods that have been marked as constant can be invoked. When the reference or handle is writable, then both types can be invoked, with the preference being the non-const version in case both matches."
+  }
+]

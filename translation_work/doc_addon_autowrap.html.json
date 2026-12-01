@@ -1,0 +1,42 @@
+[
+  {
+    "id": 0,
+    "html": "Automatic wrapper functions "
+  },
+  {
+    "id": 1,
+    "html": "<b>Path:</b> /sdk/add_on/autowrapper/aswrappedcall.h"
+  },
+  {
+    "id": 2,
+    "html": "This header file declares some macros and template functions that will let the application developer automatically generate wrapper functions using the <a class=\"el\" href=\"doc_generic.html\">generic calling convention</a> with a simple call to a preprocessor macro. This is useful for those platforms where the native calling conventions are not yet supported."
+  },
+  {
+    "id": 3,
+    "html": "The macros are defined as:"
+  },
+  {
+    "id": 4,
+    "html": "As you can see they are very similar to the <a class=\"el\" href=\"doc_register_func.html#doc_register_func_1\">asFUNCTION</a> and <a class=\"el\" href=\"doc_register_func.html#doc_register_func_1\">asMETHOD</a> macros, and are used the same way."
+  },
+  {
+    "id": 5,
+    "html": "Unfortunately the template functions needed to perform this generation are quite complex and older compilers may not be able to handle them. One such example is Microsoft Visual C++ 6, though luckily it has no need for them as AngelScript already supports native calling conventions for it."
+  },
+  {
+    "id": 6,
+    "html": "<a class=\"anchor\" id=\"doc_addon_autowrap_1\"></a>\nExample usage"
+  },
+  {
+    "id": 7,
+    "html": "<a class=\"anchor\" id=\"doc_addon_autowrap_2\"></a>\nAdding support for more parameters"
+  },
+  {
+    "id": 8,
+    "html": "The aswrappedcall.h header file is by default prepared to support functions with up to 4 arguments. If you have a need for more arguments then you can use the generator that you find in the sub-directory to prepare a new header file."
+  },
+  {
+    "id": 9,
+    "html": "Open the generateheader.cpp in an editor and set the max_args variable to the number of arguments you need and then compile and run the code. It will print the new header file to the standard output so you just need to direct this to a file. "
+  }
+]

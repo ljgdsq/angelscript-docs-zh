@@ -1,0 +1,30 @@
+[
+  {
+    "id": 0,
+    "html": "宿主应用程序模块 "
+  },
+  {
+    "id": 1,
+    "html": "<a class=\"el\" href=\"doc_addon_build.html\">脚本构建器</a>"
+  },
+  {
+    "id": 2,
+    "html": "<a class=\"el\" href=\"doc_addon_ctxmgr.html\">上下文管理器</a>"
+  },
+  {
+    "id": 3,
+    "html": "<a class=\"el\" href=\"doc_addon_debugger.html\">调试器</a>"
+  },
+  {
+    "id": 4,
+    "html": "<a class=\"el\" href=\"doc_addon_serializer.html\">序列化器</a>"
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"el\" href=\"doc_addon_helpers.html\">辅助函数</a>"
+  },
+  {
+    "id": 6,
+    "html": "<a class=\"el\" href=\"doc_addon_autowrap.html\">自动生成包装函数</a> "
+  }
+]

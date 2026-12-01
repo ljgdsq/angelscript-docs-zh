@@ -1,0 +1,38 @@
+[
+  {
+    "id": 0,
+    "html": "What can be registered "
+  },
+  {
+    "id": 1,
+    "html": "AngelScript requires the application developer to register the interface that the scripts should use to interact with anything outside the script itself."
+  },
+  {
+    "id": 2,
+    "html": "It's possible to register <a class=\"el\" href=\"doc_register_func.html\">global functions</a> and <a class=\"el\" href=\"doc_register_prop.html\">global properties</a> that can be used directly by the scripts."
+  },
+  {
+    "id": 3,
+    "html": "For more complex scripts it may be useful to register new <a class=\"el\" href=\"doc_register_type.html\">object types</a> to complement the built-in data types."
+  },
+  {
+    "id": 4,
+    "html": "AngelScript doesn't have a <a class=\"el\" href=\"doc_strings.html\">built-in string type</a> as there is no de-facto standard for string types in C++. Instead AngelScript permits the application to register its own preferred string type, and a <a class=\"el\" href=\"classas_i_script_engine.html#ac6598c07c36652b0270b4c2d61db1f01\">string factory</a> that the script engine will use to instanciate the strings."
+  },
+  {
+    "id": 5,
+    "html": "There is also no default <a class=\"el\" href=\"doc_arrays.html\">built-in array type</a> as this too is something that most developers may want to have their own version of. The array type is registered as a <a class=\"el\" href=\"doc_adv_template.html\">template</a>, which is then set as the <a class=\"el\" href=\"classas_i_script_engine.html#ac9451feece1297eba8d1649036039e82\">default array type</a>. A standard <a class=\"el\" href=\"doc_addon_array.html\">array add-on</a> is provided for those that do not want to implement their own array type."
+  },
+  {
+    "id": 6,
+    "html": "<a class=\"el\" href=\"classas_i_script_engine.html#ae2d89b82561b7f9843f35693c664589f\">Class interfaces</a> can be registered if you want to guarantee that script classes implement a specific set of class methods. Interfaces can be easier to use when working with script classes from the application, but they are not necessary as the application can easily enumerate available methods and properties even without the interfaces."
+  },
+  {
+    "id": 7,
+    "html": "<a class=\"el\" href=\"classas_i_script_engine.html#a03c1a2cc23ae4b742c927f3472a1a4f7\">Function definitions</a> can be registered when you wish to allow the script to pass function pointers to the application, e.g. to implement callback routines."
+  },
+  {
+    "id": 8,
+    "html": "<a class=\"el\" href=\"classas_i_script_engine.html#a601baf4ce8e273b7946d371a28b0eaa5\">Enumeration types</a> and <a class=\"el\" href=\"classas_i_script_engine.html#addb24466769dc52be96c7e37d5305245\">typedefs</a> can also be registered to improve readability of the scripts. "
+  }
+]

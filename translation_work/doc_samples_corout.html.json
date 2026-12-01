@@ -1,0 +1,42 @@
+[
+  {
+    "id": 0,
+    "html": "Co-routines "
+  },
+  {
+    "id": 1,
+    "html": "<b>Path:</b> /sdk/samples/coroutine/"
+  },
+  {
+    "id": 2,
+    "html": "This sample shows how <a class=\"el\" href=\"doc_adv_coroutine.html\">co-routines</a> can be implemented with AngelScript. Co-routines are threads that can be created from the scripts, and that work together by voluntarily passing control to each other by calling yield()."
+  },
+  {
+    "id": 3,
+    "html": "<a class=\"el\" href=\"doc_addon_ctxmgr.html\">Context manager</a>"
+  },
+  {
+    "id": 4,
+    "html": "Co-routines created from the scripts with variable parameter structure."
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"el\" href=\"doc_addon_std_string.html\">string object</a>"
+  },
+  {
+    "id": 6,
+    "html": "Registered global functions"
+  },
+  {
+    "id": 7,
+    "html": "Handling the variable argument type"
+  },
+  {
+    "id": 8,
+    "html": "Passing arguments to script functions"
+  },
+  {
+    "id": 9,
+    "html": "<a class=\"el\" href=\"doc_addon_dict.html\">dictionary object</a> "
+  }
+]

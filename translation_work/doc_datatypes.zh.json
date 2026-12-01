@@ -1,0 +1,11 @@
+[
+{"id":0,"html":"数据类型 "},
+{"id":1,"html":"请注意，宿主应用程序可以添加其特有的类型，更多信息请参阅应用程序的手册。"},
+{"id":2,"html":"<a class=\"el\" href=\"doc_datatypes_primitives.html\">基本类型</a>"},
+{"id":3,"html":"<a class=\"el\" href=\"doc_datatypes_obj.html\">对象和句柄</a>"},
+{"id":4,"html":"<a class=\"el\" href=\"doc_datatypes_funcptr.html\">函数句柄</a>"},
+{"id":5,"html":"<a class=\"el\" href=\"doc_datatypes_strings.html\">字符串</a>"},
+{"id":6,"html":"<a class=\"el\" href=\"doc_datatypes_auto.html\">auto 声明</a>"},
+{"id":7,"html":"另请参阅"},
+{"id":8,"html":"<a class=\"el\" href=\"doc_script_stdlib.html\">标准库</a> "}
+]

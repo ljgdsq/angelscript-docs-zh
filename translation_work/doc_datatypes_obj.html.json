@@ -1,0 +1,46 @@
+[
+  {
+    "id": 0,
+    "html": "Objects and handles "
+  },
+  {
+    "id": 1,
+    "html": "<a class=\"anchor\" id=\"objects\"></a>\nObjects"
+  },
+  {
+    "id": 2,
+    "html": "There are two forms of objects, reference types and value types."
+  },
+  {
+    "id": 3,
+    "html": "Value types behave much like the primitive types, in that they are allocated on the stack and deallocated when the variable goes out of scope. Only the application can register these types, so you need to check with the application's documentation for more information about the registered types."
+  },
+  {
+    "id": 4,
+    "html": "Reference types are allocated on the memory heap, and may outlive the initial variable that allocates them if another reference to the instance is kept. All <a class=\"el\" href=\"doc_script_class.html\">script declared classes</a> are reference types. <a class=\"el\" href=\"doc_global_interface.html\">Interfaces</a> are a special form of reference types, that cannot be instantiated, but can be used to access the objects that implement the interfaces without knowing exactly what type of object it is."
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"anchor\" id=\"handles\"></a>\nObject handles"
+  },
+  {
+    "id": 6,
+    "html": "Object handles are a special type that can be used to hold references to other objects. When calling methods or accessing properties on a variable that is an object handle you will be accessing the actual object that the handle references, just as if it was an alias. Note that unless initialized with the handle of an object, the handle is <code>null</code>."
+  },
+  {
+    "id": 7,
+    "html": "Not all types allow a handle to be taken. Neither of the primitive types can have handles, and there may exist some object types that do not allow handles. Which objects allow handles or not, are up to the application that registers them."
+  },
+  {
+    "id": 8,
+    "html": "Object handle and array type modifiers can be combined to form handles to arrays, or arrays of handles, etc."
+  },
+  {
+    "id": 9,
+    "html": "See also"
+  },
+  {
+    "id": 10,
+    "html": "<a class=\"el\" href=\"doc_script_handle.html\">Object handles</a> "
+  }
+]

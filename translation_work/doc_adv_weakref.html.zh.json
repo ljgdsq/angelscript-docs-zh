@@ -1,0 +1,30 @@
+[
+  {
+    "id": 0,
+    "html": "弱引用 "
+  },
+  {
+    "id": 1,
+    "html": "尽管 AngelScript 使用<a class=\"el\" href=\"doc_gc.html\">垃圾回收器</a>处理循环引用，弱引用仍可能很有用。一个对象希望能够访问其他对象，但又不希望不必要地延长它们的生命周期时，弱引用尤其适合。"
+  },
+  {
+    "id": 2,
+    "html": "AngelScript 通过共享布尔值支持弱引用。需要保存对象弱引用的代码，应从该对象获取弱引用标志，它是一个共享布尔值。在使用对象指针之前，应检查该标志是否已被设置，以表明对象已不再存活。"
+  },
+  {
+    "id": 3,
+    "html": "脚本类自动支持弱引用，无需脚本编写者进行任何处理。相比之下，宿主应用程序注册的类型必须注册 <a class=\"el\" href=\"angelscript_8h.html#a7e38df5b10ec8cbf2a688f1d114097c5a7a5e435e88a5fc1dcdee13fce091b081\">asBEHAVE_GET_WEAKREF_FLAG</a> 行为，并实现对象销毁时设置该标志的逻辑。"
+  },
+  {
+    "id": 4,
+    "html": "以下代码展示了如何实现线程安全的版本："
+  },
+  {
+    "id": 5,
+    "html": "此类的 <a class=\"el\" href=\"angelscript_8h.html#a7e38df5b10ec8cbf2a688f1d114097c5a7a5e435e88a5fc1dcdee13fce091b081\">asBEHAVE_GET_WEAKREF_FLAG</a> 行为按以下方式注册："
+  },
+  {
+    "id": 6,
+    "html": "脚本语言没有内置的弱引用语法。为此，提供了标准的 <a class=\"el\" href=\"doc_addon_weakref.html\">weakref 扩展库</a>，供希望在脚本中提供弱引用支持的宿主应用程序使用。 "
+  }
+]

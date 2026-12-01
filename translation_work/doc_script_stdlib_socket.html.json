@@ -1,0 +1,122 @@
+[
+  {
+    "id": 0,
+    "html": "socket "
+  },
+  {
+    "id": 1,
+    "html": "Note"
+  },
+  {
+    "id": 2,
+    "html": "The socket is only available in the scripts if the application <a class=\"el\" href=\"doc_addon_socket.html\">registers the support</a>."
+  },
+  {
+    "id": 3,
+    "html": "The socket object can be used to establish client-server connections using TCP."
+  },
+  {
+    "id": 4,
+    "html": "The socket works with queues and buffers so even a single threaded script will be able to successfully communicate with remote systems."
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"anchor\" id=\"doc_datatypes_socket_addon\"></a>\nSupporting socket object"
+  },
+  {
+    "id": 6,
+    "html": "<a class=\"anchor\" id=\"doc_datatypes_socket_addon_mthd\"></a>\nMethods"
+  },
+  {
+    "id": 7,
+    "html": "<b>int listen(uint16 port)</b>"
+  },
+  {
+    "id": 8,
+    "html": "Starts listening to incoming connections on the requested port."
+  },
+  {
+    "id": 9,
+    "html": "Returns a negative value if the action failed, e.g. if the port is already in use."
+  },
+  {
+    "id": 10,
+    "html": "<b>int close()</b>"
+  },
+  {
+    "id": 11,
+    "html": "Closes the socket if it is open."
+  },
+  {
+    "id": 12,
+    "html": "Returns a negative value if the action failed, e.g. if the socket wasn't open to begin with."
+  },
+  {
+    "id": 13,
+    "html": "<b>socket @accept(int64 timeout = 0)</b>"
+  },
+  {
+    "id": 14,
+    "html": "This method can be used on sockets that are listening for incoming connections. If a client is trying to connect the method will return a new socket object with the connection established."
+  },
+  {
+    "id": 15,
+    "html": "If timeout is given as zero, the function will return immediately if there is no incoming connection, otherwise it will wait for as long as the given timeout before returning if no connection comes. The timeout is given in microseconds."
+  },
+  {
+    "id": 16,
+    "html": "Returns a new socket object if a connection could be established, or null if no connection was established."
+  },
+  {
+    "id": 17,
+    "html": "<b>int connect(uint ipv4address, uint16 port)</b>"
+  },
+  {
+    "id": 18,
+    "html": "Connect to a remote socket at the given ip address and port."
+  },
+  {
+    "id": 19,
+    "html": "The ip address is represented as a 32bit unsigned integer, e.g. ip address 127.0.0.1 is given as <span class=\"tt\">(127&lt;&lt;24)|(0&lt;&lt;16)|(0&lt;&lt;8)|(1)</span>, or simply as <span class=\"tt\">0x7F000001</span>."
+  },
+  {
+    "id": 20,
+    "html": "Returns a negative value if the action failed, e.g. no connection could be established."
+  },
+  {
+    "id": 21,
+    "html": "<b>int send(const string &amp;in data)</b>"
+  },
+  {
+    "id": 22,
+    "html": "Sends data over an already established connection."
+  },
+  {
+    "id": 23,
+    "html": "Returns the number of bytes that was sent, or a negative value if the action failed."
+  },
+  {
+    "id": 24,
+    "html": "<b>string receive(int64 timeout = 0)</b>"
+  },
+  {
+    "id": 25,
+    "html": "Receives data that was sent over the connection."
+  },
+  {
+    "id": 26,
+    "html": "If timeout is given as zero, the function will return immediately if there is no incoming data, otherwise it will wait for as long as the given timeout before returning if no data comes. The timeout is given in microseconds."
+  },
+  {
+    "id": 27,
+    "html": "Returns a string with the bytes that was received."
+  },
+  {
+    "id": 28,
+    "html": "<b>bool isActive() const</b>"
+  },
+  {
+    "id": 29,
+    "html": "Returns true if the socket is active, i.e. either listening or is connected. "
+  }
+]

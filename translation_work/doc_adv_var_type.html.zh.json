@@ -1,0 +1,54 @@
+[
+  {
+    "id": 0,
+    "html": "可变形参类型 "
+  },
+  {
+    "id": 1,
+    "html": "宿主应用程序可以注册接收可变类型引用的函数，这意味着函数可以接收指向任意类型变量的引用。这在实现通用容器时很有用。"
+  },
+  {
+    "id": 2,
+    "html": "使用这种特殊形参类型注册函数后，函数会同时接收到引用以及一个额外实参，后者包含变量类型的<a class=\"el\" href=\"doc_typeid.html\">类型 ID</a>。该引用指向调用者传入的实际值，即如果表达式是对象句柄，引用指向的是句柄，而不是实际对象。"
+  },
+  {
+    "id": 3,
+    "html": "可变类型也可以用于 <code>out</code> 引用，但不能用于 <code>inout</code> 引用。目前，它只能用于全局函数、对象构造函数和对象方法，不能用于其他行为和运算符。"
+  },
+  {
+    "id": 4,
+    "html": "脚本中不能使用可变类型，因此它只能用于注册宿主应用程序函数。"
+  },
+  {
+    "id": 5,
+    "html": "另请参阅"
+  },
+  {
+    "id": 6,
+    "html": "<a class=\"el\" href=\"doc_addon_any.html\">any 对象</a>和<a class=\"el\" href=\"doc_addon_dict.html\">dictionary 对象</a>提供了相关示例。关于如何解读类型 ID，请参阅<a class=\"el\" href=\"doc_typeid.html\">类型 ID 的结构</a>。"
+  },
+  {
+    "id": 7,
+    "html": "<a class=\"anchor\" id=\"doc_adv_var_type_1\"></a>\n可变类型转换运算符"
+  },
+  {
+    "id": 8,
+    "html": "可变形参类型也可以用于特殊版本的 <a class=\"el\" href=\"doc_script_class_ops.html#doc_script_class_conv\">opConv 和 opCast</a> 运算符重载。这对于需要能够保存任意类型内容的通用容器类型尤其有用。"
+  },
+  {
+    "id": 9,
+    "html": "void opCast(?&out)"
+  },
+  {
+    "id": 10,
+    "html": "void opConv(?&out)"
+  },
+  {
+    "id": 11,
+    "html": "另请参阅"
+  },
+  {
+    "id": 12,
+    "html": "<a class=\"el\" href=\"doc_addon_handle.html\">ref 对象</a>和<a class=\"el\" href=\"doc_addon_dict.html\">dictionary 对象</a>提供了相关示例 "
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "id": 0,
+    "html": "array 模板对象 "
+  },
+  {
+    "id": 1,
+    "html": "<b>路径：</b> /sdk/add_on/scriptarray/"
+  },
+  {
+    "id": 2,
+    "html": "<code>array</code> 类型是一种<a class=\"el\" href=\"doc_adv_template.html\">模板对象</a>，允许脚本声明任意元素类型的数组。由于这个通用类需要在运行时确定类型特征，其性能并非最优。因此，建议宿主应用程序为最常用的数组类型注册<a class=\"el\" href=\"doc_adv_template.html#doc_adv_template_2\">模板特化</a>。"
+  },
+  {
+    "id": 3,
+    "html": "使用 <code>RegisterScriptArray(asIScriptEngine *engine, bool defaultArrayType)</code> 注册此类型。如果希望允许使用 <code>type[]</code> 语法声明数组，应将第二个参数设为 true。"
+  },
+  {
+    "id": 4,
+    "html": "编译此扩展库时定义预处理宏 AS_USE_STLNAMES=1，可让功能对应的方法沿用 C++ STL 的命名。虽然此扩展库没有实现 STL 的全部方法，但常用方法大多已有对应实现，采用相同名称有助于在脚本与 C++ 之间移植代码。"
+  },
+  {
+    "id": 5,
+    "html": "编译此扩展库时定义预处理宏 AS_USE_ACCESSORS=1，可将 length 注册为虚拟属性，而不是 length() 方法。"
+  },
+  {
+    "id": 6,
+    "html": "英文原文在此说明：编译扩展库时定义预处理宏 AS_NO_IMPL_OPS_WITH_STRING_AND_PRIMITIVE=1，可禁用会自动将基本类型值格式化为字符串的隐式运算。（译注：经核对 SDK，此宏属于 string 扩展库，并非 array 的配置项，原文此段疑为误置。）"
+  },
+  {
+    "id": 7,
+    "html": "<a class=\"anchor\" id=\"doc_addon_array_1\"></a>\n公共 C++ 接口"
+  },
+  {
+    "id": 8,
+    "html": "<a class=\"anchor\" id=\"doc_addon_array_2\"></a>\n公共脚本接口"
+  },
+  {
+    "id": 9,
+    "html": "另请参阅"
+  },
+  {
+    "id": 10,
+    "html": "<a class=\"el\" href=\"doc_datatypes_arrays.html\">脚本语言中的数组</a>"
+  },
+  {
+    "id": 11,
+    "html": "<a class=\"anchor\" id=\"doc_addon_array_4\"></a>\nC++ 示例"
+  },
+  {
+    "id": 12,
+    "html": "此函数展示如何在宿主应用程序中实例化脚本数组，再将其传递给脚本。"
+  }
+]

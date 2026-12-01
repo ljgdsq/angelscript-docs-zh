@@ -1,0 +1,402 @@
+[
+  {
+    "id": 0,
+    "html": "AngelScript 与 C++ 的数据类型 "
+  },
+  {
+    "id": 1,
+    "html": "<a class=\"anchor\" id=\"doc_as_vs_cpp_types_1\"></a>\n基本类型"
+  },
+  {
+    "id": 2,
+    "html": "AngelScript 的基本类型在 C++ 中都有直接对应的类型。"
+  },
+  {
+    "id": 3,
+    "html": "AngelScript"
+  },
+  {
+    "id": 4,
+    "html": "C++"
+  },
+  {
+    "id": 5,
+    "html": "大小（位）"
+  },
+  {
+    "id": 6,
+    "html": "void "
+  },
+  {
+    "id": 7,
+    "html": "void "
+  },
+  {
+    "id": 8,
+    "html": "0 "
+  },
+  {
+    "id": 9,
+    "html": "int8 "
+  },
+  {
+    "id": 10,
+    "html": "signed char "
+  },
+  {
+    "id": 11,
+    "html": "8 "
+  },
+  {
+    "id": 12,
+    "html": "int16 "
+  },
+  {
+    "id": 13,
+    "html": "signed short "
+  },
+  {
+    "id": 14,
+    "html": "16 "
+  },
+  {
+    "id": 15,
+    "html": "int "
+  },
+  {
+    "id": 16,
+    "html": "signed int (*) "
+  },
+  {
+    "id": 17,
+    "html": "32 "
+  },
+  {
+    "id": 18,
+    "html": "int64 "
+  },
+  {
+    "id": 19,
+    "html": "signed int64_t "
+  },
+  {
+    "id": 20,
+    "html": "64 "
+  },
+  {
+    "id": 21,
+    "html": "uint8 "
+  },
+  {
+    "id": 22,
+    "html": "unsigned char "
+  },
+  {
+    "id": 23,
+    "html": "8 "
+  },
+  {
+    "id": 24,
+    "html": "uint16"
+  },
+  {
+    "id": 25,
+    "html": "unsigned short "
+  },
+  {
+    "id": 26,
+    "html": "16 "
+  },
+  {
+    "id": 27,
+    "html": "uint "
+  },
+  {
+    "id": 28,
+    "html": "unsigned int (*) "
+  },
+  {
+    "id": 29,
+    "html": "32 "
+  },
+  {
+    "id": 30,
+    "html": "uint64"
+  },
+  {
+    "id": 31,
+    "html": "unsigned uint64_t "
+  },
+  {
+    "id": 32,
+    "html": "64 "
+  },
+  {
+    "id": 33,
+    "html": "float "
+  },
+  {
+    "id": 34,
+    "html": "float "
+  },
+  {
+    "id": 35,
+    "html": "32 "
+  },
+  {
+    "id": 36,
+    "html": "double"
+  },
+  {
+    "id": 37,
+    "html": "double "
+  },
+  {
+    "id": 38,
+    "html": "64 "
+  },
+  {
+    "id": 39,
+    "html": "bool "
+  },
+  {
+    "id": 40,
+    "html": "bool "
+  },
+  {
+    "id": 41,
+    "html": "8 (**)"
+  },
+  {
+    "id": 42,
+    "html": "(*) C++ 中 int 的大小实际上可能因平台而异，但最常见的是 32 位。AngelScript 则始终将其视为 32 位。（译注：上表按原文保留了 signed int64_t 和 unsigned uint64_t 的写法；实际 C++ 代码应直接使用 int64_t、uint64_t 这两个已确定符号性的类型名，不应再次添加 signed 或 unsigned。）"
+  },
+  {
+    "id": 43,
+    "html": "(**) 在 32 位 PowerPC 平台上，bool 类型的大小通常为 32 位；在这些平台上编译时，AngelScript 也使用 32 位的 bool 类型。"
+  },
+  {
+    "id": 44,
+    "html": "<a class=\"anchor\" id=\"doc_as_vs_cpp_types_5\"></a>\n字符串"
+  },
+  {
+    "id": 45,
+    "html": "AngelScript 要求宿主应用程序自行注册<a class=\"el\" href=\"doc_strings.html\">字符串类型</a>，因此双方使用的字符串类型应当完全匹配。"
+  },
+  {
+    "id": 46,
+    "html": "不过，在 C++ 中十分方便的 char* 字符串类型，在无法完全控制其用法的脚本环境中却很难使用。因此，建议为所有使用 char* 字符串类型的函数编写包装函数，将字符串正确转换为宿主应用程序和脚本引擎都能安全处理的对象，例如 std::string 或您选用的其他类。"
+  },
+  {
+    "id": 47,
+    "html": "<a class=\"anchor\" id=\"doc_as_vs_cpp_types_2\"></a>\n数组"
+  },
+  {
+    "id": 48,
+    "html": "AngelScript 同样要求宿主应用程序注册用于<a class=\"el\" href=\"doc_arrays.html\">动态数组</a>的类型。通常可以通过注册<a class=\"el\" href=\"doc_addon_array.html\">数组模板对象</a>扩展库来实现，但宿主应用程序也可以采用其他方式。"
+  },
+  {
+    "id": 49,
+    "html": "也可以为不同数组类型使用不同的对象类型，使数组类型与 C++ 中使用的类型完全匹配。"
+  },
+  {
+    "id": 50,
+    "html": "<a class=\"anchor\" id=\"doc_as_vs_cpp_types_3\"></a>\n对象句柄"
+  },
+  {
+    "id": 51,
+    "html": "AngelScript 的对象句柄是指向对象的引用计数指针。因此，要让对象句柄正常工作，对象必须提供某种引用计数机制，例如一对 AddRef/Release 方法。"
+  },
+  {
+    "id": 52,
+    "html": "当 AngelScript 将对象句柄按值传递给函数时，会增加引用计数，以计入该实参实例所持有的引用。因此，函数负责在使用完毕后释放该引用。同样，AngelScript 也要求函数返回的句柄已计入相应引用。"
+  },
+  {
+    "id": 53,
+    "html": "不过，向 AngelScript 注册函数或方法时，宿主应用程序可以告诉库，在函数返回后自动释放传入句柄的引用，并自动为返回的句柄增加引用计数。做法是在 @ 类型修饰符后添加 + 号。这样，对象句柄就可以安全地传递给接受普通指针的 C++ 函数，但该函数使用后不应再自行释放它。"
+  },
+  {
+    "id": 54,
+    "html": "AngelScript 使用对象句柄的语法类似于 C++ 引用，但句柄可以为空，也可以重新指向其他对象。"
+  },
+  {
+    "id": 55,
+    "html": "AngelScript 句柄"
+  },
+  {
+    "id": 56,
+    "html": "C++ 指针"
+  },
+  {
+    "id": 57,
+    "html": "C++ 引用"
+  },
+  {
+    "id": 58,
+    "html": "obj @m_obj;"
+  },
+  {
+    "id": 59,
+    "html": "obj *m_obj = nullptr;"
+  },
+  {
+    "id": 60,
+    "html": "不适用"
+  },
+  {
+    "id": 61,
+    "html": "obj @m_obj = aReference;"
+  },
+  {
+    "id": 62,
+    "html": "obj *m_obj = aReference;"
+  },
+  {
+    "id": 63,
+    "html": "obj &m_obj = *aReference;"
+  },
+  {
+    "id": 64,
+    "html": "m_obj = aValue;"
+  },
+  {
+    "id": 65,
+    "html": "*m_obj = aValue;"
+  },
+  {
+    "id": 66,
+    "html": "m_obj = aValue;"
+  },
+  {
+    "id": 67,
+    "html": "@m_obj = aReference;"
+  },
+  {
+    "id": 68,
+    "html": "m_obj = aReference;"
+  },
+  {
+    "id": 69,
+    "html": "不适用"
+  },
+  {
+    "id": 70,
+    "html": "m_obj.callMe();"
+  },
+  {
+    "id": 71,
+    "html": "m_obj->callMe();"
+  },
+  {
+    "id": 72,
+    "html": "m_obj.callMe()"
+  },
+  {
+    "id": 73,
+    "html": "另请参阅"
+  },
+  {
+    "id": 74,
+    "html": "<a class=\"el\" href=\"doc_obj_handle.html\">宿主应用程序中的对象句柄</a>"
+  },
+  {
+    "id": 75,
+    "html": "<a class=\"anchor\" id=\"doc_as_vc_cpp_types_5\"></a>\n脚本类与接口"
+  },
+  {
+    "id": 76,
+    "html": "在宿主应用程序看来，所有脚本类和接口都是 <a class=\"el\" href=\"classas_i_script_object.html\">asIScriptObject</a> 类型。<a class=\"el\" href=\"classas_i_script_object.html\">asIScriptObject</a> 接口提供了确定脚本类或接口实际类型的方法，以及与实际对象实例交互的方法。"
+  },
+  {
+    "id": 77,
+    "html": "另请参阅"
+  },
+  {
+    "id": 78,
+    "html": "<a class=\"el\" href=\"doc_use_script_class.html\">使用脚本类</a>"
+  },
+  {
+    "id": 79,
+    "html": "<a class=\"anchor\" id=\"doc_as_vc_cpp_types_6\"></a>\n函数指针"
+  },
+  {
+    "id": 80,
+    "html": "在宿主应用程序看来，所有脚本函数指针都是 <a class=\"el\" href=\"classas_i_script_function.html\">asIScriptFunction</a> 类型。<a class=\"el\" href=\"classas_i_script_function.html\">asIScriptFunction</a> 类型提供了获取函数名称、形参类型、返回类型等信息的方法。"
+  },
+  {
+    "id": 81,
+    "html": "<a class=\"anchor\" id=\"doc_as_vs_cpp_types_4\"></a>\n引用形参"
+  },
+  {
+    "id": 82,
+    "html": "AngelScript 必须始终保证指针有效，因此不会总是将实际对象的引用传递给函数形参。它可能会创建对象副本，再将副本的引用传给函数。如果该引用标记为用于返回值，那么函数返回后，副本中的值会复制回原始对象（前提是原始对象仍然存在）。"
+  },
+  {
+    "id": 83,
+    "html": "因此，AngelScript 的引用形参与 C++ 引用或指针基本兼容，但通常不应保存其地址供以后使用，因为函数返回后对象可能就会被销毁。"
+  },
+  {
+    "id": 84,
+    "html": "如果必须保存对象的地址，应改用对象句柄。"
+  },
+  {
+    "id": 85,
+    "html": "引用形式"
+  },
+  {
+    "id": 86,
+    "html": "说明"
+  },
+  {
+    "id": 87,
+    "html": "&in"
+  },
+  {
+    "id": 88,
+    "html": "始终复制该值，并将副本的引用传递给函数。这对脚本函数没有实际用途，但为了与宿主应用程序注册的函数保持兼容，仍予以保留。"
+  },
+  {
+    "id": 89,
+    "html": "const &in"
+  },
+  {
+    "id": 90,
+    "html": "如果能保证该值在函数执行期间一直有效，就将实际对象的引用传递给函数；否则会创建副本。"
+  },
+  {
+    "id": 91,
+    "html": "&out"
+  },
+  {
+    "id": 92,
+    "html": "向函数传递一个未初始化值的引用。函数返回时，将该值复制到实际引用所指向的位置。实参表达式直到函数调用结束后才求值。这是让函数返回多个值的最佳方式。"
+  },
+  {
+    "id": 93,
+    "html": "const &out"
+  },
+  {
+    "id": 94,
+    "html": "没有实际用途，因为函数无法修改该值。"
+  },
+  {
+    "id": 95,
+    "html": "&inout"
+  },
+  {
+    "id": 96,
+    "html": "始终将实际引用传递给函数。只有支持对象句柄的对象才能使用这种引用形式，因为只有这类对象才能保证在调用期间始终存活。"
+  },
+  {
+    "id": 97,
+    "html": "const &inout"
+  },
+  {
+    "id": 98,
+    "html": "被引用的对象为只读。"
+  },
+  {
+    "id": 99,
+    "html": "如果宿主应用程序希望引用形参像 C++ 中那样工作，可以通过<a class=\"el\" href=\"doc_adv_custom_options.html#doc_adv_custom_options_lang_mod\">设置引擎属性</a>来启用这种行为。 "
+  }
+]

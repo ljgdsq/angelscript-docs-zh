@@ -1,0 +1,78 @@
+[
+  {
+    "id": 0,
+    "html": "any object "
+  },
+  {
+    "id": 1,
+    "html": "<b>Path:</b> /sdk/add_on/scriptany/"
+  },
+  {
+    "id": 2,
+    "html": "The <code>any</code> type is a generic container that can hold any value. It is a reference type."
+  },
+  {
+    "id": 3,
+    "html": "The type is registered with <code>RegisterScriptAny(asIScriptEngine*)</code>."
+  },
+  {
+    "id": 4,
+    "html": "<a class=\"anchor\" id=\"doc_addon_any_1\"></a>\nPublic C++ interface"
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"anchor\" id=\"doc_addon_any_2\"></a>\nPublic script interface"
+  },
+  {
+    "id": 6,
+    "html": "<b>any()</b><br>\n <b>any(? &amp;in value)</b><br>\n <b>any(int64 &amp;in value)</b><br>\n <b>any(double &amp;in value)</b><br>\n"
+  },
+  {
+    "id": 7,
+    "html": "The default constructor creates an empty object, and the second initializes the object with the provided value."
+  },
+  {
+    "id": 8,
+    "html": "The int64 and double overloads make sure that all numbers are converted to 64bit before being stored in the object."
+  },
+  {
+    "id": 9,
+    "html": "<b>any &amp;opAssign(const any &amp;in other)</b><br>\n"
+  },
+  {
+    "id": 10,
+    "html": "The assignment operator will copy the contained value from the other object."
+  },
+  {
+    "id": 11,
+    "html": "<b>void store(? &amp;in value)</b><br>\n <b>void store(int64 &amp;in value)</b><br>\n <b>void store(double &amp;in value)</b><br>\n"
+  },
+  {
+    "id": 12,
+    "html": "These methods sets the value in the object."
+  },
+  {
+    "id": 13,
+    "html": "The int64 and double overloads make sure that all numbers are converted to 64bit before being stored in the object."
+  },
+  {
+    "id": 14,
+    "html": "<b>bool retrieve(? &amp;out value) const</b><br>\n <b>bool retrieve(int64 &amp;out value) const</b><br>\n <b>bool retrieve(double &amp;out value) const</b><br>\n"
+  },
+  {
+    "id": 15,
+    "html": "These methods retrieve the value stored in the object. The methods will return true if the stored value is compatible with the requested type."
+  },
+  {
+    "id": 16,
+    "html": "<a class=\"anchor\" id=\"doc_addon_any_3\"></a>\nExample usage"
+  },
+  {
+    "id": 17,
+    "html": "In the scripts it can be used as follows:"
+  },
+  {
+    "id": 18,
+    "html": "In C++ the type can be used as follows:"
+  }
+]

@@ -1,0 +1,134 @@
+[
+  {
+    "id": 0,
+    "html": "动态编译 "
+  },
+  {
+    "id": 1,
+    "html": "脚本的动态编译有多种形式。以下各节将介绍其原理，并提供一些实现方法方面的信息。"
+  },
+  {
+    "id": 2,
+    "html": "<a class=\"anchor\" id=\"doc_adv_dynamic_build_ondemand\"></a>\n按需构建"
+  },
+  {
+    "id": 3,
+    "html": "最常见的动态编译形式是按需构建新模块，即在需要时才进行构建。采用这种方式时，宿主应用程序或游戏引擎通常会为不同任务设计独立的脚本，例如菜单处理、不同类型的 AI 控制器、玩家控制器等。如果这些独立脚本通过宿主应用程序提供的抽象层相互交互，就很容易实现按需构建。"
+  },
+  {
+    "id": 4,
+    "html": "要按需构建一个新脚本，只需获取新模块，将所需的脚本节添加到其中，然后像<a class=\"el\" href=\"doc_compile_script.html\">构建第一个脚本</a>时一样进行构建。由于各模块相互独立，已有模块不会受到影响。"
+  },
+  {
+    "id": 5,
+    "html": "每个模块都可以配置为访问<a class=\"el\" href=\"doc_adv_access_mask.html\">不同的宿主应用程序接口</a>，因此无需创建多个引擎实例。"
+  },
+  {
+    "id": 6,
+    "html": "虽然模块相互独立，但只要宿主应用程序提供相应接口，它们仍然可以互相交互。为了简化模块之间的通信，可以选择使用<a class=\"el\" href=\"doc_script_shared.html\">共享脚本实体</a>。共享脚本实体只会由首个包含其代码的模块编译一次。后续同样包含该共享实体代码的模块会复用首个模块构建的结果，即共享内部类型和字节码。"
+  },
+  {
+    "id": 7,
+    "html": "另一种选择是从已编译的模块中<a class=\"el\" href=\"doc_global_import.html\">导入全局函数</a>。在这种情况下，宿主应用程序必须确保先编译导出函数的模块；构建导入函数的模块后，还必须调用 <a class=\"el\" href=\"classas_i_script_module.html#a3f0c215576adefd922c2cc95d16b55d8\">asIScriptModule::BindAllImportedFunctions</a>，以完成导入绑定。"
+  },
+  {
+    "id": 8,
+    "html": "另请参阅"
+  },
+  {
+    "id": 9,
+    "html": "<a class=\"el\" href=\"doc_samples_game.html\">游戏示例</a>"
+  },
+  {
+    "id": 10,
+    "html": "<a class=\"anchor\" id=\"doc_adv_dynamic_build_incr\"></a>\n增量构建"
+  },
+  {
+    "id": 11,
+    "html": "除了常规的<a class=\"el\" href=\"doc_compile_script.html\">脚本编译</a>及随后的<a class=\"el\" href=\"doc_call_script_func.html\">执行</a>外，AngelScript 还支持动态编译额外的<a class=\"el\" href=\"classas_i_script_module.html#a1258d7cfeed965f36ba312beeb49e81c\">函数</a>和<a class=\"el\" href=\"classas_i_script_module.html#a34850e152dcdcb58c53a2b6929cebf77\">全局变量</a>，将它们增量添加到模块的作用域中。这些函数和变量会成为作用域的一部分，就像一开始就包含在脚本编译中一样，因此后续执行或增量编译都可以使用它们。"
+  },
+  {
+    "id": 12,
+    "html": "也可以动态移除<a class=\"el\" href=\"classas_i_script_module.html#a54b6f8e09787ad20880f73bc97a8ef10\">函数</a>和<a class=\"el\" href=\"classas_i_script_module.html#aac10878c3d16f18ace4db881f7a1bb11\">变量</a>。移除操作不会立即销毁这些函数或变量，因此仍引用它们的其他函数在执行时不会因此出错。不过，它们对于新的编译过程将不再可见，在模块中查找函数或变量时也无法再找到它们。"
+  },
+  {
+    "id": 13,
+    "html": "这种动态编译方式在处理用户交互时最有用，例如游戏内控制台，或 GUI 按钮单击触发器之类的事件处理程序。"
+  },
+  {
+    "id": 14,
+    "html": "另请参阅"
+  },
+  {
+    "id": 15,
+    "html": "<a class=\"el\" href=\"doc_addon_helpers.html\">ExecuteString() 扩展库</a>、<a class=\"el\" href=\"doc_samples_console.html\">控制台示例</a>"
+  },
+  {
+    "id": 16,
+    "html": "<a class=\"anchor\" id=\"doc_adv_dynamic_build_hot\"></a>\n脚本热重载"
+  },
+  {
+    "id": 17,
+    "html": "热重载通常用于需要快速修改并测试的场景。游戏引擎常常提供一种调试模式，持续监视脚本文件的更新，一旦检测到变化便自动重新加载脚本，而无需重启游戏。例如，这使开发者能够快速修改 AI 行为并立即观察结果，不必一遍又一遍地从头玩完整个关卡。"
+  },
+  {
+    "id": 18,
+    "html": "如果不保留现有对象的状态，热重载相当简单：丢弃所有内容，重新加载脚本，然后创建新对象即可。相比之下，在保留现有对象状态的同时热重载脚本可能十分棘手，但成功实现后带来的收益也最大。"
+  },
+  {
+    "id": 19,
+    "html": "保留状态进行重载的第一步是跟踪对象实例，使宿主应用程序知道模块热重载时需要序列化哪些对象。这一映射关系完全由宿主应用程序自行建立和维护。"
+  },
+  {
+    "id": 20,
+    "html": "第二步是确定哪些脚本文件发生变化时应触发重载。构建模块时，宿主应用程序需要保存添加到模块中的文件列表。如果使用标准的<a class=\"el\" href=\"doc_addon_build.html\">脚本构建器扩展库</a>，它提供了枚举所包含脚本节或文件的方法。"
+  },
+  {
+    "id": 21,
+    "html": "第三步最困难，即实现实际的序列化。对值类型的对象成员进行序列化通常很简单，只需<a class=\"el\" href=\"doc_adv_reflection.html#doc_adv_reflection_vars\">枚举对象属性</a>，为每个属性保存名称和值即可。引用类型的对象成员则需要进一步考虑：根据所引用对象的情况，你可以直接保存实际指针，也可能需要保存某种描述信息，因为所引用的对象也会在重载时重新创建。"
+  },
+  {
+    "id": 22,
+    "html": "将重载后需要重新创建的所有对象序列化备份后，就可以按照<a class=\"el\" href=\"doc_compile_script.html\">编译脚本</a>的正常流程重新构建模块。随后需要重新创建已序列化的对象。创建完成后，枚举其成员，并根据备份数据设置成员的值或引用。"
+  },
+  {
+    "id": 23,
+    "html": "<a class=\"anchor\" id=\"doc_adv_dynamic_build_hot_1\"></a>\n注意事项"
+  },
+  {
+    "id": 24,
+    "html": "从一开始设计引擎和脚本接口时，就应考虑热重载。接口越简单，热重载越容易实现。例如，如果脚本对象只能通过宿主应用程序间接与其他脚本对象交互，就无法持有指向宿主应用程序未知对象的引用。"
+  },
+  {
+    "id": 25,
+    "html": "如果仍有模块或现有对象（包括垃圾回收器中等待销毁的对象）引用<a class=\"el\" href=\"doc_script_shared.html\">共享脚本实体</a>的代码，这些实体就不会重新编译。建议仅在必要时使用共享实体，以尽量减少修改它们的需求。"
+  },
+  {
+    "id": 26,
+    "html": "在丢弃原有对象前，可以考虑先在临时模块中试编译修改后的脚本，仅在试编译成功后再继续热重载。这样就能提前发现编译错误，避免因编译失败而无法重新创建对象。"
+  },
+  {
+    "id": 27,
+    "html": "重新创建对象实例时，可以利用 <a class=\"el\" href=\"classas_i_script_engine.html#ae1ce277867b06582353348f33a6837aa\">asIScriptEngine::CreateUninitializedScriptObject</a> 方法创建对象，而不实际执行脚本类的构造函数，以免构造函数在重载期间产生不必要的副作用。"
+  },
+  {
+    "id": 28,
+    "html": "需要决定如何处理脚本修改引入新对象属性或移除现有属性的情况，因为此时无法恢复完全相同的对象状态。是否可以为新属性填入某个默认值，让执行得以继续？或者由脚本本身提供特殊的事件处理程序，为新成员设置初始值？"
+  },
+  {
+    "id": 29,
+    "html": "<a class=\"el\" href=\"doc_addon_serializer.html\">序列化器</a>扩展库旨在帮助实现脚本热重载，但它可能并不适用于所有类型的宿主应用程序。"
+  },
+  {
+    "id": 30,
+    "html": "虽然可以<a class=\"el\" href=\"doc_serialization.html#doc_serialization_contexts\">序列化脚本上下文</a>，但只要上下文调用栈中的任意函数被修改，就无法可靠恢复程序执行位置。因此，建议在设计宿主应用程序时，允许在热重载时中止上下文并重新启动长时间运行的脚本；或者完全避免跨多帧运行的脚本，以确保热重载时没有活动的上下文。"
+  },
+  {
+    "id": 31,
+    "html": "另请参阅"
+  },
+  {
+    "id": 32,
+    "html": "<a class=\"el\" href=\"doc_addon_serializer.html\">序列化器</a>、<a class=\"el\" href=\"doc_serialization.html\">序列化</a> "
+  }
+]

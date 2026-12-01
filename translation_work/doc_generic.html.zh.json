@@ -1,0 +1,62 @@
+[
+  {
+    "id": 0,
+    "html": "通用调用约定 "
+  },
+  {
+    "id": 1,
+    "html": "当宿主应用程序的原生调用约定无法使用时，可以采用通用调用约定，例如目标平台尚未添加原生调用约定支持时。可调用 <a class=\"el\" href=\"group__api__auxiliary__functions.html#gae1c91abaa2ea97bc2b82ba5e07d3db8b\">asGetLibraryOptions</a>，检查返回的字符串是否包含 \"AS_MAX_PORTABILITY\"，以判断目标平台是否不支持原生调用约定。如果包含该标识符，就表示不支持原生调用约定。"
+  },
+  {
+    "id": 2,
+    "html": "实现通用调用约定的函数始终是全局函数（或类的静态方法），接受一个指向 <a class=\"el\" href=\"classas_i_script_generic.html\" title=\"The interface for the generic calling convention.\">asIScriptGeneric</a> 接口的指针作为形参，并返回 void。"
+  },
+  {
+    "id": 3,
+    "html": "除非明确说明例外，凡是脚本引擎要求全局函数或类方法的地方，都可以注册使用通用调用约定的函数。"
+  },
+  {
+    "id": 4,
+    "html": "编写采用通用调用约定的函数时，需要从 AngelScript 栈中提取每个实参，再手动设置返回值。因此，可以考虑使用<a class=\"el\" href=\"doc_addon_autowrap.html\">自动包装函数</a>，而不必自行编写。"
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"anchor\" id=\"doc_generic_1\"></a>\n提取函数实参"
+  },
+  {
+    "id": 6,
+    "html": "要从通用接口中提取函数实参，应调用返回实参值的某个 GetArg 方法，或调用 <a class=\"el\" href=\"classas_i_script_generic.html#afc2e7e17700820573ef8272504f3472c\">GetAddressOfArg</a> 方法。GetAddressOfArg 返回指向实际值的指针。宿主应用程序应将该指针转换为正确类型的指针，然后从该地址读取值。"
+  },
+  {
+    "id": 7,
+    "html": "如果所实现的函数对应类方法，应调用 <a class=\"el\" href=\"classas_i_script_generic.html#afe84e6c748c915bcf372c1ecd747e367\">GetObject</a> 获取对象实例的指针。"
+  },
+  {
+    "id": 8,
+    "html": "对于输出引用形参（即 &out），引擎会提供该类型的有效实例。如果函数不打算通过这些形参返回任何内容，就无须进行任何操作。（译注：GetAddressOfArg 返回的是存放引用地址的实参槽地址，须先解引用，才能取得该实例的地址；原文对此表述不准确。）"
+  },
+  {
+    "id": 9,
+    "html": "<a class=\"el\" href=\"classas_i_script_generic.html\" title=\"The interface for the generic calling convention.\">asIScriptGeneric</a> 接口对引用计数的处理与原生调用约定相同，即宿主应用程序函数负责释放按句柄形式接收的所有句柄（也可以<a class=\"el\" href=\"doc_obj_handle.html#doc_obj_handle_4\">使用 + 注册函数</a>）。"
+  },
+  {
+    "id": 10,
+    "html": "<a class=\"anchor\" id=\"doc_generic_2\"></a>\n返回值"
+  },
+  {
+    "id": 11,
+    "html": "要让函数返回一个值，可以调用某个 SetReturn 方法，将值传给通用接口。返回基本类型的值很简单，但返回对象类型时，无论是按值、按引用，还是作为对象句柄返回，都必须格外留意。根据类型和所用函数的不同，可能需要先增加引用计数，甚至复制对象。请仔细阅读 <a class=\"el\" href=\"classas_i_script_generic.html#afd8ead96f17d6e77f3a26c70c3a1d80c\">SetReturnAddress</a> 和 <a class=\"el\" href=\"classas_i_script_generic.html#a94c9ca32722cb44b09211e51fa906e6e\">SetReturnObject</a> 的说明，确定要得到预期结果需要执行哪些操作。"
+  },
+  {
+    "id": 12,
+    "html": "也可以使用 <a class=\"el\" href=\"classas_i_script_generic.html#ac009f35a8d79c9b1de9285a7a34b9e1e\">GetAddressOfReturnLocation</a> 方法，获取用于存放返回值的内存地址。这块内存尚未初始化，因此应使用定位 new 运算符调用构造函数来初始化。此方式也适用于基本类型，因此非常适合模板实现，例如<a class=\"el\" href=\"doc_addon_autowrap.html\">自动包装函数</a>中的实现。"
+  },
+  {
+    "id": 13,
+    "html": "如果返回类型是句柄，GetAddressOfReturnLocation 指向的位置会保存一个空指针，因此如果函数要返回 null，就无须进行任何操作。对于基本类型，该位置的值未定义；如果返回值有意义，就必须设置它。对于按值返回的值类型对象，函数必须在调用方预先分配好的位置初始化返回值，除非通过 <a class=\"el\" href=\"classas_i_script_context.html#a6f0f071215e0f7effc0b765043f01275\">asIScriptContext::SetException</a> 设置了异常。"
+  },
+  {
+    "id": 14,
+    "html": "如果函数注册的返回类型带有 +，脚本引擎就会<a class=\"el\" href=\"doc_obj_handle.html#doc_obj_handle_4\">自动增加引用计数</a>，与原生调用约定的处理方式相同。 "
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "id": 0,
+    "html": "Developer manual "
+  },
+  {
+    "id": 1,
+    "html": "<a class=\"el\" href=\"doc_license.html\">License</a>"
+  },
+  {
+    "id": 2,
+    "html": "<a class=\"el\" href=\"doc_start.html\">Getting started</a>"
+  },
+  {
+    "id": 3,
+    "html": "<a class=\"el\" href=\"doc_understanding_as.html\">Understanding AngelScript</a>"
+  },
+  {
+    "id": 4,
+    "html": "<a class=\"el\" href=\"doc_register_api_topic.html\">Registering the application interface</a>"
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"el\" href=\"doc_compile_script.html\">Compiling scripts</a>"
+  },
+  {
+    "id": 6,
+    "html": "<a class=\"el\" href=\"doc_call_script_func.html\">Calling a script function</a>"
+  },
+  {
+    "id": 7,
+    "html": "<a class=\"el\" href=\"doc_use_script_class.html\">Using script classes</a>"
+  },
+  {
+    "id": 8,
+    "html": "<a class=\"el\" href=\"doc_callbacks.html\">Funcdefs and script callback functions</a>"
+  },
+  {
+    "id": 9,
+    "html": "<a class=\"el\" href=\"doc_advanced.html\">Advanced topics</a>"
+  },
+  {
+    "id": 10,
+    "html": "<a class=\"el\" href=\"doc_samples.html\">Samples</a>"
+  },
+  {
+    "id": 11,
+    "html": "<a class=\"el\" href=\"doc_addon.html\">Add-ons</a> "
+  }
+]

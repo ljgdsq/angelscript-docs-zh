@@ -1,0 +1,34 @@
+[
+  {
+    "id": 0,
+    "html": "Functions "
+  },
+  {
+    "id": 1,
+    "html": "Functions are declared globally, and consists of a signature where the types of the arguments and the return value is defined, and a body where the implementation is declared."
+  },
+  {
+    "id": 2,
+    "html": "<a class=\"el\" href=\"doc_script_func_decl.html\">Function declaration</a>"
+  },
+  {
+    "id": 3,
+    "html": "<a class=\"el\" href=\"doc_script_func_ref.html\">Parameter references</a>"
+  },
+  {
+    "id": 4,
+    "html": "<a class=\"el\" href=\"doc_script_func_retref.html\">Return references</a>"
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"el\" href=\"doc_script_func_overload.html\">Function overloading</a>"
+  },
+  {
+    "id": 6,
+    "html": "<a class=\"el\" href=\"doc_script_func_defarg.html\">Default arguments</a>"
+  },
+  {
+    "id": 7,
+    "html": "<a class=\"el\" href=\"doc_script_anonfunc.html\">Anonymous functions</a> "
+  }
+]

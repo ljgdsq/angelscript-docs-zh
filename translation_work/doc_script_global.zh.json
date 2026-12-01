@@ -1,0 +1,15 @@
+[
+  {"id":0,"html":"全局实体 "},
+  {"id":1,"html":"所有全局声明共享同一个命名空间，因此名称不能冲突，宿主应用程序注册的扩展数据类型和内置函数也不例外。此外，所有声明在整个全局作用域中都可见，例如，被调用的函数不必先于调用它的函数声明。"},
+  {"id":2,"html":"<a class=\"el\" href=\"doc_global_func.html\">函数</a>"},
+  {"id":3,"html":"<a class=\"el\" href=\"doc_global_variable.html\">变量</a>"},
+  {"id":4,"html":"<a class=\"el\" href=\"doc_global_virtprop.html\">虚拟属性</a>"},
+  {"id":5,"html":"<a class=\"el\" href=\"doc_global_class.html\">脚本类</a>"},
+  {"id":6,"html":"<a class=\"el\" href=\"doc_global_interface.html\">接口</a>"},
+  {"id":7,"html":"<a class=\"el\" href=\"doc_script_mixin.html\">混入类</a>"},
+  {"id":8,"html":"<a class=\"el\" href=\"doc_global_enums.html\">枚举</a>"},
+  {"id":9,"html":"<a class=\"el\" href=\"doc_global_funcdef.html\">函数类型定义</a>"},
+  {"id":10,"html":"<a class=\"el\" href=\"doc_global_typedef.html\">类型别名</a>"},
+  {"id":11,"html":"<a class=\"el\" href=\"doc_global_namespace.html\">命名空间</a>"},
+  {"id":12,"html":"<a class=\"el\" href=\"doc_global_import.html\">导入</a> "}
+]

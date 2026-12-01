@@ -1,0 +1,34 @@
+[
+  {
+    "id": 0,
+    "html": "Concurrent scripts "
+  },
+  {
+    "id": 1,
+    "html": "<b>Path:</b> /sdk/samples/concurrent/"
+  },
+  {
+    "id": 2,
+    "html": "This sample shows how to execute two or more long running scripts <a class=\"el\" href=\"doc_adv_concurrent.html\">concurrently</a>. The scripts voluntarily hand over the control to the next script in the queue by calling the function sleep()."
+  },
+  {
+    "id": 3,
+    "html": "<a class=\"el\" href=\"doc_addon_ctxmgr.html\">Context manager</a>"
+  },
+  {
+    "id": 4,
+    "html": "Multiple scripts running in parallel"
+  },
+  {
+    "id": 5,
+    "html": "sleep()"
+  },
+  {
+    "id": 6,
+    "html": "Strings"
+  },
+  {
+    "id": 7,
+    "html": "Registered global functions "
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "id": 0,
+    "html": "自动生成包装函数 "
+  },
+  {
+    "id": 1,
+    "html": "<b>路径：</b> /sdk/add_on/autowrapper/aswrappedcall.h"
+  },
+  {
+    "id": 2,
+    "html": "此头文件声明了一些宏和模板函数，让宿主应用程序开发者只需调用一个预处理宏，就能自动生成采用<a class=\"el\" href=\"doc_generic.html\">通用调用约定</a>的包装函数。这对于尚不支持原生调用约定的平台很有用。"
+  },
+  {
+    "id": 3,
+    "html": "这些宏的定义如下："
+  },
+  {
+    "id": 4,
+    "html": "可以看到，它们与 <a class=\"el\" href=\"doc_register_func.html#doc_register_func_1\">asFUNCTION</a> 和 <a class=\"el\" href=\"doc_register_func.html#doc_register_func_1\">asMETHOD</a> 宏非常相似，用法也相同。"
+  },
+  {
+    "id": 5,
+    "html": "遗憾的是，用于生成这些包装函数的模板函数相当复杂，较旧的编译器可能无法处理。例如 Microsoft Visual C++ 6 就存在这一问题。不过，AngelScript 已支持该编译器的原生调用约定，因此它实际上并不需要这些包装函数。"
+  },
+  {
+    "id": 6,
+    "html": "<a class=\"anchor\" id=\"doc_addon_autowrap_1\"></a>\n用法示例"
+  },
+  {
+    "id": 7,
+    "html": "<a class=\"anchor\" id=\"doc_addon_autowrap_2\"></a>\n支持更多参数"
+  },
+  {
+    "id": 8,
+    "html": "aswrappedcall.h 头文件默认支持最多具有 4 个参数的函数。如果需要支持更多参数，可以使用子目录中的生成器生成新的头文件。"
+  },
+  {
+    "id": 9,
+    "html": "在编辑器中打开 generateheader.cpp，将 max_args 变量设为所需的参数数量，然后编译并运行代码。程序会将新的头文件内容输出到标准输出，只需将其重定向到文件即可。 "
+  }
+]

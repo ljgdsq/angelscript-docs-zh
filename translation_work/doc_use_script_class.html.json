@@ -1,0 +1,74 @@
+[
+  {
+    "id": 0,
+    "html": "Using script classes "
+  },
+  {
+    "id": 1,
+    "html": "When there are multiple objects controlled by the same script implementation it may be favourable to use script classes, rather than global script functions. Using script classes each instance can have it's own set of variables within the class, contrary to the global functions that needs to rely on global variables to store persistent information."
+  },
+  {
+    "id": 2,
+    "html": "Of course, it would be possible to duplicate the script modules, so that there is one module for each object instance, but that would be impose a rather big overhead for the application. Script classes don't have that overhead, as all instances share the same module, and thus the same bytecode and function ids, etc."
+  },
+  {
+    "id": 3,
+    "html": "<a class=\"anchor\" id=\"doc_use_script_class_1\"></a>\nInstantiating the script class"
+  },
+  {
+    "id": 4,
+    "html": "Before instantiating the script class you need to know which class to instantiate. Exactly how this is done depends on the application, but here are some suggestions."
+  },
+  {
+    "id": 5,
+    "html": "If the application knows the name of the class, either hardcoded or from some configuration, the class type can easily be obtained by calling the module's <a class=\"el\" href=\"classas_i_script_module.html#a7fbc2bd888b248d2c2ee2d953b49eefc\">GetTypeIdByDecl</a> with the name of the class. The application can also choose to identify the class through some properties of the class, e.g. if the class implements a predefined <a class=\"el\" href=\"classas_i_script_engine.html#ae2d89b82561b7f9843f35693c664589f\">interface</a>. Then the application can enumerate the class types implemented in the script with <a class=\"el\" href=\"classas_i_script_module.html#a6659eff5d1ede3e205048d467a23e325\">GetObjectTypeByIndex</a> and then examine the type through the <a class=\"el\" href=\"classas_i_type_info.html\">asITypeInfo</a> interface."
+  },
+  {
+    "id": 6,
+    "html": "A third option, if you're using the <a class=\"el\" href=\"doc_addon_build.html\">script builder add-on</a>, is to use the metadata to identify the class. If you choose this option, use the <a class=\"el\" href=\"classas_i_script_module.html\">asIScriptModule</a> to enumerate the declared types and then query the <a class=\"el\" href=\"doc_addon_build.html\">CScriptBuilder</a> for their metadata."
+  },
+  {
+    "id": 7,
+    "html": "Once the object type is known you create the instance by calling the class' factory function, passing it the necessary arguments, e.g. a pointer to the application object which the script class should be bound to. The factory function id is found by querying the <a class=\"el\" href=\"classas_i_type_info.html\">asITypeInfo</a>."
+  },
+  {
+    "id": 8,
+    "html": "The factory function is <a class=\"el\" href=\"doc_call_script_func.html\">called as a regular global function</a> and returns a handle to the newly instanciated class."
+  },
+  {
+    "id": 9,
+    "html": "<a class=\"anchor\" id=\"doc_use_script_class_2\"></a>\nCalling a method on the script class"
+  },
+  {
+    "id": 10,
+    "html": "Calling the methods of the script classes are similar to <a class=\"el\" href=\"doc_call_script_func.html\">calling global functions</a> except that you obtain the function id from the <a class=\"el\" href=\"classas_i_type_info.html\">asITypeInfo</a>, and you must set the object pointer along with the rest of the function arguments."
+  },
+  {
+    "id": 11,
+    "html": "<a class=\"anchor\" id=\"doc_use_script_class_3\"></a>\nReceiving script classes"
+  },
+  {
+    "id": 12,
+    "html": "In order for the application to register a function that receives a script class it must first know the type. Of course, since the class is declared in the script it isn't possible to know the type before the script is compiled. Instead the application can register an <a class=\"el\" href=\"doc_global_interface.html\">interface</a> with the engine. The function can then be registered to receive a handle to that interface."
+  },
+  {
+    "id": 13,
+    "html": "The function that receives the interface should be implemented to take a pointer to an <a class=\"el\" href=\"classas_i_script_object.html\">asIScriptObject</a>."
+  },
+  {
+    "id": 14,
+    "html": "If you don't want to use interfaces like this, then you may want to look into the <a class=\"el\" href=\"doc_adv_var_type.html\">variable argument type</a> or the generic <a class=\"el\" href=\"doc_addon_handle.html\">script handle add-on</a>, which are ways that can be used to receive values and objects of which the type is not known beforehand."
+  },
+  {
+    "id": 15,
+    "html": "<a class=\"anchor\" id=\"doc_use_script_class_4\"></a>\nReturning script classes"
+  },
+  {
+    "id": 16,
+    "html": "Returning a script class from a registered function involves much of the same as <a class=\"el\" href=\"#doc_use_script_class_3\">receiving them</a>. In order to register the function either an interface needs to be used, or the generic <a class=\"el\" href=\"doc_addon_handle.html\">script handle add-on</a> can be used."
+  },
+  {
+    "id": 17,
+    "html": "This function can be registered as following:"
+  }
+]

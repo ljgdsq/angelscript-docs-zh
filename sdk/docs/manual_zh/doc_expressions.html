@@ -1,0 +1,261 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AngelScript 中文手册：表达式</title><link rel="stylesheet" href="manual_zh.css"><script src="search_index_zh.js" defer></script><script src="search_zh.js" defer></script></head><body><nav class="zh-nav"><a class="home" href="index.html">AngelScript 2.39.0<br>开发者与脚本语言手册</a><label for="zh-search">搜索中文正文 / API 名称</label><input id="zh-search" type="search" placeholder="输入关键字…"><div id="zh-results"></div><ul><li><details><summary><a href="main_topics.html">开发者手册</a></summary><ul><li><details><summary><a href="doc_license.html">许可证</a></summary><ul><li><a href="doc_license.html#doc_lic_1">AngelCode 脚本库</a></li></ul></details></li><li><details><summary><a href="doc_start.html">入门</a></summary><ul><li><a href="doc_overview.html">概述</a></li><li><details><summary><a href="doc_compile_lib.html">编译库</a></summary><ul><li><a href="doc_compile_lib.html#doc_compile_lib_1">设置编译时选项</a></li><li><details><summary><a href="doc_compile_lib.html#doc_compile_lib_2">链接库</a></summary><ul><li><a href="doc_compile_lib.html#doc_compile_lib_2_1">1. 将库源文件加入项目</a></li><li><a href="doc_compile_lib.html#doc_compile_lib_2_2">2. 编译静态库并链接到项目</a></li><li><a href="doc_compile_lib.html#doc_compile_lib_2_3">3. 编译带导入库的动态链接库</a></li><li><a href="doc_compile_lib.html#doc_compile_lib_2_4">4. 手动加载动态链接库</a></li></ul></details></li><li><details><summary><a href="doc_compile_lib.html#doc_compile_platforms">特定平台的注意事项</a></summary><ul><li><a href="doc_compile_lib.html#doc_compile_win64">64 位 Windows</a></li><li><a href="doc_compile_lib.html#doc_compile_msvc_sdk">Microsoft Visual C++</a></li><li><a href="doc_compile_lib.html#doc_compile_gnuc">基于 GNUC 的编译器</a></li><li><a href="doc_compile_lib.html#doc_compile_pocketpc">采用 ARM CPU 的 Pocket PC</a></li><li><a href="doc_compile_lib.html#doc_compile_marmalade">Marmalade</a></li></ul></details></li><li><a href="doc_compile_lib.html#doc_compile_size">库的大小</a></li></ul></details></li><li><details><summary><a href="doc_hello_world.html">您的第一个脚本</a></summary><ul><li><a href="doc_hello_world.html#doc_hello_world_1">辅助函数</a></li></ul></details></li><li><details><summary><a href="doc_good_practice.html">良好实践</a></summary><ul><li><a href="doc_good_practice.html#doc_checkretval">始终检查注册操作的返回值</a></li><li><a href="doc_good_practice.html#doc_usemsgcallbck">使用消息回调接收详细错误信息</a></li><li><a href="doc_good_practice.html#doc_checkexceptions">执行脚本函数后始终检查返回值</a></li></ul></details></li></ul></details></li><li><details><summary><a href="doc_understanding_as.html">理解 AngelScript</a></summary><ul><li><details><summary><a href="doc_versions.html">版本</a></summary><ul><li><details><summary><a href="doc_versions.html#doc_versions_milestones">发展历史</a></summary><ul><li><a href="doc_versions.html#doc_versions_2003">2003 年：诞生与首次公开发布</a></li><li><a href="doc_versions.html#doc_versions_2005">2005 年：版本 2、沙箱、对象句柄、脚本类与垃圾回收</a></li><li><a href="doc_versions.html#doc_versions_2006">2006 年：脚本接口</a></li><li><a href="doc_versions.html#doc_versions_2009">2009 年：继承、模板类型、运算符重载与 JIT 编译</a></li><li><a href="doc_versions.html#doc_versions_2010">2010 年：函数指针</a></li><li><a href="doc_versions.html#doc_versions_2011">2011 年：自动垃圾回收与调试</a></li><li><a href="doc_versions.html#doc_versions_2012">2012 年：命名空间与 mixin</a></li><li><a href="doc_versions.html#doc_versions_2013">2013 年：改进模板类型、委托、弱引用与初始化列表</a></li><li><a href="doc_versions.html#doc_versions_2014">2014 年：命名实参与 auto</a></li><li><a href="doc_versions.html#doc_versions_2015">2015 年：匿名函数</a></li><li><a href="doc_versions.html#doc_versions_2016">2016 年：子 funcdef</a></li><li><a href="doc_versions.html#doc_versions_2017">2017 年：external 关键字与匿名初始化列表</a></li><li><a href="doc_versions.html#doc_versions_2018">2018 年：try-catch 语句与显式构造函数</a></li><li><a href="doc_versions.html#doc_versions_2019">2019 年：显式使用 property 关键字</a></li><li><a href="doc_versions.html#doc_versions_2022">2022 年：上下文栈序列化</a></li><li><a href="doc_versions.html#doc_versions_2024">2024 年：改进 JIT 编译器接口与自动生成复制构造函数</a></li><li><a href="doc_versions.html#doc_versions_2025">2025 年：foreach、可变参数与模板函数</a></li></ul></details></li></ul></details></li><li><details><summary><a href="doc_module.html">脚本模块</a></summary><ul><li><a href="doc_module.html#doc_module_single_vs_multi">单模块与多模块</a></li><li><a href="doc_module.html#doc_module_exchange">在模块之间交换信息</a></li></ul></details></li><li><details><summary><a href="doc_as_vs_cpp_types.html">AngelScript 与 C++ 的数据类型</a></summary><ul><li><a href="doc_as_vs_cpp_types.html#doc_as_vs_cpp_types_1">基本类型</a></li><li><a href="doc_as_vs_cpp_types.html#doc_as_vs_cpp_types_5">字符串</a></li><li><a href="doc_as_vs_cpp_types.html#doc_as_vs_cpp_types_2">数组</a></li><li><a href="doc_as_vs_cpp_types.html#doc_as_vs_cpp_types_3">对象句柄</a></li><li><a href="doc_as_vs_cpp_types.html#doc_as_vc_cpp_types_5">脚本类与接口</a></li><li><a href="doc_as_vs_cpp_types.html#doc_as_vc_cpp_types_6">函数指针</a></li><li><a href="doc_as_vs_cpp_types.html#doc_as_vs_cpp_types_4">引用参数</a></li></ul></details></li><li><details><summary><a href="doc_obj_handle.html">宿主应用程序中的对象句柄</a></summary><ul><li><a href="doc_obj_handle.html#doc_obj_handle_3">在函数中管理引用计数</a></li><li><a href="doc_obj_handle.html#doc_obj_handle_4">使用自动句柄简化处理</a></li></ul></details></li><li><details><summary><a href="doc_memory.html">内存管理</a></summary><ul><li><a href="doc_memory.html#doc_memory_1">内存管理概述</a></li><li><a href="doc_memory.html#doc_memory_2">引用计数算法</a></li><li><a href="doc_memory.html#doc_memory_3">垃圾回收器算法</a></li><li><a href="doc_memory.html#doc_memory_4">内存堆</a></li></ul></details></li><li><a href="doc_typeid.html">typeid 的结构</a></li><li><a href="doc_callconv.html">调用约定</a></li></ul></details></li><li><details><summary><a href="doc_register_api_topic.html">注册宿主应用程序接口</a></summary><ul><li><a href="doc_register_api.html">可注册的内容</a></li><li><details><summary><a href="doc_register_func.html">注册函数</a></summary><ul><li><a href="doc_register_func.html#doc_register_func_1">如何获取宿主应用程序函数或方法的地址</a></li><li><a href="doc_register_func.html#doc_register_func_2">调用约定</a></li><li><a href="doc_register_func.html#doc_register_func_3">类型差异简介</a></li><li><a href="doc_register_func.html#doc_register_func_4">不支持虚继承</a></li></ul></details></li><li><a href="doc_register_prop.html">注册全局属性</a></li><li><details><summary><a href="doc_register_type.html">注册对象类型</a></summary><ul><li><details><summary><a href="doc_reg_basicref.html">注册引用类型</a></summary><ul><li><details><summary><a href="doc_reg_basicref.html#doc_reg_basicref_1">工厂函数</a></summary><ul><li><a href="doc_reg_basicref.html#doc_reg_basicref_1_1">带辅助对象的工厂函数</a></li><li><a href="doc_reg_basicref.html#doc_reg_basicref_4">列表工厂函数</a></li></ul></details></li><li><a href="doc_reg_basicref.html#doc_reg_basicref_2">AddRef 和 Release 行为</a></li><li><a href="doc_reg_basicref.html#doc_reg_nocount">不使用引用计数的引用类型</a></li><li><a href="doc_reg_basicref.html#doc_reg_noinst">注册不可实例化的引用类型</a></li></ul></details></li><li><details><summary><a href="doc_register_val_type.html">注册值类型</a></summary><ul><li><details><summary><a href="doc_register_val_type.html#doc_reg_val_1">构造函数与析构函数</a></summary><ul><li><a href="doc_register_val_type.html#doc_reg_val_3">列表构造函数</a></li></ul></details></li><li><details><summary><a href="doc_register_val_type.html#doc_reg_val_2">值类型与原生调用约定</a></summary><ul><li><a href="doc_register_val_type.html#doc_reg_val_2_nocpp11">不支持 C++11 和 asGetTypeTraits 的编译器</a></li></ul></details></li></ul></details></li><li><details><summary><a href="doc_reg_opbeh.html">注册运算符行为</a></summary><ul><li><a href="doc_reg_opbeh.html#doc_reg_opbeh_1">运算符重载</a></li></ul></details></li><li><details><summary><a href="doc_reg_objmeth.html">注册对象方法</a></summary><ul><li><a href="doc_reg_objmeth.html#doc_reg_objmeth_composite">组合成员</a></li></ul></details></li><li><details><summary><a href="doc_reg_objprop.html">注册对象属性</a></summary><ul><li><a href="doc_reg_objprop.html#doc_reg_objprop_composite">组合成员</a></li><li><a href="doc_reg_objprop.html#doc_reg_objprop_accessor">属性访问器</a></li></ul></details></li></ul></details></li><li><details><summary><a href="doc_advanced_api.html">高级宿主应用程序接口</a></summary><ul><li><details><summary><a href="doc_strings.html">自定义字符串类型</a></summary><ul><li><a href="doc_strings.html#doc_string_register">注册自定义字符串类型</a></li><li><a href="doc_strings.html#doc_strings_1">Unicode 与 ASCII</a></li><li><a href="doc_strings.html#doc_string_2">多行字符串字面量</a></li><li><a href="doc_strings.html#doc_string_3">字符字面量</a></li></ul></details></li><li><a href="doc_arrays.html">自定义数组类型</a></li><li><details><summary><a href="doc_gc_object.html">支持垃圾回收的对象</a></summary><ul><li><a href="doc_gc_object.html#doc_reg_gcref_1">支持 GC 的行为</a></li><li><a href="doc_gc_object.html#doc_reg_gcref_2">支持垃圾回收的工厂</a></li><li><a href="doc_gc_object.html#doc_reg_gcref_3">支持垃圾回收的 AddRef 与 Release</a></li><li><a href="doc_gc_object.html#doc_reg_gcref_value">值类型的 GC 行为</a></li><li><a href="doc_gc_object.html#doc_reg_gcref_4">支持垃圾回收的对象与多线程</a></li></ul></details></li><li><details><summary><a href="doc_generic.html">通用调用约定</a></summary><ul><li><a href="doc_generic.html#doc_generic_1">提取函数实参</a></li><li><a href="doc_generic.html#doc_generic_2">返回值</a></li></ul></details></li><li><a href="doc_adv_generic_handle.html">注册通用句柄类型</a></li><li><a href="doc_adv_scoped_type.html">注册作用域引用类型</a></li><li><a href="doc_adv_single_ref_type.html">注册单引用类型</a></li><li><details><summary><a href="doc_adv_class_hierarchy.html">类层次结构</a></summary><ul><li><a href="doc_adv_class_hierarchy.html#doc_adv_class_hierarchy_1">建立关系</a></li><li><a href="doc_adv_class_hierarchy.html#doc_adv_class_hierarchy_2">继承的方法和属性</a></li></ul></details></li><li><details><summary><a href="doc_adv_var_type.html">可变形参类型</a></summary><ul><li><a href="doc_adv_var_type.html#doc_adv_var_type_1">可变类型转换运算符</a></li></ul></details></li><li><a href="doc_adv_variadic.html">可变实参数量</a></li><li><details><summary><a href="doc_adv_template.html">模板类型</a></summary><ul><li><details><summary><a href="doc_adv_template.html#doc_adv_template_1">注册模板类型</a></summary><ul><li><a href="doc_adv_template.html#doc_adv_template_1_1">模板实例中的子类型替换</a></li></ul></details></li><li><a href="doc_adv_template.html#doc_adv_template_1_child">模板的子级 funcdef</a></li><li><a href="doc_adv_template.html#doc_adv_template_4">在编译时验证模板实例化</a></li><li><a href="doc_adv_template.html#doc_adv_template_2">模板特化</a></li></ul></details></li><li><a href="doc_adv_template_func.html">模板函数</a></li><li><a href="doc_adv_weakref.html">弱引用</a></li><li><details><summary><a href="doc_cpp_exceptions.html">C++ 异常与 longjmp</a></summary><ul><li><a href="doc_cpp_exceptions.html#doc_cpp_exceptions_1">异常</a></li><li><a href="doc_cpp_exceptions.html#doc_cpp_exceptions_2">longjmp</a></li></ul></details></li></ul></details></li></ul></details></li><li><details><summary><a href="doc_compile_script.html">编译脚本</a></summary><ul><li><a href="doc_compile_script.html#doc_compile_script_msg">消息回调</a></li><li><a href="doc_compile_script.html#doc_compile_script_load">加载和编译脚本</a></li></ul></details></li><li><details><summary><a href="doc_call_script_func.html">调用脚本函数</a></summary><ul><li><a href="doc_call_script_func.html#doc_call_script_1">准备上下文并执行函数</a></li><li><a href="doc_call_script_func.html#doc_call_script_2">传入和返回基本类型</a></li><li><a href="doc_call_script_func.html#doc_call_script_3">传入和返回对象</a></li><li><a href="doc_call_script_func.html#doc_call_script_4">异常处理</a></li></ul></details></li><li><details><summary><a href="doc_use_script_class.html">使用脚本类</a></summary><ul><li><a href="doc_use_script_class.html#doc_use_script_class_1">实例化脚本类</a></li><li><a href="doc_use_script_class.html#doc_use_script_class_2">调用脚本类的方法</a></li><li><a href="doc_use_script_class.html#doc_use_script_class_3">接收脚本类实例</a></li><li><a href="doc_use_script_class.html#doc_use_script_class_4">返回脚本类实例</a></li></ul></details></li><li><details><summary><a href="doc_callbacks.html">funcdef 与脚本回调函数</a></summary><ul><li><a href="doc_callbacks.html#doc_callbacks_example">示例</a></li><li><a href="doc_callbacks.html#doc_callbacks_delegate">委托</a></li></ul></details></li><li><details><summary><a href="doc_advanced.html">高级主题</a></summary><ul><li><details><summary><a href="doc_debug.html">调试脚本</a></summary><ul><li><a href="doc_debug.html#doc_debug_1">设置行断点</a></li><li><a href="doc_debug.html#doc_debug_2">查看调用栈</a></li><li><a href="doc_debug.html#doc_debug_3">检查变量</a></li><li><a href="doc_debug.html#doc_debug_4">调试引擎内部执行的脚本</a></li></ul></details></li><li><details><summary><a href="doc_adv_timeout.html">为长时间运行的脚本设置超时</a></summary><ul><li><a href="doc_adv_timeout.html#doc_adv_timeout_1">使用行回调</a></li><li><a href="doc_adv_timeout.html#doc_adv_timeout_2">使用辅助线程</a></li></ul></details></li><li><details><summary><a href="doc_gc.html">垃圾回收</a></summary><ul><li><a href="doc_gc.html#doc_gc_circcallback">检测到循环引用时的回调</a></li><li><a href="doc_gc.html#doc_gc_threads">垃圾回收与多线程</a></li></ul></details></li><li><details><summary><a href="doc_adv_multithread.html">多线程</a></summary><ul><li><a href="doc_adv_multithread.html#doc_adv_multithread_1">多线程环境中的注意事项</a></li><li><a href="doc_adv_multithread.html#doc_adv_fibers">纤程</a></li></ul></details></li><li><a href="doc_adv_concurrent.html">并发脚本</a></li><li><a href="doc_adv_coroutine.html">协程</a></li><li><a href="doc_adv_import.html">导入函数</a></li><li><details><summary><a href="doc_adv_dynamic_build.html">动态编译</a></summary><ul><li><a href="doc_adv_dynamic_build.html#doc_adv_dynamic_build_ondemand">按需构建</a></li><li><a href="doc_adv_dynamic_build.html#doc_adv_dynamic_build_incr">增量构建</a></li><li><details><summary><a href="doc_adv_dynamic_build.html#doc_adv_dynamic_build_hot">脚本热重载</a></summary><ul><li><a href="doc_adv_dynamic_build.html#doc_adv_dynamic_build_hot_1">注意事项</a></li></ul></details></li></ul></details></li><li><details><summary><a href="doc_adv_precompile.html">预编译字节码</a></summary><ul><li><a href="doc_adv_precompile.html#doc_adv_precompile_1">注意事项</a></li></ul></details></li><li><details><summary><a href="doc_finetuning.html">性能调优</a></summary><ul><li><a href="doc_finetuning.html#doc_finetuning_1">缓存函数和类型</a></li><li><details><summary><a href="doc_finetuning.html#doc_finetuning_2">复用上下文对象</a></summary><ul><li><a href="doc_finetuning.html#doc_finetuning_2_1">上下文池</a></li><li><a href="doc_finetuning.html#doc_finetuning_2_2">嵌套调用</a></li></ul></details></li><li><a href="doc_finetuning.html#doc_finetuning_3">编译脚本时不生成行提示指令</a></li><li><a href="doc_finetuning.html#doc_finetuning_4">禁用线程安全机制</a></li><li><a href="doc_finetuning.html#doc_finetuning_5">关闭自动垃圾回收</a></li><li><a href="doc_finetuning.html#doc_finetuning_6">比较原生调用约定与通用调用约定</a></li></ul></details></li><li><a href="doc_adv_access_mask.html">访问掩码与不同接口的开放方式</a></li><li><details><summary><a href="doc_adv_namespace.html">使用命名空间</a></summary><ul><li><a href="doc_adv_namespace.html#doc_adv_namespace_reg">在命名空间中注册接口</a></li><li><a href="doc_adv_namespace.html#doc_adv_namespace_enum">查找命名空间中的实体</a></li></ul></details></li><li><a href="doc_adv_dynamic_config.html">动态配置</a></li><li><details><summary><a href="doc_adv_custom_options.html">自定义选项</a></summary><ul><li><a href="doc_adv_custom_options.html#doc_adv_custom_options_reg_types">可注册的类型</a></li><li><a href="doc_adv_custom_options.html#doc_adv_custom_options_lang_mod">调整语言行为</a></li><li><a href="doc_adv_custom_options.html#doc_adv_custom_options_engine">引擎行为</a></li></ul></details></li><li><details><summary><a href="doc_adv_reflection.html">反射</a></summary><ul><li><a href="doc_adv_reflection.html#doc_adv_reflection_vars">枚举变量和属性</a></li><li><a href="doc_adv_reflection.html#doc_adv_reflection_funcs">枚举函数和方法</a></li><li><a href="doc_adv_reflection.html#doc_adv_reflection_types">枚举类型</a></li></ul></details></li><li><details><summary><a href="doc_serialization.html">序列化</a></summary><ul><li><a href="doc_serialization.html#doc_serialization_modules">模块的序列化</a></li><li><a href="doc_serialization.html#doc_serialization_vars">全局变量的序列化</a></li><li><a href="doc_serialization.html#doc_serialization_objects">对象的序列化</a></li><li><details><summary><a href="doc_serialization.html#doc_serialization_contexts">上下文的序列化</a></summary><ul><li><a href="doc_serialization.html#Limitations">限制</a></li></ul></details></li></ul></details></li><li><a href="doc_adv_inheritappclass.html">继承宿主应用程序注册的类</a></li><li><details><summary><a href="doc_adv_jit_topic.html">JIT 编译</a></summary><ul><li><details><summary><a href="doc_adv_jit.html">如何实现 JIT 编译器</a></summary><ul><li><a href="doc_adv_jit.html#doc_adv_jit_v1">JIT 接口版本 1</a></li><li><a href="doc_adv_jit.html#doc_adv_jit_v2">JIT 接口版本 2</a></li><li><a href="doc_adv_jit.html#doc_adv_jit_3">JIT 函数的结构</a></li><li><a href="doc_adv_jit.html#doc_adv_jit_2">遍历字节码</a></li></ul></details></li><li><details><summary><a href="doc_adv_jit_1.html">字节码指令</a></summary><ul><li><a href="doc_adv_jit_1.html#doc_adv_jit_1_1">对象管理</a></li><li><a href="doc_adv_jit_1.html#doc_adv_jit_1_2">算术指令</a></li><li><a href="doc_adv_jit_1.html#doc_adv_jit_1_3">位运算指令</a></li><li><a href="doc_adv_jit_1.html#doc_adv_jit_1_4">比较指令</a></li><li><a href="doc_adv_jit_1.html#doc_adv_jit_1_5">类型转换</a></li><li><a href="doc_adv_jit_1.html#doc_adv_jit_1_6">递增与递减</a></li><li><a href="doc_adv_jit_1.html#doc_adv_jit_1_7">流程控制</a></li><li><a href="doc_adv_jit_1.html#doc_adv_jit_1_8">栈与数据管理</a></li><li><a href="doc_adv_jit_1.html#doc_adv_jit_1_9">全局变量</a></li><li><a href="doc_adv_jit_1.html#doc_adv_jit_1_10">初始化列表管理</a></li></ul></details></li></ul></details></li></ul></details></li><li><details><summary><a href="doc_samples.html">示例</a></summary><ul><li><a href="doc_samples_tutorial.html">入门教程</a></li><li><a href="doc_samples_concurrent.html">并发脚本</a></li><li><a href="doc_samples_console.html">控制台</a></li><li><a href="doc_samples_corout.html">协程</a></li><li><a href="doc_samples_events.html">事件</a></li><li><a href="doc_samples_incl.html">include 指令</a></li><li><a href="doc_samples_asbuild.html">通用编译器</a></li><li><a href="doc_samples_game.html">游戏</a></li><li><details><summary><a href="doc_samples_asrun.html">命令行运行器</a></summary><ul><li><details><summary><a href="doc_samples_asrun_manual.html">asrun 使用手册</a></summary><ul><li><a href="doc_samples_asrun_manual.html#doc_samples_asrun_usage">用法</a></li><li><a href="doc_samples_asrun_manual.html#doc_samples_asrun_script">脚本</a></li><li><a href="doc_samples_asrun_manual.html#doc_samples_asrun_debug">如何调试脚本</a></li></ul></details></li></ul></details></li></ul></details></li><li><details><summary><a href="doc_addon.html">扩展库</a></summary><ul><li><details><summary><a href="doc_addon_application.html">宿主应用程序模块</a></summary><ul><li><details><summary><a href="doc_addon_build.html">脚本构建器</a></summary><ul><li><details><summary><a href="doc_addon_build.html#doc_addon_build_1">公共 C++ 接口</a></summary><ul><li><a href="doc_addon_build.html#doc_addon_build_1_1">include 回调签名</a></li><li><a href="doc_addon_build.html#doc_addon_build_1_2">pragma 回调签名</a></li></ul></details></li><li><a href="doc_addon_build.html#doc_addon_build_2">include 指令</a></li><li><a href="doc_addon_build.html#doc_addon_build_condition">条件编译</a></li><li><a href="doc_addon_build.html#doc_addon_build_metadata">脚本中的元数据</a></li></ul></details></li><li><details><summary><a href="doc_addon_ctxmgr.html">上下文管理器</a></summary><ul><li><a href="doc_addon_ctxmgr.html#doc_addon_ctxmgr_1">公共 C++ 接口</a></li><li><a href="doc_addon_ctxmgr.html#doc_addon_ctxmgr_2">公共脚本接口</a></li></ul></details></li><li><details><summary><a href="doc_addon_debugger.html">调试器</a></summary><ul><li><a href="doc_addon_debugger.html#doc_addon_debugger_1">公共 C++ 接口</a></li><li><a href="doc_addon_debugger.html#doc_addon_debugger_2">用法示例</a></li></ul></details></li><li><details><summary><a href="doc_addon_serializer.html">序列化器</a></summary><ul><li><a href="doc_addon_serializer.html#doc_addon_serializer_1">公共 C++ 接口</a></li><li><a href="doc_addon_serializer.html#doc_addon_serializer_2">用法示例</a></li></ul></details></li><li><details><summary><a href="doc_addon_helpers.html">辅助函数</a></summary><ul><li><a href="doc_addon_helpers.html#doc_addon_helpers_1">公共 C++ 接口</a></li><li><a href="doc_addon_helpers.html#doc_addon_helpers_2">示例</a></li></ul></details></li><li><details><summary><a href="doc_addon_autowrap.html">自动生成包装函数</a></summary><ul><li><a href="doc_addon_autowrap.html#doc_addon_autowrap_1">用法示例</a></li><li><a href="doc_addon_autowrap.html#doc_addon_autowrap_2">支持更多参数</a></li></ul></details></li></ul></details></li><li><details><summary><a href="doc_addon_script.html">脚本扩展</a></summary><ul><li><details><summary><a href="doc_addon_std_string.html">string 对象</a></summary><ul><li><a href="doc_addon_std_string.html#doc_addon_std_string_1">公共 C++ 接口</a></li><li><a href="doc_addon_std_string.html#doc_addon_std_string_2">公共脚本接口</a></li></ul></details></li><li><details><summary><a href="doc_addon_array.html">array 模板对象</a></summary><ul><li><a href="doc_addon_array.html#doc_addon_array_1">公共 C++ 接口</a></li><li><a href="doc_addon_array.html#doc_addon_array_2">公共脚本接口</a></li><li><a href="doc_addon_array.html#doc_addon_array_4">C++ 示例</a></li></ul></details></li><li><details><summary><a href="doc_addon_any.html">any 对象</a></summary><ul><li><a href="doc_addon_any.html#doc_addon_any_1">公共 C++ 接口</a></li><li><a href="doc_addon_any.html#doc_addon_any_2">公共脚本接口</a></li><li><a href="doc_addon_any.html#doc_addon_any_3">用法示例</a></li></ul></details></li><li><details><summary><a href="doc_addon_handle.html">ref 对象</a></summary><ul><li><a href="doc_addon_handle.html#doc_addon_handle_1">公共 C++ 接口</a></li><li><a href="doc_addon_handle.html#doc_addon_handle_3">公共脚本接口</a></li><li><a href="doc_addon_handle.html#doc_addon_handle_4">C++ 用法示例</a></li><li><a href="doc_addon_handle.html#doc_addon_handle_5">从 C++ 返回新注册函数的示例</a></li></ul></details></li><li><details><summary><a href="doc_addon_weakref.html">weakref 对象</a></summary><ul><li><a href="doc_addon_weakref.html#doc_addon_weakref_1">公共 C++ 接口</a></li><li><a href="doc_addon_weakref.html#doc_addon_weakref_2">公共脚本接口</a></li></ul></details></li><li><details><summary><a href="doc_addon_dict.html">dictionary 对象</a></summary><ul><li><a href="doc_addon_dict.html#doc_addon_dict_1">公共 C++ 接口</a></li><li><a href="doc_addon_dict.html#doc_addon_dict_2">公共脚本接口</a></li><li><a href="doc_addon_dict.html#doc_addon_dict_3">C++ 用法示例</a></li></ul></details></li><li><details><summary><a href="doc_addon_file.html">file 对象</a></summary><ul><li><a href="doc_addon_file.html#doc_addon_file_1">公共 C++ 接口</a></li><li><a href="doc_addon_file.html#doc_addon_file_2">公共脚本接口</a></li></ul></details></li><li><details><summary><a href="doc_addon_filesystem.html">filesystem 对象</a></summary><ul><li><a href="doc_addon_filesystem.html#doc_addon_filesystem_1">公共 C++ 接口</a></li><li><a href="doc_addon_filesystem.html#doc_addon_filesystem_2">公共脚本接口</a></li></ul></details></li><li><details><summary><a href="doc_addon_math.html">数学函数</a></summary><ul><li><details><summary><a href="doc_addon_math.html#doc_addon_math_1">公共脚本接口</a></summary><ul><li><a href="doc_addon_math.html#doc_addon_math_funcs">函数</a></li><li><a href="doc_addon_math.html#doc_addon_math_complex">complex 类型</a></li></ul></details></li></ul></details></li><li><details><summary><a href="doc_addon_grid.html">grid 模板对象</a></summary><ul><li><a href="doc_addon_grid.html#doc_addon_grid_1">公共 C++ 接口</a></li><li><a href="doc_addon_grid.html#doc_addon_grid_2">公共脚本接口</a></li><li><a href="doc_addon_grid.html#doc_addon_grid_3">脚本用法示例</a></li></ul></details></li><li><details><summary><a href="doc_addon_datetime.html">datetime 对象</a></summary><ul><li><a href="doc_addon_datetime.html#doc_addon_datetime_1">公共 C++ 接口</a></li><li><a href="doc_addon_datetime.html#doc_addon_datetime_2">公共脚本接口</a></li></ul></details></li><li><details><summary><a href="doc_addon_socket.html">socket 对象</a></summary><ul><li><a href="doc_addon_socket.html#doc_addon_socket_1">公共 C++ 接口</a></li><li><a href="doc_addon_socket.html#doc_addon_socket_2">公共脚本接口</a></li></ul></details></li><li><details><summary><a href="doc_addon_helpers_try.html">异常处理例程</a></summary><ul><li><a href="doc_addon_helpers_try.html#doc_addon_helpers_try_1">公共 C++ 接口</a></li><li><a href="doc_addon_helpers_try.html#doc_add_helpers_try_2">公共脚本接口</a></li></ul></details></li></ul></details></li></ul></details></li></ul></details></li><li><details open><summary><a href="doc_script.html">脚本语言参考</a></summary><ul><li><details><summary><a href="doc_script_global.html">全局实体</a></summary><ul><li><a href="doc_global_func.html">函数</a></li><li><a href="doc_global_variable.html">变量</a></li><li><a href="doc_global_virtprop.html">虚拟属性</a></li><li><a href="doc_global_class.html">脚本类</a></li><li><a href="doc_global_interface.html">接口</a></li><li><a href="doc_script_mixin.html">混入类</a></li><li><a href="doc_global_enums.html">枚举</a></li><li><a href="doc_global_funcdef.html">函数类型定义</a></li><li><a href="doc_global_typedef.html">类型别名</a></li><li><details><summary><a href="doc_global_namespace.html">命名空间</a></summary><ul><li><a href="doc_global_namespace.html#doc_global_using_ns">使用命名空间</a></li></ul></details></li><li><a href="doc_global_import.html">导入</a></li></ul></details></li><li><details><summary><a href="doc_script_statements.html">语句</a></summary><ul><li><a href="doc_script_statements.html#variable">变量声明</a></li><li><a href="doc_script_statements.html#expression">表达式语句</a></li><li><a href="doc_script_statements.html#if">条件：if / if-else / switch-case</a></li><li><a href="doc_script_statements.html#while">循环：while / do-while / for / foreach</a></li><li><a href="doc_script_statements.html#break">循环控制：break / continue</a></li><li><a href="doc_script_statements.html#return">返回语句</a></li><li><a href="doc_script_statements.html#block">语句块</a></li><li><a href="doc_script_statements.html#try">try-catch 块</a></li><li><a href="doc_script_statements.html#using_ns">使用命名空间</a></li></ul></details></li><li><details open><summary><a class="current" href="doc_expressions.html">表达式</a></summary><ul><li><a class="current" href="doc_expressions.html#assignment">赋值</a></li><li><a class="current" href="doc_expressions.html#function">函数调用</a></li><li><a class="current" href="doc_expressions.html#math">算术运算符</a></li><li><a class="current" href="doc_expressions.html#bits">位运算符</a></li><li><a class="current" href="doc_expressions.html#compound">复合赋值</a></li><li><a class="current" href="doc_expressions.html#logic">逻辑运算符</a></li><li><a class="current" href="doc_expressions.html#equal">相等比较运算符</a></li><li><a class="current" href="doc_expressions.html#relation">关系比较运算符</a></li><li><a class="current" href="doc_expressions.html#identity">同一性比较运算符</a></li><li><a class="current" href="doc_expressions.html#increment">递增运算符</a></li><li><a class="current" href="doc_expressions.html#opindex">索引运算符</a></li><li><a class="current" href="doc_expressions.html#condition">条件表达式</a></li><li><a class="current" href="doc_expressions.html#member">成员访问</a></li><li><a class="current" href="doc_expressions.html#handle">取句柄</a></li><li><a class="current" href="doc_expressions.html#parenthesis">圆括号</a></li><li><a class="current" href="doc_expressions.html#scope">作用域解析</a></li><li><a class="current" href="doc_expressions.html#conversion">类型转换</a></li><li><a class="current" href="doc_expressions.html#anonobj">匿名对象</a></li></ul></details></li><li><details><summary><a href="doc_datatypes.html">数据类型</a></summary><ul><li><details><summary><a href="doc_datatypes_primitives.html">基本类型</a></summary><ul><li><a href="doc_datatypes_primitives.html#void">void</a></li><li><a href="doc_datatypes_primitives.html#bool">bool</a></li><li><a href="doc_datatypes_primitives.html#int">整数</a></li><li><a href="doc_datatypes_primitives.html#real">实数</a></li></ul></details></li><li><details><summary><a href="doc_datatypes_obj.html">对象和句柄</a></summary><ul><li><a href="doc_datatypes_obj.html#objects">对象</a></li><li><a href="doc_datatypes_obj.html#handles">对象句柄</a></li></ul></details></li><li><details><summary><a href="doc_datatypes_funcptr.html">函数句柄</a></summary><ul><li><a href="doc_datatypes_funcptr.html#doc_datatypes_delegate">委托</a></li></ul></details></li><li><a href="doc_datatypes_strings.html">字符串</a></li><li><a href="doc_datatypes_auto.html">auto 声明</a></li></ul></details></li><li><details><summary><a href="doc_script_func.html">函数</a></summary><ul><li><a href="doc_script_func_decl.html">函数声明</a></li><li><a href="doc_script_func_ref.html">引用参数</a></li><li><details><summary><a href="doc_script_func_retref.html">返回引用</a></summary><ul><li><a href="doc_script_func_retref.html#doc_script_retref_global">允许返回全局变量的引用</a></li><li><a href="doc_script_func_retref.html#doc_script_refref_member">允许返回类成员的引用</a></li><li><a href="doc_script_func_retref.html#doc_script_retref_local">不能返回局部变量的引用</a></li><li><a href="doc_script_func_retref.html#doc_script_retref_deferred">不能返回需要延后处理实参的调用结果</a></li><li><a href="doc_script_func_retref.html#doc_script_refref_cleanup">不能使用依赖局部对象的表达式</a></li></ul></details></li><li><a href="doc_script_func_overload.html">函数重载</a></li><li><a href="doc_script_func_defarg.html">默认实参</a></li><li><a href="doc_script_anonfunc.html">匿名函数</a></li></ul></details></li><li><details><summary><a href="doc_script_class.html">脚本类</a></summary><ul><li><a href="doc_script_class_desc.html">脚本类概述</a></li><li><details><summary><a href="doc_script_class_construct.html">类的构造函数</a></summary><ul><li><a href="doc_script_class_construct.html#doc_script_class_construct_auto">自动生成的构造函数</a></li></ul></details></li><li><a href="doc_script_class_memberinit.html">类成员的初始化</a></li><li><a href="doc_script_class_destruct.html">类的析构函数</a></li><li><details><summary><a href="doc_script_class_methods.html">类方法</a></summary><ul><li><a href="doc_script_class_methods.html#doc_script_class_const">const 方法</a></li></ul></details></li><li><details><summary><a href="doc_script_class_inheritance.html">继承与多态</a></summary><ul><li><a href="doc_script_class_inheritance.html#doc_script_class_inheritance_2">使用 final、abstract 和 override 控制继承</a></li></ul></details></li><li><a href="doc_script_class_private.html">受保护和私有的类成员</a></li><li><details><summary><a href="doc_script_class_ops.html">运算符重载</a></summary><ul><li><a href="doc_script_class_ops.html#doc_script_class_unary_ops">前缀一元运算符</a></li><li><a href="doc_script_class_ops.html#doc_script_class_unary2_ops">后缀一元运算符</a></li><li><a href="doc_script_class_ops.html#doc_script_class_cmp_ops">比较运算符</a></li><li><details><summary><a href="doc_script_class_ops.html#doc_script_class_assign_ops">赋值运算符</a></summary><ul><li><a href="doc_script_class_ops.html#doc_script_class_assign_ops_auto">自动生成的赋值运算符</a></li></ul></details></li><li><a href="doc_script_class_ops.html#doc_script_class_binary_ops">二元运算符</a></li><li><a href="doc_script_class_ops.html#doc_script_class_index_op">索引运算符</a></li><li><a href="doc_script_class_ops.html#doc_script_class_call">函数调用运算符（仿函数）</a></li><li><a href="doc_script_class_ops.html#doc_script_class_conv">类型转换运算符</a></li><li><a href="doc_script_class_ops.html#doc_script_class_foreach_ops">foreach 循环运算符</a></li></ul></details></li><li><details><summary><a href="doc_script_class_prop.html">属性访问器</a></summary><ul><li><a href="doc_script_class_prop.html#doc_script_class_prop_index">索引属性访问器</a></li></ul></details></li></ul></details></li><li><details><summary><a href="doc_script_handle.html">对象句柄</a></summary><ul><li><a href="doc_script_handle.html#doc_script_handle_1">基本用法</a></li><li><a href="doc_script_handle.html#doc_script_handle_2">对象的生命周期</a></li><li><a href="doc_script_handle.html#doc_script_handle_3">对象关系与多态</a></li><li><a href="doc_script_handle.html#doc_script_handle_4">const 句柄</a></li></ul></details></li><li><details><summary><a href="doc_script_shared.html">共享脚本实体</a></summary><ul><li><a href="doc_script_shared.html#doc_script_shared_1">如何声明共享实体</a></li><li><a href="doc_script_shared.html#doc_script_shared_external">外部共享实体</a></li><li><a href="doc_script_shared.html#doc_script_shared_2">哪些实体可以共享</a></li></ul></details></li><li><details><summary><a href="doc_operator_precedence.html">运算符优先级</a></summary><ul><li><a href="doc_operator_precedence.html#unary">一元运算符</a></li><li><a href="doc_operator_precedence.html#binary">二元和三元运算符</a></li></ul></details></li><li><a href="doc_reserved_keywords.html">保留关键字和词法符号</a></li><li><a href="doc_script_bnf.html">脚本语言语法</a></li><li><details><summary><a href="doc_script_stdlib.html">标准库</a></summary><ul><li><details><summary><a href="doc_script_stdlib_string.html">string</a></summary><ul><li><details><summary><a href="doc_script_stdlib_string.html#doc_datatypes_strings_addon">string 对象及相关函数</a></summary><ul><li><a href="doc_script_stdlib_string.html#doc_datatypes_strings_addon_ops">运算符</a></li><li><a href="doc_script_stdlib_string.html#doc_datatypes_strings_addon_mthd">方法</a></li><li><a href="doc_script_stdlib_string.html#doc_datatypes_strings_addon_funcs">函数</a></li></ul></details></li></ul></details></li><li><details><summary><a href="doc_datatypes_arrays.html">array</a></summary><ul><li><details><summary><a href="doc_datatypes_arrays.html#doc_datatypes_arrays_addon">array 对象</a></summary><ul><li><a href="doc_datatypes_arrays.html#doc_datatypes_array_addon_ops">运算符</a></li><li><a href="doc_datatypes_arrays.html#doc_datatypes_array_addon_mthd">方法</a></li><li><a href="doc_datatypes_arrays.html#doc_datatypes_array_addon_example">脚本示例</a></li></ul></details></li></ul></details></li><li><details><summary><a href="doc_datatypes_dictionary.html">dictionary</a></summary><ul><li><details><summary><a href="doc_datatypes_dictionary.html#doc_datatypes_dictionary_addon">dictionary 对象</a></summary><ul><li><a href="doc_datatypes_dictionary.html#doc_datatypes_dictionary_addon_ops">运算符</a></li><li><a href="doc_datatypes_dictionary.html#doc_datatypes_dictionary_addon_mthd">方法</a></li></ul></details></li><li><details><summary><a href="doc_datatypes_dictionary.html#doc_datatypes_dictionaryValue_addon">dictionaryValue 对象</a></summary><ul><li><a href="doc_datatypes_dictionary.html#doc_datatypes_dictionaryValue_addon_ops">运算符</a></li></ul></details></li></ul></details></li><li><details><summary><a href="doc_datatypes_ref.html">ref</a></summary><ul><li><details><summary><a href="doc_datatypes_ref.html#doc_datatypes_ref_addon">ref 对象</a></summary><ul><li><a href="doc_datatypes_ref.html#doc_datatypes_ref_addon_ops">运算符</a></li></ul></details></li></ul></details></li><li><details><summary><a href="doc_datatypes_weakref.html">weakref</a></summary><ul><li><details><summary><a href="doc_datatypes_weakref.html#doc_datatypes_weakref_addon">weakref 对象</a></summary><ul><li><a href="doc_datatypes_weakref.html#doc_datatypes_weakref_addon_construct">构造函数</a></li><li><a href="doc_datatypes_weakref.html#doc_datatypes_weakref_addon_ops">运算符</a></li><li><a href="doc_datatypes_weakref.html#doc_datatypes_weakref_addon_mthd">方法</a></li></ul></details></li></ul></details></li><li><details><summary><a href="doc_script_stdlib_datetime.html">datetime</a></summary><ul><li><details><summary><a href="doc_script_stdlib_datetime.html#doc_datatype_datetime_addon">datetime 对象</a></summary><ul><li><a href="doc_script_stdlib_datetime.html#doc_addon_datetime_2_construct">构造函数</a></li><li><a href="doc_script_stdlib_datetime.html#doc_addon_datetime_2_methods">方法</a></li><li><a href="doc_script_stdlib_datetime.html#doc_addon_datetime_2_ops">运算符</a></li></ul></details></li></ul></details></li><li><details><summary><a href="doc_script_stdlib_file.html">file</a></summary><ul><li><details><summary><a href="doc_script_stdlib_file.html#doc_script_stdlib_file_1">file 对象</a></summary><ul><li><a href="doc_script_stdlib_file.html#doc_script_stdlib_file_1_1">方法</a></li><li><a href="doc_script_stdlib_file.html#doc_script_stdlib_file_1_2">属性</a></li></ul></details></li></ul></details></li><li><details><summary><a href="doc_script_stdlib_filesystem.html">filesystem</a></summary><ul><li><details><summary><a href="doc_script_stdlib_filesystem.html#doc_script_stdlib_filesystem_1">filesystem 对象</a></summary><ul><li><a href="doc_script_stdlib_filesystem.html#doc_script_stdlib_filesystem_1_1">方法</a></li></ul></details></li></ul></details></li><li><details><summary><a href="doc_script_stdlib_socket.html">socket</a></summary><ul><li><details><summary><a href="doc_script_stdlib_socket.html#doc_datatypes_socket_addon">socket 对象</a></summary><ul><li><a href="doc_script_stdlib_socket.html#doc_datatypes_socket_addon_mthd">方法</a></li></ul></details></li></ul></details></li><li><details><summary><a href="doc_script_stdlib_exception.html">异常处理</a></summary><ul><li><a href="doc_script_stdlib_exception.html#try_func">函数</a></li></ul></details></li><li><details><summary><a href="doc_script_stdlib_coroutine.html">协程</a></summary><ul><li><a href="doc_script_stdlib_coroutine.html#doc_script_stdlib_coroutine_1">函数</a></li></ul></details></li><li><details><summary><a href="doc_script_stdlib_system.html">系统函数</a></summary><ul><li><a href="doc_script_stdlib_system.html#doc_script_stdlib_system_1">函数</a></li></ul></details></li></ul></details></li></ul></details></li><li><a href="../manual/topics.html">引擎 API 参考（英文）</a></li></ul></nav><main class="zh-main"><div class="zh-banner">AngelScript 2.39.0 中文文档 ｜ <a href="index.html">中文总目录</a> ｜ <a href="../manual/doc_expressions.html">英文原文</a><br>开发者手册、扩展库、示例与脚本语言参考已翻译；引擎 API 参考保持英文。代码、关键字和 API 名称保留原样。</div><div class="header">
+  <div class="headertitle"><div class="title">表达式 </div></div>
+</div><div class="contents">
+<div class="textblock"><ul>
+<li><a class="el" href="#assignment">赋值</a></li>
+<li><a class="el" href="#function">函数调用</a></li>
+<li><a class="el" href="#math">算术运算符</a></li>
+<li><a class="el" href="#bits">位运算符</a></li>
+<li><a class="el" href="#compound">复合赋值</a></li>
+<li><a class="el" href="#logic">逻辑运算符</a></li>
+<li><a class="el" href="#equal">相等比较运算符</a></li>
+<li><a class="el" href="#relation">关系比较运算符</a></li>
+<li><a class="el" href="#identity">同一性比较运算符</a></li>
+<li><a class="el" href="#increment">递增运算符</a></li>
+<li><a class="el" href="#opindex">索引运算符</a></li>
+<li><a class="el" href="#condition">条件表达式</a></li>
+<li><a class="el" href="#member">成员访问</a></li>
+<li><a class="el" href="#handle">取句柄</a></li>
+<li><a class="el" href="#parenthesis">圆括号</a></li>
+<li><a class="el" href="#scope">作用域解析</a></li>
+<li><a class="el" href="#conversion">类型转换</a></li>
+<li><a class="el" href="#anonobj">匿名对象</a></li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="assignment"></a>
+赋值</h1>
+<pre>  lvalue = rvalue;</pre><p><code>lvalue</code> 必须是一个求值后指向可存储表达式结果的内存位置的表达式，例如变量。赋值表达式的结果与写入的数据具有相同的值和类型。右侧表达式总是先于左侧表达式求值。</p>
+<h1 class="doxsection"><a class="anchor" id="function"></a>
+函数调用</h1>
+<pre>
+  func();
+  func(arg);
+  func(arg1, arg2);
+  lvalue = func();
+</pre><p>函数调用会执行某项操作，并可能返回一个值，供后续运算使用。如果函数接受多个实参，实参表达式会按逆序求值，即最后一个实参最先求值。</p>
+<p>某些函数通过声明输出引用参数来返回多个值。调用这类函数时，必须为输出参数传入一个可赋值的表达式，以接收返回的值。如果不需要额外的输出值，可以传入特殊实参 'void' 来告知编译器。</p>
+<pre>
+  // This function returns a value in the output parameter
+  void func(int &amp;out outputValue)
+  {
+    outputValue = 42;
+  }
+
+  // Call the function with a valid lvalue expression to receive the output value
+  int value;
+  func(value);
+
+  // Call the function with 'void' argument to ignore the output value
+  func(void);
+</pre><p>实参也可以按名称传递给指定的参数，而不受参数声明顺序的限制。任何命名实参之后都不能再出现位置实参。</p>
+<pre>
+  void func(int flagA = false, int flagB = false, int flagC = false) {}
+
+  // Call the function, setting only a subset of its parameters
+  func(flagC: true);
+  func(flagB: true, flagA: true);
+</pre><p>对于函数模板，必须显式指定子类型，以便编译器确定应调用的正确函数模板实例。</p>
+<pre>
+  templ&lt;int,float&gt;(arg1, arg2);
+</pre><h1 class="doxsection"><a class="anchor" id="math"></a>
+算术运算符</h1>
+<pre>
+  c = -(a + b);
+</pre><table cellspacing="0" cellpadding="0" border="0">
+<tr>
+<td width="70" valign="top"><b>运算符</b></td><td width="100" valign="top"><b>说明</b></td><td width="80" valign="top"><b>左操作数</b></td><td width="80" valign="top"><b>右操作数</b></td><td width="80" valign="top"><b>结果</b></td></tr>
+<tr>
+<td width="70" valign="top"><code>+</code></td><td width="100" valign="top">一元正号</td><td width="80" valign="top"> </td><td width="80" valign="top"><em>NUM</em></td><td width="80" valign="top"><em>NUM</em></td></tr>
+<tr>
+<td width="70" valign="top"><code>-</code></td><td width="100" valign="top">一元负号</td><td width="80" valign="top"> </td><td width="80" valign="top"><em>NUM</em></td><td width="80" valign="top"><em>NUM</em></td></tr>
+<tr>
+<td width="70" valign="top"><code>+</code></td><td width="100" valign="top">加法</td><td width="80" valign="top"><em>NUM</em></td><td width="80" valign="top"><em>NUM</em></td><td width="80" valign="top"><em>NUM</em></td></tr>
+<tr>
+<td width="70" valign="top"><code>-</code></td><td width="100" valign="top">减法</td><td width="80" valign="top"><em>NUM</em></td><td width="80" valign="top"><em>NUM</em></td><td width="80" valign="top"><em>NUM</em></td></tr>
+<tr>
+<td width="70" valign="top"><code>*</code></td><td width="100" valign="top">乘法</td><td width="80" valign="top"><em>NUM</em></td><td width="80" valign="top"><em>NUM</em></td><td width="80" valign="top"><em>NUM</em></td></tr>
+<tr>
+<td width="70" valign="top"><code>/</code></td><td width="100" valign="top">除法</td><td width="80" valign="top"><em>NUM</em></td><td width="80" valign="top"><em>NUM</em></td><td width="80" valign="top"><em>NUM</em></td></tr>
+<tr>
+<td width="70" valign="top"><code>%</code></td><td width="100" valign="top">取模</td><td width="80" valign="top"><em>NUM</em></td><td width="80" valign="top"><em>NUM</em></td><td width="80" valign="top"><em>NUM</em></td></tr>
+<tr>
+<td width="70" valign="top"><code>**</code></td><td width="100" valign="top">幂运算</td><td width="80" valign="top"><em>NUM</em></td><td width="80" valign="top"><em>NUM</em></td><td width="80" valign="top"><em>NUM</em></td></tr>
+</table>
+<p>加号和减号也可以用作一元运算符。NUM 可以是任意数值类型，例如 <code>int</code> 或 <code>float</code>。二元运算会先将两个操作数隐式转换为相同的类型，结果也采用该类型。需要注意的是，一元负号不适用于 <code>uint</code>。</p>
+<h1 class="doxsection"><a class="anchor" id="bits"></a>
+位运算符</h1>
+<pre>
+  c = ~(a | b);
+</pre><table cellspacing="0" cellpadding="0" border="0">
+<tr>
+<td width="70" valign="top"><b>运算符</b></td><td width="130" valign="top"><b>说明</b></td><td width="80" valign="top"><b>左操作数</b></td><td width="80" valign="top"><b>右操作数</b></td><td width="80" valign="top"><b>结果</b></td></tr>
+<tr>
+<td width="70" valign="top"><code>~</code></td><td width="130" valign="top">按位取反</td><td width="80" valign="top"> </td><td width="80" valign="top"><em>NUM</em></td><td width="80" valign="top"><em>NUM</em></td></tr>
+<tr>
+<td width="70" valign="top"><code>&amp;</code></td><td width="130" valign="top">按位与</td><td width="80" valign="top"><em>NUM</em></td><td width="80" valign="top"><em>NUM</em></td><td width="80" valign="top"><em>NUM</em></td></tr>
+<tr>
+<td width="70" valign="top"><code>|</code></td><td width="130" valign="top">按位或</td><td width="80" valign="top"><em>NUM</em></td><td width="80" valign="top"><em>NUM</em></td><td width="80" valign="top"><em>NUM</em></td></tr>
+<tr>
+<td width="70" valign="top"><code>^</code></td><td width="130" valign="top">按位异或</td><td width="80" valign="top"><em>NUM</em></td><td width="80" valign="top"><em>NUM</em></td><td width="80" valign="top"><em>NUM</em></td></tr>
+<tr>
+<td width="70" valign="top"><code>&lt;&lt;</code></td><td width="130" valign="top">左移</td><td width="80" valign="top"><em>NUM</em></td><td width="80" valign="top"><em>NUM</em></td><td width="80" valign="top"><em>NUM</em></td></tr>
+<tr>
+<td width="70" valign="top"><code>&gt;&gt;</code></td><td width="130" valign="top">逻辑右移</td><td width="80" valign="top"><em>NUM</em></td><td width="80" valign="top"><em>NUM</em></td><td width="80" valign="top"><em>NUM</em></td></tr>
+<tr>
+<td width="70" valign="top"><code>&gt;&gt;&gt;</code></td><td width="130" valign="top">算术右移</td><td width="80" valign="top"><em>NUM</em></td><td width="80" valign="top"><em>NUM</em></td><td width="80" valign="top"><em>NUM</em></td></tr>
+</table>
+<p>除 <code>~</code> 外，所有运算符都是二元运算符。</p>
+<p>运算前，两个操作数都会转换为整数，并保留原类型的有符号或无符号属性。结果类型与左操作数相同。</p>
+<h1 class="doxsection"><a class="anchor" id="compound"></a>
+复合赋值</h1>
+<pre>
+  lvalue += rvalue;
+  lvalue = lvalue + rvalue;
+</pre><p>复合赋值将运算符与紧随其后的赋值运算符组合起来。上面的两个表达式含义基本相同，但第一个表达式效率更高，因为它只对左值求值一次。如果左值本身是复杂表达式，这一点就可能造成差异。</p>
+<p>可用的运算符：<code>+= -= *= /= %= **= &amp;= |= ^= &lt;&lt;= &gt;&gt;= &gt;&gt;&gt;=</code></p>
+<h1 class="doxsection"><a class="anchor" id="logic"></a>
+逻辑运算符</h1>
+<pre>
+  if( a and b or not c )
+  {
+    // ... do something
+  }
+</pre><table cellspacing="0" cellpadding="0" border="0">
+<tr>
+<td width="70" valign="top"><b>运算符</b></td><td width="130" valign="top"><b>说明</b></td><td width="80" valign="top"><b>左操作数</b></td><td width="80" valign="top"><b>右操作数</b></td><td width="80" valign="top"><b>结果</b></td></tr>
+<tr>
+<td width="70" valign="top"><code>not</code></td><td width="130" valign="top">逻辑非</td><td width="80" valign="top"> </td><td width="80" valign="top"><code>bool</code></td><td width="80" valign="top"><code>bool</code></td></tr>
+<tr>
+<td width="70" valign="top"><code>and</code></td><td width="130" valign="top">逻辑与</td><td width="80" valign="top"><code>bool</code></td><td width="80" valign="top"><code>bool</code></td><td width="80" valign="top"><code>bool</code></td></tr>
+<tr>
+<td width="70" valign="top"><code>or</code></td><td width="130" valign="top">逻辑或</td><td width="80" valign="top"><code>bool</code></td><td width="80" valign="top"><code>bool</code></td><td width="80" valign="top"><code>bool</code></td></tr>
+<tr>
+<td width="70" valign="top"><code>xor</code></td><td width="130" valign="top">逻辑异或</td><td width="80" valign="top"><code>bool</code></td><td width="80" valign="top"><code>bool</code></td><td width="80" valign="top"><code>bool</code></td></tr>
+</table>
+<p>布尔运算符仅对必要的操作数求值。例如，在表达式 <code>a and b</code> 中，<code>b</code> 仅在 <code>a</code> 为 <code>true</code> 时才会求值。</p>
+<p>每个逻辑运算符也都可以写成符号形式，即用 <code>||</code> 表示 <code>or</code>，用 <code>&amp;&amp;</code> 表示 <code>and</code>，用 <code>^^</code> 表示 <code>xor</code>，用 <code>!</code> 表示 <code>not</code>。</p>
+<h1 class="doxsection"><a class="anchor" id="equal"></a>
+相等比较运算符</h1>
+<pre>
+  if( a == b )
+  {
+    // ... do something
+  }
+</pre><p>运算符 <code>==</code> 和 <code>!=</code> 用于比较两个值，分别判断它们是否相等或不相等。此运算的结果始终是布尔值。</p>
+<h1 class="doxsection"><a class="anchor" id="relation"></a>
+关系比较运算符</h1>
+<pre>
+  if( a &gt; b )
+  {
+    // ... do something
+  }
+</pre><p>运算符 <code>&lt;</code>、<code>&gt;</code>、<code>&lt;=</code> 和 <code>&gt;=</code> 用于比较两个值以确定它们的大小关系。结果始终是布尔值。</p>
+<h1 class="doxsection"><a class="anchor" id="identity"></a>
+同一性比较运算符</h1>
+<pre>
+  if( a is null )
+  {
+    // ... do something
+  }
+  else if( a is b )
+  {
+    // ... do something
+  }
+</pre><p>运算符 <code>is</code> 和 <code>!is</code> 用于比较两个对象的同一性，即判断两者是否为同一个对象。这些运算符通过比较两个对象的地址来判断，因此仅适用于引用类型。结果始终是布尔值。</p>
+<h1 class="doxsection"><a class="anchor" id="increment"></a>
+递增运算符</h1>
+<pre>
+  // The following means a = i; i = i + 1;
+  a = i++;
+
+  // The following means i = i - 1; b = i;
+  b = --i;
+</pre><p>这些运算符可以放在左值之前或之后，分别在表达式使用该值之前或之后将其递增或递减。每次都是加 1 或减 1。</p>
+<h1 class="doxsection"><a class="anchor" id="opindex"></a>
+索引运算符</h1>
+<pre>
+  arr[i] = 1;
+</pre><p>此运算符用于访问对象中的元素。<code>[]</code> 中的表达式应采用何种类型，取决于对象的类型。</p>
+<h1 class="doxsection"><a class="anchor" id="condition"></a>
+条件表达式</h1>
+<pre>
+  choose ? a : b;
+</pre><p>如果 <code>choose</code> 的值为 <code>true</code>，表达式就返回 <code>a</code>，否则返回 <code>b</code>。</p>
+<p><code>a</code> 和 <code>b</code> 必须具有相同的类型。如果类型不同，编译器会遵循最小代价原则尝试隐式转换，即转换代价较小的那个表达式。此代价的确定方式与<a class="el" href="doc_script_func_overload.html">匹配函数调用中的实参</a>时相同。</p>
+<p>如果无法完成转换，或者转换两个表达式所需的代价相同，编译器就会报错。</p>
+<p>如果 <code>a</code> 和 <code>b</code> 都是同一类型的左值，则条件表达式可以用作左值，即放在赋值表达式的左侧。</p>
+<pre>
+  int a, b;
+  (expr ? a : b) = 42;
+</pre><h1 class="doxsection"><a class="anchor" id="member"></a>
+成员访问</h1>
+<pre>
+  object.property = 1;
+  object.method();
+</pre><p><code>object</code> 必须是一个表达式，其结果类型须具有成员。<code>property</code> 是可直接读取或设置的成员变量名。<code>method</code> 是可在该对象上调用的成员方法名。</p>
+<h1 class="doxsection"><a class="anchor" id="handle"></a>
+取句柄</h1>
+<pre>
+  // Make handle reference the object instance
+  @handle = @object;
+
+  // Clear the handle and release the object it references
+  @handle = null;
+</pre><p>对象句柄是对对象的引用。多个句柄可以引用同一个对象，只有在不再有任何句柄引用某个对象时，该对象才会被销毁。</p>
+<p>通过句柄访问它所引用对象的成员，与通过对象变量直接访问的方式相同，即使用 <code>.</code> 运算符。</p>
+<dl class="section see"><dt>另请参阅</dt><dd><a class="el" href="doc_script_handle.html">对象句柄</a></dd></dl>
+<h1 class="doxsection"><a class="anchor" id="parenthesis"></a>
+圆括号</h1>
+<pre>
+  a = c * (a + b);
+  if( (a or b) and c )
+  {
+    // ... do something
+  }
+</pre><p>当<a class="el" href="doc_operator_precedence.html">运算符优先级</a>确定的求值顺序不符合预期时，可以使用圆括号对表达式分组。</p>
+<h1 class="doxsection"><a class="anchor" id="scope"></a>
+作用域解析</h1>
+<pre>
+  int value;
+  void function()
+  {
+    int value;       // local variable overloads the global variable
+    ::value = value; // use scope resolution operator to refer to the global variable 
+  } 
+</pre><p>当某个名称被局部变量或函数的同名定义遮蔽时，可以使用作用域解析运算符 <code>::</code> 访问其他作用域中的变量或函数。在左侧写作用域名称（全局作用域则留空），在右侧写变量或函数的名称。</p>
+<dl class="section see"><dt>另请参阅</dt><dd><a class="el" href="doc_global_namespace.html">命名空间</a></dd></dl>
+<h1 class="doxsection"><a class="anchor" id="conversion"></a>
+类型转换</h1>
+<pre>
+  // implicitly convert the clss handle to a intf handle
+  intf @a = @clss();
+
+  // explicitly convert the intf handle to a clss handle
+  clss @b = cast&lt;clss&gt;(a);
+</pre><p>对象句柄可以使用 cast 运算符转换为其他类型的对象句柄。如果转换有效，即实际对象属于目标类或实现了目标接口，运算符就返回有效句柄；否则返回空句柄。</p>
+<p>上述转换称为引用转换，仅适用于支持对象句柄的类型。转换后，句柄仍然引用同一个对象，只是改为通过不同的接口访问它。</p>
+<p>不支持对象句柄的类型可以改用值转换。在这种情况下，会构造一个新值；对于对象，则会创建该对象的新实例。</p>
+<pre>
+  // implicit value cast
+  int a = 1.0f;
+
+  // explicit value cast
+  float b = float(a)/2;
+</pre><p>不过，在大多数情况下，基本类型无需显式转换，因为编译器通常能够隐式转换为正确的类型。</p>
+<h1 class="doxsection"><a class="anchor" id="anonobj"></a>
+匿名对象</h1>
+<p>匿名对象是创建时不声明相应变量的对象。在表达式中像调用函数一样调用对象的构造函数，就可以创建匿名对象。引用类型和值类型都支持这种创建方式。</p>
+<pre>
+  // Call the function with a new object of the type MyClass
+  func(MyClass(1,2,3));
+</pre><p>对于支持此功能的类型，匿名对象也可以使用初始化列表进行初始化。</p>
+<pre>
+  // Call the function with a dictionary, explicitly informing the type of the initialization list
+  func(dictionary = {{'banana',1}, {'apple',2}, {'orange',3}});
+
+  // When there is only one possible type that support initialization lists it is possible  
+  // to omit the type and let the compiler implicitly determine it based on the use
+  funcExpectsAnArrayOfInts({1,2,3,4});
+</pre><p>如果要创建模板类型的匿名对象，可能需要显式指定模板类型：</p>
+<pre>
+  funcExpectsAnArray(array&lt;int&gt; = {1,2,3,4});
+</pre> </div></div><footer class="zh-footer">依据随 SDK 发布的 AngelScript 2.39.0 开发者手册与脚本语言参考翻译。技术含义如有疑义，请对照英文原文。</footer></main></body></html>

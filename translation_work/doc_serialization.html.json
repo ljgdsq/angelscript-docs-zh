@@ -1,0 +1,150 @@
+[
+  {
+    "id": 0,
+    "html": "Serialization "
+  },
+  {
+    "id": 1,
+    "html": "To serialize scripts the application needs to be able to iterate through all variables, and objects that have any relation to the script and store their content in a way that would allow it to be restored at a later time. For simple values this is trivial, but for objects and handles it becomes more complex as it is necessary to keep track of references between objects and internal structure of both classes defined by scripts and application registered types."
+  },
+  {
+    "id": 2,
+    "html": "Iterating through the variables and members of objects is already described in the article about <a class=\"el\" href=\"doc_adv_reflection.html\">reflection</a>, so this article will focus on the storing and restoring of values."
+  },
+  {
+    "id": 3,
+    "html": "Look at the source code for the <a class=\"el\" href=\"doc_addon_serializer.html\">Serializer</a> add-on for a sample implementation of serialization."
+  },
+  {
+    "id": 4,
+    "html": "See also"
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"el\" href=\"doc_adv_dynamic_build.html#doc_adv_dynamic_build_hot\">Hot reloading scripts</a>"
+  },
+  {
+    "id": 6,
+    "html": "<a class=\"anchor\" id=\"doc_serialization_modules\"></a>\nSerialization of modules"
+  },
+  {
+    "id": 7,
+    "html": "To serialize the script modules you'll need to enumerate all the global variables and <a class=\"el\" href=\"#doc_serialization_vars\">serialize each of them</a>."
+  },
+  {
+    "id": 8,
+    "html": "When deserializing the module, first compile it normally either from <a class=\"el\" href=\"doc_compile_script.html\">source script</a> or by <a class=\"el\" href=\"doc_adv_precompile.html\">loading a pre-compiled byte code</a>, except you first need to turn off initialization of global variables by <a class=\"el\" href=\"classas_i_script_engine.html#a1bce4e5f573a2ca0ff55163e28f761dd\">turning off the engine property asEP_INIT_GLOBAL_VARS_AFTER_BUILD</a>."
+  },
+  {
+    "id": 9,
+    "html": "<a class=\"anchor\" id=\"doc_serialization_vars\"></a>\nSerialization of global variables"
+  },
+  {
+    "id": 10,
+    "html": "To serialize a global variable you'll need the name and namespace to use as the key for the variable, and then the type id and address of the variable. You get these with the methods <a class=\"el\" href=\"classas_i_script_module.html#a939e6caf004c6fdae78fe89bb244d962\">asIScriptModule::GetGlobalVar</a> and <a class=\"el\" href=\"classas_i_script_module.html#aa305c506281141e0da4cb77b944d9494\">asIScriptModule::GetAddressOfGlobalVar</a>. If the type id is for a primitive type, then the value can be stored as is. If it is a handle or reference you'll need to serialize the reference itself and the object it refers to. If the type id is an object type then <a class=\"el\" href=\"#doc_serialization_objects\">serialize the object</a> and its content."
+  },
+  {
+    "id": 11,
+    "html": "To deserialize the global variable, you'll use the name and namespace to look it up, and then use GetAddressOfGlobalVar to get the address of the memory that needs to be restored with the serialized content."
+  },
+  {
+    "id": 12,
+    "html": "<a class=\"anchor\" id=\"doc_serialization_objects\"></a>\nSerialization of objects"
+  },
+  {
+    "id": 13,
+    "html": "To serialize script objects you'll use the <a class=\"el\" href=\"classas_i_script_object.html\">asIScriptObject</a> interface to iterate over the members to store the content. Remember that objects can hold references to other objects and even to itself so it is important to keep track of object instances already serialized and just store a reference if the same object comes up again."
+  },
+  {
+    "id": 14,
+    "html": "When deserializing the script objects you should first allocate the memory using <a class=\"el\" href=\"classas_i_script_engine.html#ae1ce277867b06582353348f33a6837aa\">asIScriptEngine::CreateUninitializedScriptObject</a> so that the constructor is not executed, and then iterate over the members to restore their content."
+  },
+  {
+    "id": 15,
+    "html": "For application registered types you obviously need to provide your own implementation as the script engine doesn't know the full content of the types and thus cannot provide an interface for serialization."
+  },
+  {
+    "id": 16,
+    "html": "<a class=\"anchor\" id=\"doc_serialization_contexts\"></a>\nSerialization of contexts"
+  },
+  {
+    "id": 17,
+    "html": "Serialization of a script context involves storing the full call stack with all the function calls, local variables, registers, etc. To do this you'll use the <a class=\"el\" href=\"classas_i_script_context.html\">asIScriptContext</a> interface."
+  },
+  {
+    "id": 18,
+    "html": "Use <a class=\"el\" href=\"classas_i_script_context.html#aab359abc4563a8439338bfd655824bd7\">GetCallstackSize</a> to get the size of the call stack"
+  },
+  {
+    "id": 19,
+    "html": "For each call stack entry do:"
+  },
+  {
+    "id": 20,
+    "html": "Use <a class=\"el\" href=\"classas_i_script_context.html#a84b6df2e303216afdc9859157e92fd12\">GetCallStateRegisters</a> to store the registers, i.e. program pointer, stack pointer, etc."
+  },
+  {
+    "id": 21,
+    "html": "Use <a class=\"el\" href=\"classas_i_script_context.html#a3d735c6c7c5a166302cc4ba8ea38e3e8\">GetVarCount</a>, <a class=\"el\" href=\"classas_i_script_context.html#a624d083a5890e2de678eae3277b450d7\">GetVar</a>, and <a class=\"el\" href=\"classas_i_script_context.html#a1f9f028a1fb9e9834487eece12d06f8a\">GetAddressOfVar</a> to store all local variables, including unnamed temporary variables"
+  },
+  {
+    "id": 22,
+    "html": "Use <a class=\"el\" href=\"classas_i_script_context.html#a7f5635bba06dc5ee2fd4b0dd05a03dcb\">GetArgsOnStackCount</a> and <a class=\"el\" href=\"classas_i_script_context.html#a058814abeabfd6819120499b8517f9c9\">GetArgOnStack</a> to store values pushed on the stack for a subsequent function call"
+  },
+  {
+    "id": 23,
+    "html": "Use <a class=\"el\" href=\"classas_i_script_context.html#a7301c742aaca2d95278fd0a2c3725637\">GetStateRegisters</a> to store additional context registers <br>\n"
+  },
+  {
+    "id": 24,
+    "html": "To deserialize a context follow these steps:"
+  },
+  {
+    "id": 25,
+    "html": "Call <a class=\"el\" href=\"classas_i_script_context.html#a6a1460706a70c27ec4542dbcb7379391\">StartDeserialization</a> to tell the context that a deserialization will be done"
+  },
+  {
+    "id": 26,
+    "html": "For each call stack entry previously stored do:"
+  },
+  {
+    "id": 27,
+    "html": "Call <a class=\"el\" href=\"classas_i_script_context.html#a4bb456f49a8caaa36db7c971c58b56c7\">PushFunction</a> to reserve space for a call stack entry"
+  },
+  {
+    "id": 28,
+    "html": "Call <a class=\"el\" href=\"classas_i_script_context.html#a99dcf986ed3c381e727276a7f19d200c\">SetCallStateRegisters</a> to restore the registers"
+  },
+  {
+    "id": 29,
+    "html": "Use <a class=\"el\" href=\"classas_i_script_context.html#a624d083a5890e2de678eae3277b450d7\">GetVar</a> and <a class=\"el\" href=\"classas_i_script_context.html#a1f9f028a1fb9e9834487eece12d06f8a\">GetAddressOfVar</a> to restore all local variables"
+  },
+  {
+    "id": 30,
+    "html": "Use <a class=\"el\" href=\"classas_i_script_context.html#a058814abeabfd6819120499b8517f9c9\">GetArgOnStack</a> to restore values pushed on the stack"
+  },
+  {
+    "id": 31,
+    "html": "Call <a class=\"el\" href=\"classas_i_script_context.html#a9585faeead1cbe82065132b85ffb2db8\">SetStateRegisters</a> to restore additional context registers"
+  },
+  {
+    "id": 32,
+    "html": "Call <a class=\"el\" href=\"classas_i_script_context.html#ae804cb97a93a4524c0cd374d82ebaa9c\">FinishDeserialization</a> to conclude the serialization and allow the execution to resume"
+  },
+  {
+    "id": 33,
+    "html": "<a class=\"anchor\" id=\"Limitations\"></a>\nLimitations"
+  },
+  {
+    "id": 34,
+    "html": "The following are some limitations with serialization of contexts:"
+  },
+  {
+    "id": 35,
+    "html": "The serialization is platform dependent, i.e. it is not possible to serialize a context on a 32bit platform and then deserialize it on a 64bit platform or vice versa"
+  },
+  {
+    "id": 36,
+    "html": "Attempting to deserialize a context after <a class=\"el\" href=\"doc_adv_dynamic_build.html#doc_adv_dynamic_build_hot\">hot reloading</a> modified scripts has undefined behavior, and will most likely cause crashes "
+  }
+]

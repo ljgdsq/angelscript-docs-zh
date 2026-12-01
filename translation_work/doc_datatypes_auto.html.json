@@ -1,0 +1,26 @@
+[
+  {
+    "id": 0,
+    "html": "Auto declarations "
+  },
+  {
+    "id": 1,
+    "html": "It is possible to use 'auto' as the data type of an assignment-style variable declaration."
+  },
+  {
+    "id": 2,
+    "html": "The appropriate type for the variable(s) will be automatically determined."
+  },
+  {
+    "id": 3,
+    "html": "Auto can be qualified with const to force a constant value:"
+  },
+  {
+    "id": 4,
+    "html": "For types that support handles, auto will always become a handle as it is more efficient than doing a value assignment. If the variable must not be a handle for some reason, then do not use the 'auto' keyword."
+  },
+  {
+    "id": 5,
+    "html": "Auto handles can not be used to declare class members, since their resolution is dependent on the constructor. "
+  }
+]

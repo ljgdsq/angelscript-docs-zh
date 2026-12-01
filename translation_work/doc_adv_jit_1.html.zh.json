@@ -1,0 +1,1126 @@
+[
+  {
+    "id": 0,
+    "html": "字节码指令 "
+  },
+  {
+    "id": 1,
+    "html": "本页简要说明虚拟机中各条字节码指令的作用。"
+  },
+  {
+    "id": 2,
+    "html": "<a class=\"el\" href=\"#doc_adv_jit_1_1\">对象管理</a>"
+  },
+  {
+    "id": 3,
+    "html": "<a class=\"el\" href=\"#doc_adv_jit_1_2\">算术指令</a>"
+  },
+  {
+    "id": 4,
+    "html": "<a class=\"el\" href=\"#doc_adv_jit_1_3\">位运算指令</a>"
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"el\" href=\"#doc_adv_jit_1_4\">比较指令</a>"
+  },
+  {
+    "id": 6,
+    "html": "<a class=\"el\" href=\"#doc_adv_jit_1_5\">类型转换</a>"
+  },
+  {
+    "id": 7,
+    "html": "<a class=\"el\" href=\"#doc_adv_jit_1_6\">递增与递减</a>"
+  },
+  {
+    "id": 8,
+    "html": "<a class=\"el\" href=\"#doc_adv_jit_1_7\">流程控制</a>"
+  },
+  {
+    "id": 9,
+    "html": "<a class=\"el\" href=\"#doc_adv_jit_1_8\">栈与数据管理</a>"
+  },
+  {
+    "id": 10,
+    "html": "<a class=\"el\" href=\"#doc_adv_jit_1_9\">全局变量</a>"
+  },
+  {
+    "id": 11,
+    "html": "<a class=\"el\" href=\"#doc_adv_jit_1_10\">初始化列表管理</a>"
+  },
+  {
+    "id": 12,
+    "html": "<a class=\"anchor\" id=\"doc_adv_jit_1_1\"></a>\n对象管理"
+  },
+  {
+    "id": 13,
+    "html": "将一个内存缓冲区的内容按位复制到另一个缓冲区。"
+  },
+  {
+    "id": 14,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0aa06ef833e37285449bfc72e0c93479a9\">asBC_COPY</a>"
+  },
+  {
+    "id": 15,
+    "html": "旧版用于将字符串的地址和长度压栈。（译注：原文仍沿用旧版指令说明；本版本虚拟机已不再实现该操作，执行此指令会触发调试断言。）"
+  },
+  {
+    "id": 16,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0aa9541dbcbb58f820d5d8e81414367d5e\">asBC_STR</a>"
+  },
+  {
+    "id": 17,
+    "html": "为对象分配内存，并设置虚拟机状态，以便执行构造函数。"
+  },
+  {
+    "id": 18,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0ac215e24151dbbf8ca218ee90b77953d2\">asBC_ALLOC</a>"
+  },
+  {
+    "id": 19,
+    "html": "释放对象或列表缓冲区占用的内存。"
+  },
+  {
+    "id": 20,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a1d13cb9820edf1d65e09e3c70f67d3b9\">asBC_FREE</a>"
+  },
+  {
+    "id": 21,
+    "html": "将对象变量中的地址移入对象寄存器，然后清空该变量中的地址。"
+  },
+  {
+    "id": 22,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a05fa84bd9f65d7e99871d9b78da54e16\">asBC_LOADOBJ</a>"
+  },
+  {
+    "id": 23,
+    "html": "将对象寄存器中的地址移入对象变量，然后清空对象寄存器中的地址。"
+  },
+  {
+    "id": 24,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0aaa9dd5f07ce2b4b9d72750daa4b64294\">asBC_STOREOBJ</a>"
+  },
+  {
+    "id": 25,
+    "html": "将对象句柄从一个地址复制到另一个地址，并相应更新对象的引用计数。"
+  },
+  {
+    "id": 26,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a0509f97130860b6fe3477f66e9fb712d\">asBC_REFCPY</a>"
+  },
+  {
+    "id": 27,
+    "html": "将栈上的对象句柄复制到句柄变量，并相应更新对象的引用计数。"
+  },
+  {
+    "id": 28,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a8b1c7e7b7c8054b36a9d48c3452adf79\">asBC_RefCpyV</a>"
+  },
+  {
+    "id": 29,
+    "html": "将对象类型的指针压栈。"
+  },
+  {
+    "id": 30,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a0dcad2ccee9332253501c3cef2200fad\">asBC_OBJTYPE</a>"
+  },
+  {
+    "id": 31,
+    "html": "将类型 ID 压栈。"
+  },
+  {
+    "id": 32,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a8f1ffc19b950ebc7b6a4b9ac97f8dc4d\">asBC_TYPEID</a>"
+  },
+  {
+    "id": 33,
+    "html": "从栈中弹出脚本对象的地址。如果可以完成所需的类型转换，就将该地址存入对象寄存器。"
+  },
+  {
+    "id": 34,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a4ef6c5e255ffe285bff104bacaed2ba9\">asBC_Cast</a>"
+  },
+  {
+    "id": 35,
+    "html": "将函数指针压栈。"
+  },
+  {
+    "id": 36,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0ab4a58c4177502bd6d3a034f2d4244404\">asBC_FuncPtr</a>"
+  },
+  {
+    "id": 37,
+    "html": "将对象属性的地址载入值寄存器，替代 PshV4/8、ADDSi、PopRPtr 这一指令序列。"
+  },
+  {
+    "id": 38,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a8950187a9c91330124df91bb27d7a1a3\">asBC_LoadThisR</a>"
+  },
+  {
+    "id": 39,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a55e484687643f87565827249a81cf3a8\">asBC_LoadRObjR</a>"
+  },
+  {
+    "id": 40,
+    "html": "将值类型对象的属性地址载入值寄存器，替代 PSF、ADDSi、PopRPtr 这一指令序列。"
+  },
+  {
+    "id": 41,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a2285121bf664f86d462560fde6dad0f7\">asBC_LoadVObjR</a>"
+  },
+  {
+    "id": 42,
+    "html": "<a class=\"anchor\" id=\"doc_adv_jit_1_2\"></a>\n算术指令"
+  },
+  {
+    "id": 43,
+    "html": "对变量中的值取负，并覆盖原值。"
+  },
+  {
+    "id": 44,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a01fe11f3f95464cb3e409c3181a02c1a\">asBC_NEGi</a>"
+  },
+  {
+    "id": 45,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a7de6d0118307feca68660e67c79ca7dc\">asBC_NEGf</a>"
+  },
+  {
+    "id": 46,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a928187662dfd857cf8edb10a632651d4\">asBC_NEGd</a>"
+  },
+  {
+    "id": 47,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a3cf16372d571ec566ae93fd80e05b1ad\">asBC_NEGi64</a>"
+  },
+  {
+    "id": 48,
+    "html": "对两个变量中的值执行相应运算，将结果存入第三个变量。"
+  },
+  {
+    "id": 49,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a42520944f391260636e0eed5c9ab76a9\">asBC_ADDi</a>"
+  },
+  {
+    "id": 50,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0af04edb64674c1c46b1769b4f31828441\">asBC_SUBi</a>"
+  },
+  {
+    "id": 51,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a93c630d303bb6e91e044d6afea71b798\">asBC_MULi</a>"
+  },
+  {
+    "id": 52,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a27123834824beb61355869faf5e23cf4\">asBC_DIVi</a>"
+  },
+  {
+    "id": 53,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0ae8e569143d23f682b3aecfa100bdfd4e\">asBC_MODi</a>"
+  },
+  {
+    "id": 54,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a1b9ae2022b484a3c44820b6528c68ac0\">asBC_POWi</a>"
+  },
+  {
+    "id": 55,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a45adae8be4e9dde1b77dc9346786cfef\">asBC_POWu</a>"
+  },
+  {
+    "id": 56,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0ab1bffd05b8b41e4a9dd09618b82bba9d\">asBC_ADDf</a>"
+  },
+  {
+    "id": 57,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0aca247b39114dc45ae993dd1cf80226aa\">asBC_SUBf</a>"
+  },
+  {
+    "id": 58,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0ab32f923ffcabab481a2e46f702b17f7a\">asBC_MULf</a>"
+  },
+  {
+    "id": 59,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0acf3448b40f2fc34b4007f27c4f8488a2\">asBC_DIVf</a>"
+  },
+  {
+    "id": 60,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0ae54338068d6b6e965c497c6b1d68c64e\">asBC_MODf</a>"
+  },
+  {
+    "id": 61,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0aedc33b037796cfbb5879799a6bea3b0d\">asBC_POWf</a>"
+  },
+  {
+    "id": 62,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0ad2ff7a206ad788bd2b37b8ee92be7940\">asBC_ADDd</a>"
+  },
+  {
+    "id": 63,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a40632786e202cc6a617bbe63a8d4cc0f\">asBC_SUBd</a>"
+  },
+  {
+    "id": 64,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a411e71202157cfece504379e6171a464\">asBC_MULd</a>"
+  },
+  {
+    "id": 65,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a016b86c3e0706775fc653d6f94048765\">asBC_DIVd</a>"
+  },
+  {
+    "id": 66,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0ac2137a8a8fe7af5070f37e796d863af2\">asBC_MODd</a>"
+  },
+  {
+    "id": 67,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a17794eb37e2e24d3f92945e492fd8fdc\">asBC_POWd</a>"
+  },
+  {
+    "id": 68,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a550ee3e286be8a70a06194206c0ae1b9\">asBC_POWdi</a>"
+  },
+  {
+    "id": 69,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0ab1afb9b4dbebb726108b46887175c57e\">asBC_ADDi64</a>"
+  },
+  {
+    "id": 70,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a14984f047b26178d73ea024e97b3718c\">asBC_SUBi64</a>"
+  },
+  {
+    "id": 71,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a38931ac737104c4ccca730705bd7ec48\">asBC_MULi64</a>"
+  },
+  {
+    "id": 72,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a9f31be749c98afaa86f5b3a83218752b\">asBC_DIVi64</a>"
+  },
+  {
+    "id": 73,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a3bd852f5aa7c1a12da37a7ac91b1c83f\">asBC_MODi64</a>"
+  },
+  {
+    "id": 74,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a7546139b9cafeae5d71a345ec3b4424d\">asBC_POWi64</a>"
+  },
+  {
+    "id": 75,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a23bbb267da86c108b4fe23f0443d5f1d\">asBC_POWu64</a>"
+  },
+  {
+    "id": 76,
+    "html": "对变量中的值和常量执行相应运算，将结果写入目标变量。（译注：原文称会覆盖原值，但本版本使用独立的源变量和目标变量操作数，并不一定覆盖源变量。）"
+  },
+  {
+    "id": 77,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a1194db3e433a943156d548b2bb34ef13\">asBC_ADDIi</a>"
+  },
+  {
+    "id": 78,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0ab77b30af827c52ee62a5ccab94d96003\">asBC_SUBIi</a>"
+  },
+  {
+    "id": 79,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0af29eb13449c228f4dead9ba6da590147\">asBC_MULIi</a>"
+  },
+  {
+    "id": 80,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a15032e422f3346940aa37ec6dc6305d7\">asBC_ADDIf</a>"
+  },
+  {
+    "id": 81,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a83fc6f0a163316a6be6c280df57fcd13\">asBC_SUBIf</a>"
+  },
+  {
+    "id": 82,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a29cb2ee51427268cf549f90e110b1e38\">asBC_MULIf</a>"
+  },
+  {
+    "id": 83,
+    "html": "<a class=\"anchor\" id=\"doc_adv_jit_1_3\"></a>\n位运算指令"
+  },
+  {
+    "id": 84,
+    "html": "对变量中的值执行布尔非运算，并覆盖原值。"
+  },
+  {
+    "id": 85,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a13a6093971474018818db5a76f012f26\">asBC_NOT</a>"
+  },
+  {
+    "id": 86,
+    "html": "对变量中的值按位取反，并覆盖原值。"
+  },
+  {
+    "id": 87,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0ac9e8418aad908e23c4e2e9cbbc71f8fe\">asBC_BNOT</a>"
+  },
+  {
+    "id": 88,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a263c5cfa90baf8f63c5b4d110c3d9daa\">asBC_BNOT64</a>"
+  },
+  {
+    "id": 89,
+    "html": "对两个变量中的值执行相应运算，将结果存入第三个变量。"
+  },
+  {
+    "id": 90,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a051857d502a904223293d1604765c0f5\">asBC_BAND</a>"
+  },
+  {
+    "id": 91,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a4265bc99ed27ff3e3cd55e7de3f6ee57\">asBC_BOR</a>"
+  },
+  {
+    "id": 92,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a099bdbc768c58ad62d2662dd9727806a\">asBC_BXOR</a>"
+  },
+  {
+    "id": 93,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0af1dff3cce666a689e8b1d5ceb91f1b42\">asBC_BAND64</a>"
+  },
+  {
+    "id": 94,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a5d6d553690fa38dc7f2b6a7b9ee14345\">asBC_BOR64</a>"
+  },
+  {
+    "id": 95,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0ae4d7a6a1af23b2f14d5af7b6dfaa3f28\">asBC_BXOR64</a>"
+  },
+  {
+    "id": 96,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a671220a8df608a65acb7c5be7d950134\">asBC_BSLL</a>"
+  },
+  {
+    "id": 97,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a427239dea36c73be86be67963dbc1935\">asBC_BSRL</a>"
+  },
+  {
+    "id": 98,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0ae7f2672c3c3a6859f17ebc25df4d95a1\">asBC_BSRA</a>"
+  },
+  {
+    "id": 99,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0af18e856f167de0796acb84d3f5df09b2\">asBC_BSLL64</a>"
+  },
+  {
+    "id": 100,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0abb511dcd15fb9875ba270d5b95fed24d\">asBC_BSRL64</a>"
+  },
+  {
+    "id": 101,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a4203e09b3bf5f15810f0e2076c0088a5\">asBC_BSRA64</a>"
+  },
+  {
+    "id": 102,
+    "html": "<a class=\"anchor\" id=\"doc_adv_jit_1_4\"></a>\n比较指令"
+  },
+  {
+    "id": 103,
+    "html": "比较两个变量中的值，将比较结果存入值寄存器。"
+  },
+  {
+    "id": 104,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0af81b0602117dd9ef104dea7d2d526cfa\">asBC_CMPi</a>"
+  },
+  {
+    "id": 105,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a2d473195aba3ddcc8d6419c047d0c741\">asBC_CMPu</a>"
+  },
+  {
+    "id": 106,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a158d7962cea577c9a18f639976c6c0ab\">asBC_CMPf</a>"
+  },
+  {
+    "id": 107,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0ad72b54941de6dccfbea9c6ccb5d915df\">asBC_CMPd</a>"
+  },
+  {
+    "id": 108,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0aa2c75f0562b433b18406a939bcd62e95\">asBC_CMPi64</a>"
+  },
+  {
+    "id": 109,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0af521b982839cdc97e9b2413ac085b09f\">asBC_CMPu64</a>"
+  },
+  {
+    "id": 110,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a17c0368321613c9e38e438f96b80bdd7\">asBC_CmpPtr</a>"
+  },
+  {
+    "id": 111,
+    "html": "比较变量值与常量，将比较结果存入值寄存器。"
+  },
+  {
+    "id": 112,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a33a798d1fe04ec8e1794ddb0838039d9\">asBC_CMPIi</a>"
+  },
+  {
+    "id": 113,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0ad7195755387f9159b4a2c5de9e60a068\">asBC_CMPIu</a>"
+  },
+  {
+    "id": 114,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a2f5efa47419aa3a053f1e8916b46e303\">asBC_CMPIf</a>"
+  },
+  {
+    "id": 115,
+    "html": "测试值寄存器中的值，并根据测试结果更新值寄存器。"
+  },
+  {
+    "id": 116,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0afa0764106ecce859b73b84119cdbbb19\">asBC_TZ</a>"
+  },
+  {
+    "id": 117,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0ac63ed68678f4e7490d67727fd3dc6a80\">asBC_TNZ</a>"
+  },
+  {
+    "id": 118,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a0136c50e72d9f3e09f053768373f8fd2\">asBC_TS</a>"
+  },
+  {
+    "id": 119,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a6283325ca6354974eec243ce918e6902\">asBC_TNS</a>"
+  },
+  {
+    "id": 120,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a6dc225b22eecb133457b82700081cbcf\">asBC_TP</a>"
+  },
+  {
+    "id": 121,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0aa57f16a2b46be5e2ce7740389c8eb479\">asBC_TNP</a>"
+  },
+  {
+    "id": 122,
+    "html": "<a class=\"anchor\" id=\"doc_adv_jit_1_5\"></a>\n类型转换"
+  },
+  {
+    "id": 123,
+    "html": "转换变量中值的类型，并覆盖原值。"
+  },
+  {
+    "id": 124,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0aea965df01399592f1e8c3950a35e837f\">asBC_iTOb</a>"
+  },
+  {
+    "id": 125,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0acdf698af6bd4a5e427922e9462244319\">asBC_iTOw</a>"
+  },
+  {
+    "id": 126,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0afbfb6f5aaf4d6599e16b4bfe458ce01e\">asBC_sbTOi</a>"
+  },
+  {
+    "id": 127,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0aad0cc8bb8012f257fa99f01b8b7035bd\">asBC_swTOi</a>"
+  },
+  {
+    "id": 128,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a9c20fcde56da1d0386a10490fb13a7d6\">asBC_ubTOi</a>"
+  },
+  {
+    "id": 129,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a1d90e73c2b31b0e15282d092b46cf742\">asBC_uwTOi</a>"
+  },
+  {
+    "id": 130,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a92116eabda2e6b20e1ea2a13a316decd\">asBC_iTOf</a>"
+  },
+  {
+    "id": 131,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a505d5d669a5d046b5fe5edbde407d12a\">asBC_fTOi</a>"
+  },
+  {
+    "id": 132,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a6f445f24f6501cf4c3711929a1d5e111\">asBC_uTOf</a>"
+  },
+  {
+    "id": 133,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a9e9e1d16d150ca95e5f8abee59aaed51\">asBC_fTOu</a>"
+  },
+  {
+    "id": 134,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a043e40662a884a7c39bbd982d3e2266f\">asBC_dTOi64</a>"
+  },
+  {
+    "id": 135,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a062cb021be1b64d913527c22c7dba896\">asBC_dTOu64</a>"
+  },
+  {
+    "id": 136,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a7e110775dee3e08f9ef7e2215fb48b26\">asBC_i64TOd</a>"
+  },
+  {
+    "id": 137,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a61a9abe7f4b17874cc1f2eff761bc3b2\">asBC_u64TOd</a>"
+  },
+  {
+    "id": 138,
+    "html": "转换变量中值的类型，将结果存入另一个变量。"
+  },
+  {
+    "id": 139,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0afb5dbe4edea3e5cfa521fd3a5738ccf6\">asBC_dTOi</a>"
+  },
+  {
+    "id": 140,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0ab316237649a76cf10a1b9bc68c2792c4\">asBC_dTOu</a>"
+  },
+  {
+    "id": 141,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a854599de98fcbd9334c9223e8e9058db\">asBC_dTOf</a>"
+  },
+  {
+    "id": 142,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0ad9a5f8875c44b01fa6e1501bb70bae00\">asBC_iTOd</a>"
+  },
+  {
+    "id": 143,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0abb2e2f37012d6cb75b446fc992dba6c4\">asBC_uTOd</a>"
+  },
+  {
+    "id": 144,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a8d1a589383ae9187b58a3f774cbe77cd\">asBC_fTOd</a>"
+  },
+  {
+    "id": 145,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0ae66d679b16934aeb2c7047ea1b1fae85\">asBC_i64TOi</a>"
+  },
+  {
+    "id": 146,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a22f2099b91cb1bde2df44760ea2efed7\">asBC_i64TOf</a>"
+  },
+  {
+    "id": 147,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0ad293bf12c4a8de3c50794a9eaeac636d\">asBC_u64TOf</a>"
+  },
+  {
+    "id": 148,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0af5f7cad82e5cd2dc4a3d690a2ab46bce\">asBC_uTOi64</a>"
+  },
+  {
+    "id": 149,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0aa48a1b118c32dc9d5667b9039aa06bff\">asBC_iTOi64</a>"
+  },
+  {
+    "id": 150,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0acd75aec128802694c2674b122204e704\">asBC_fTOi64</a>"
+  },
+  {
+    "id": 151,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0ae5bd9d9c6b756c2898f2776b0b08e793\">asBC_fTOu64</a>"
+  },
+  {
+    "id": 152,
+    "html": "<a class=\"anchor\" id=\"doc_adv_jit_1_6\"></a>\n递增与递减"
+  },
+  {
+    "id": 153,
+    "html": "将值寄存器中的地址所指向的值递增或递减。"
+  },
+  {
+    "id": 154,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a152dde2647cf17bf01f255cab7d7a398\">asBC_INCi8</a>"
+  },
+  {
+    "id": 155,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0aeb53c8898d91276563cf360539b2c4ce\">asBC_DECi8</a>"
+  },
+  {
+    "id": 156,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a4669b8c92a8b8d9c6e84d0ed1db14d33\">asBC_INCi16</a>"
+  },
+  {
+    "id": 157,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a9ea8e03a8da22997477fca4f79d55830\">asBC_DECi16</a>"
+  },
+  {
+    "id": 158,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a630408d0f3892bfa8ba01da409ca30e3\">asBC_INCi</a>"
+  },
+  {
+    "id": 159,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0ad78d2aec3e51a9aaf3fb5f3c12afc420\">asBC_DECi</a>"
+  },
+  {
+    "id": 160,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a6216ec910e53970e52e518da4786a37b\">asBC_INCi64</a>"
+  },
+  {
+    "id": 161,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a27cdd04643b9331e2aedfb6c1af1c021\">asBC_DECi64</a>"
+  },
+  {
+    "id": 162,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0aef2f50c2ed4d67c3da6630616ad00a7b\">asBC_INCf</a>"
+  },
+  {
+    "id": 163,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a0fedf5312b600d2cd8e991139ff237f1\">asBC_DECf</a>"
+  },
+  {
+    "id": 164,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a46b7c1d75685f454688e361e4da99994\">asBC_INCd</a>"
+  },
+  {
+    "id": 165,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a46ccee51c06462cd452c6a97a2854a22\">asBC_DECd</a>"
+  },
+  {
+    "id": 166,
+    "html": "将变量中的值递增或递减。"
+  },
+  {
+    "id": 167,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0af9579b13bff9bcc81710fe7dba9c0957\">asBC_IncVi</a>"
+  },
+  {
+    "id": 168,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a0f57e25fb34f2d086f35f60cfe51782e\">asBC_DecVi</a>"
+  },
+  {
+    "id": 169,
+    "html": "<a class=\"anchor\" id=\"doc_adv_jit_1_7\"></a>\n流程控制"
+  },
+  {
+    "id": 170,
+    "html": "设置虚拟机状态，以便开始执行另一个脚本函数。"
+  },
+  {
+    "id": 171,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a4055fd59f44ce3f31eac60377b0967c8\">asBC_CALL</a>"
+  },
+  {
+    "id": 172,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0aedb4e479a4988aac48f1facb6a0048d6\">asBC_CALLINTF</a>"
+  },
+  {
+    "id": 173,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a22f812924fa0048de540e0cca53a2718\">asBC_CALLBND</a>"
+  },
+  {
+    "id": 174,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a35c09c890b9f46160c193a3a07cdeedb\">asBC_CallPtr</a>"
+  },
+  {
+    "id": 175,
+    "html": "设置虚拟机状态，以便返回调用方函数。"
+  },
+  {
+    "id": 176,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0adf0df27f972bc4edb9b2213fe6448f68\">asBC_RET</a>"
+  },
+  {
+    "id": 177,
+    "html": "按相对偏移量进行无条件跳转。"
+  },
+  {
+    "id": 178,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a6742a11dd679468b98df9c45aabfb32b\">asBC_JMP</a>"
+  },
+  {
+    "id": 179,
+    "html": "根据值寄存器中的值，按相对偏移量进行条件跳转。"
+  },
+  {
+    "id": 180,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a497ae321f5a5889c9bee415b7cc38e9c\">asBC_JZ</a>"
+  },
+  {
+    "id": 181,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a262d3c0a50f45e6b6de3f1b77f4b4bf0\">asBC_JNZ</a>"
+  },
+  {
+    "id": 182,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a2357fddab027985d9af0398e304b0ec1\">asBC_JS</a>"
+  },
+  {
+    "id": 183,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a736796cbac759ad4fc43bb09267f36ca\">asBC_JNS</a>"
+  },
+  {
+    "id": 184,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0ac2792270f8022801384ccd0ae3b00604\">asBC_JP</a>"
+  },
+  {
+    "id": 185,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0ae4f95a73cfe667f1928e7766ea09511e\">asBC_JNP</a>"
+  },
+  {
+    "id": 186,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a31eae477a85a0b1ee618df42deb0519c\">asBC_JMPP</a>"
+  },
+  {
+    "id": 187,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a9da365af8ea85e3eb538567207d4a705\">asBC_JLowZ</a>"
+  },
+  {
+    "id": 188,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a12e9c561f401be75a6db13a94a687d77\">asBC_JLowNZ</a>"
+  },
+  {
+    "id": 189,
+    "html": "调用宿主应用程序注册的函数。"
+  },
+  {
+    "id": 190,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0ac21b3ff5a3ecb6d834bfe2bf7ff36669\">asBC_CALLSYS</a>"
+  },
+  {
+    "id": 191,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a25fe35c5c31674255821ecc3c9a9d23c\">asBC_Thiscall1</a>"
+  },
+  {
+    "id": 192,
+    "html": "在检查到挂起请求时，保存状态并挂起执行，将控制权交还宿主应用程序；否则继续执行。（译注：原文未说明挂起条件；本版本中，此指令是挂起检查点，并非无条件挂起。）"
+  },
+  {
+    "id": 193,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a175714567c483ff439c1d2c125ca9608\">asBC_SUSPEND</a>"
+  },
+  {
+    "id": 194,
+    "html": "将执行控制权交给 JIT 编译后的函数。"
+  },
+  {
+    "id": 195,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a6705ee9692b45f118cfe0ea24581fae5\">asBC_JitEntry</a>"
+  },
+  {
+    "id": 196,
+    "html": "<a class=\"anchor\" id=\"doc_adv_jit_1_8\"></a>\n栈与数据管理"
+  },
+  {
+    "id": 197,
+    "html": "将常量值压栈。"
+  },
+  {
+    "id": 198,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a53fa213a7d3fed6add6d37dfe073e1cb\">asBC_PshC4</a>"
+  },
+  {
+    "id": 199,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0ac987a5f48ff66860142d01ed51670d91\">asBC_PshC8</a>"
+  },
+  {
+    "id": 200,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a9343148f733f970e3463f37fac57f998\">asBC_PshNull</a>"
+  },
+  {
+    "id": 201,
+    "html": "将按栈帧偏移计算出的局部变量地址压栈。（译注：原文称压入栈帧指针，但本版本实际按操作数指定的偏移量计算变量地址，并非压入栈帧指针本身。）"
+  },
+  {
+    "id": 202,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a1c42ff5ba726e656b989e3408fe9648f\">asBC_PSF</a>"
+  },
+  {
+    "id": 203,
+    "html": "交换栈顶的值。"
+  },
+  {
+    "id": 204,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0ac23d851c5aaffca166d6494bec9bcf24\">asBC_SwapPtr</a>"
+  },
+  {
+    "id": 205,
+    "html": "对栈顶指针解引用。如果指针为空，则产生异常。"
+  },
+  {
+    "id": 206,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a2628264804fd19af3ce94e0336b3eeeb\">asBC_RDSPtr</a>"
+  },
+  {
+    "id": 207,
+    "html": "为栈顶地址加上偏移量。如果地址为空，则产生异常。"
+  },
+  {
+    "id": 208,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a0219f343e6e7248e72d209ea22b63f4d\">asBC_ADDSi</a>"
+  },
+  {
+    "id": 209,
+    "html": "将变量的值压栈。"
+  },
+  {
+    "id": 210,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0ab858dd8ba0b9fed72638c549f40f60ba\">asBC_PshV4</a>"
+  },
+  {
+    "id": 211,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0ae2923dbf7fc9bb70c0c3cbbf8673467c\">asBC_PshV8</a>"
+  },
+  {
+    "id": 212,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a15f565f207bdaab4d5b72867cdd25007\">asBC_PshVPtr</a>"
+  },
+  {
+    "id": 213,
+    "html": "用常量初始化变量的值。"
+  },
+  {
+    "id": 214,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0af3909e9889d0994c0d0190a147eac3cb\">asBC_SetV1</a>"
+  },
+  {
+    "id": 215,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a709cec30c38c5dc89dfcd92341dafd61\">asBC_SetV2</a>"
+  },
+  {
+    "id": 216,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a95d9223bb76b2abcbc590318007aed93\">asBC_SetV4</a>"
+  },
+  {
+    "id": 217,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0ade5e3b21c7d1b9348ac12fc4cd1cbf8a\">asBC_SetV8</a>"
+  },
+  {
+    "id": 218,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a8b5cd32b4b5bc6aaafb0456d931dc11e\">asBC_ClrVPtr</a>"
+  },
+  {
+    "id": 219,
+    "html": "将一个变量的值复制到另一个变量。"
+  },
+  {
+    "id": 220,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0ac8e1a29718cf8958201d578d56cf74b4\">asBC_CpyVtoV4</a>"
+  },
+  {
+    "id": 221,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0af0a7f6b4a1c14352e7cd02e03c1e7595\">asBC_CpyVtoV8</a>"
+  },
+  {
+    "id": 222,
+    "html": "检查指定的指针是否非空。"
+  },
+  {
+    "id": 223,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a0ae4b5ff463c26aad9fbd975a144f2fa\">asBC_CHKREF</a>"
+  },
+  {
+    "id": 224,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0ad0c18f6eab27072771563d4464d06a4a\">asBC_ChkRefS</a>"
+  },
+  {
+    "id": 225,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a81142673f63ffd177e20b6296718d3aa\">asBC_ChkNullV</a>"
+  },
+  {
+    "id": 226,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0af859e97239e00dd003a8f75fbf963ded\">asBC_ChkNullS</a>"
+  },
+  {
+    "id": 227,
+    "html": "将变量索引压栈，占用一个指针大小的空间。"
+  },
+  {
+    "id": 228,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0adb056673fe9802b5d8351835d0c4cea9\">asBC_VAR</a>"
+  },
+  {
+    "id": 229,
+    "html": "将栈中的变量索引替换为地址。"
+  },
+  {
+    "id": 230,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a6ad13f895f055f69384efb4a67941369\">asBC_GETREF</a>"
+  },
+  {
+    "id": 231,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0aaef456de01ad209271078728d304b803\">asBC_GETOBJ</a>"
+  },
+  {
+    "id": 232,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a6b9d0ef0c8e981a591c384792acf2c6d\">asBC_GETOBJREF</a>"
+  },
+  {
+    "id": 233,
+    "html": "从栈中弹出并丢弃一个地址。"
+  },
+  {
+    "id": 234,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a61f3044359836f88001928bcab382c1e\">asBC_PopPtr</a>"
+  },
+  {
+    "id": 235,
+    "html": "将地址从栈中弹出到值寄存器，或将值寄存器中的地址压栈。"
+  },
+  {
+    "id": 236,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a567f07266bd50926c205460b31d579f6\">asBC_PopRPtr</a>"
+  },
+  {
+    "id": 237,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a3ecef93739a85d45002cd073b00da52c\">asBC_PshRPtr</a>"
+  },
+  {
+    "id": 238,
+    "html": "在值寄存器和变量之间复制值。"
+  },
+  {
+    "id": 239,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0af77782bde1062e849fc6c02c8c4e0106\">asBC_CpyVtoR4</a>"
+  },
+  {
+    "id": 240,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a25f9b87968cb0fea646d003a90bbd0a6\">asBC_CpyVtoR8</a>"
+  },
+  {
+    "id": 241,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a27458705bfaa7f4e5b27f848c0e59c7c\">asBC_CpyRtoV4</a>"
+  },
+  {
+    "id": 242,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a399ae190caa78f468883f9736e8f9d40\">asBC_CpyRtoV8</a>"
+  },
+  {
+    "id": 243,
+    "html": "将变量中的值复制到值寄存器所保存的地址处。"
+  },
+  {
+    "id": 244,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a94dbdd03bb807ceb48c3ced7b08cbaf3\">asBC_WRTV1</a>"
+  },
+  {
+    "id": 245,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0af50492589b9b48fb6cce810ea12b2313\">asBC_WRTV2</a>"
+  },
+  {
+    "id": 246,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0aecc937d822668f3d443c2cf7c2c9a91b\">asBC_WRTV4</a>"
+  },
+  {
+    "id": 247,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0ac912670273a5cc5857967d6c4ee9fb71\">asBC_WRTV8</a>"
+  },
+  {
+    "id": 248,
+    "html": "将值寄存器所保存的地址处的值复制到变量中。"
+  },
+  {
+    "id": 249,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a0375f41153eeaa6d250a6ee262ffa0ba\">asBC_RDR1</a>"
+  },
+  {
+    "id": 250,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0aa470ed962fa3e1a86296998914cbcc12\">asBC_RDR2</a>"
+  },
+  {
+    "id": 251,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0ac66bc5d2959ef22b6c967313aa791b54\">asBC_RDR4</a>"
+  },
+  {
+    "id": 252,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a36dc7a09798a7055d8faece1321e241a\">asBC_RDR8</a>"
+  },
+  {
+    "id": 253,
+    "html": "将变量的地址载入值寄存器。"
+  },
+  {
+    "id": 254,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a506cf72989aae9c3f0613b3fdd788a96\">asBC_LDV</a>"
+  },
+  {
+    "id": 255,
+    "html": "清零值寄存器的高位字节。"
+  },
+  {
+    "id": 256,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a1293f6086ce51f270a7d756413cabb9c\">asBC_ClrHi</a>"
+  },
+  {
+    "id": 257,
+    "html": "<a class=\"anchor\" id=\"doc_adv_jit_1_9\"></a>\n全局变量"
+  },
+  {
+    "id": 258,
+    "html": "将全局变量的值压栈。"
+  },
+  {
+    "id": 259,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a71be4bc7beb5407aac980f73cce33bd6\">asBC_PshG4</a>"
+  },
+  {
+    "id": 260,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a0c1133692af5029feef4a1e5aec5c65b\">asBC_PshGPtr</a>"
+  },
+  {
+    "id": 261,
+    "html": "将全局变量的地址载入值寄存器。"
+  },
+  {
+    "id": 262,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a7eecc42f41efaa2a9e52a38b5b2e0761\">asBC_LDG</a>"
+  },
+  {
+    "id": 263,
+    "html": "将全局变量的地址载入值寄存器，并将该全局变量的值复制到局部变量。"
+  },
+  {
+    "id": 264,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a2d39346b29e025ea48c3d1f9ad5be43e\">asBC_LdGRdR4</a>"
+  },
+  {
+    "id": 265,
+    "html": "在局部变量与全局变量之间复制值。"
+  },
+  {
+    "id": 266,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a4e7398002dfd57870657a8df142259a1\">asBC_CpyVtoG4</a>"
+  },
+  {
+    "id": 267,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a4ed62e4b84509466aef25d638026b883\">asBC_CpyGtoV4</a>"
+  },
+  {
+    "id": 268,
+    "html": "将全局变量的地址压栈。"
+  },
+  {
+    "id": 269,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0adc83ae72a402eb4c8d8248ef2ef75d9c\">asBC_PGA</a>"
+  },
+  {
+    "id": 270,
+    "html": "用常量初始化全局变量的值。"
+  },
+  {
+    "id": 271,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a880a2be05a247612df28ea4569a7a99b\">asBC_SetG4</a>"
+  },
+  {
+    "id": 272,
+    "html": "<a class=\"anchor\" id=\"doc_adv_jit_1_10\"></a>\n初始化列表管理"
+  },
+  {
+    "id": 273,
+    "html": "为初始化列表缓冲区分配内存。"
+  },
+  {
+    "id": 274,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a60cb5c56bd8cd1dfd7bde88be588b19c\">asBC_AllocMem</a>"
+  },
+  {
+    "id": 275,
+    "html": "设置后续重复部分的元素数量。"
+  },
+  {
+    "id": 276,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a8c8a41c980d7b8f2054780da0153ae64\">asBC_SetListSize</a>"
+  },
+  {
+    "id": 277,
+    "html": "设置下一个元素的类型。"
+  },
+  {
+    "id": 278,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a7abb1d21f26401e75305a2b4cf7a4733\">asBC_SetListType</a>"
+  },
+  {
+    "id": 279,
+    "html": "将列表元素的地址压栈。"
+  },
+  {
+    "id": 280,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#ab3692c4e5d47fc93f8c9646d1783aef0a980fccdeeebe67503f9623722ed893a5\">asBC_PshListElmnt</a> "
+  }
+]

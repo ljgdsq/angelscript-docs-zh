@@ -1,0 +1,19 @@
+[
+  {"id":0,"html":"系统函数 "},
+  {"id":1,"html":"注意"},
+  {"id":2,"html":"只有应用程序<a class=\"el\" href=\"doc_samples_asrun.html\">注册了相应支持</a>，脚本才能使用系统函数。"},
+  {"id":3,"html":"<a class=\"anchor\" id=\"doc_script_stdlib_system_1\"></a>\n函数"},
+  {"id":4,"html":"<b>void print(const string &amp;in line)</b>"},
+  {"id":5,"html":"向标准输出打印一行文本。末尾不会自动添加换行符，因此调用方如有需要，必须在参数中包含换行符。"},
+  {"id":6,"html":"在支持虚拟终端处理的系统（如 Windows）上，此功能会自动启用，用于更改输出文本颜色、控制光标移动、启用线条绘制等。这些命令通过转义序列发送，以 <em>ESC</em> 字符开头；该字符的 ASCII 码为十进制 27，即十六进制 1B。<em>ESC</em> 之后是一串字节，终端在显示文本时会解析并执行相应命令。"},
+  {"id":7,"html":"下面是一个更改文本颜色的示例。"},
+  {"id":8,"html":"要了解这种方式支持哪些命令，请在互联网上搜索“控制台虚拟终端序列”（Console Virtual Terminal Sequences）。"},
+  {"id":9,"html":"<b>string getInput()</b>"},
+  {"id":10,"html":"从标准输入获取一行文本。"},
+  {"id":11,"html":"<b>array&lt;string&gt; @getCommandLineArgs()</b>"},
+  {"id":12,"html":"以数组形式获取命令行参数。"},
+  {"id":13,"html":"<b>int exec(const string &amp;in cmd)</b><br>\n <b>int exec(const string &amp;in cmd, string &amp;out output)</b>"},
+  {"id":14,"html":"执行系统命令。"},
+  {"id":15,"html":"出错时返回 -1 或引发异常。成功时返回系统命令的退出码。"},
+  {"id":16,"html":"第二个重载可将标准输出捕获到字符串中，供后续处理。 "}
+]

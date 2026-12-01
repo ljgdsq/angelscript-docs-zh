@@ -1,0 +1,54 @@
+[
+  {
+    "id": 0,
+    "html": "Serializer "
+  },
+  {
+    "id": 1,
+    "html": "<b>Path:</b> /sdk/add_on/serializer/"
+  },
+  {
+    "id": 2,
+    "html": "The <code>CSerializer</code> implements support for serializing the values of global variables in a module, for example in order to reload a slightly modified version of the script without reinitializing everything. It will resolve primitives and script classes automatically, including references and handles."
+  },
+  {
+    "id": 3,
+    "html": "For application registered types, the application needs to implement callback objects to show how these should be serialized. The exception is for pod types, as the serializer will simply keep a bitwise copy. Registered reference types without factories will not be serialized, i.e. the object will be kept as-is."
+  },
+  {
+    "id": 4,
+    "html": "The implementation currently has some limitations:"
+  },
+  {
+    "id": 5,
+    "html": "It can only serialize to memory, i.e. it is not possible to save the values to a file."
+  },
+  {
+    "id": 6,
+    "html": "If the variables changed type when restoring, the serializer cannot restore the value."
+  },
+  {
+    "id": 7,
+    "html": "The serializer will attempt to backup all objects, but in some cases an application may not want to backup the actual object, but only a reference to it, e.g. an internal application object referenced by the script. Currently there is no way of telling the serializer to do differently in this case."
+  },
+  {
+    "id": 8,
+    "html": "If the module holds references to objects from another module it will probably fail in restoring the values."
+  },
+  {
+    "id": 9,
+    "html": "<a class=\"anchor\" id=\"doc_addon_serializer_1\"></a>\nPublic C++ interface"
+  },
+  {
+    "id": 10,
+    "html": "<a class=\"anchor\" id=\"doc_addon_serializer_2\"></a>\nExample usage"
+  },
+  {
+    "id": 11,
+    "html": "This first example shows how to serialize a script module that uses application registered types."
+  },
+  {
+    "id": 12,
+    "html": "The following example shows how to serialize additional objects, not stored in the module itself."
+  }
+]

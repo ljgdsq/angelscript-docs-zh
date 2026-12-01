@@ -1,0 +1,3083 @@
+{
+  "pages": 154,
+  "segments": 3211,
+  "code_blocks_preserved": 314,
+  "issues": [],
+  "unchanged_segments_for_review": [
+    {
+      "page": "doc_addon_any.html",
+      "id": 6,
+      "text": "any() \n  any(? &in value) \n  any(int64 &in value) \n  any(double &in value)"
+    },
+    {
+      "page": "doc_addon_any.html",
+      "id": 9,
+      "text": "any &opAssign(const any &in other)"
+    },
+    {
+      "page": "doc_addon_any.html",
+      "id": 11,
+      "text": "void store(? &in value) \n  void store(int64 &in value) \n  void store(double &in value)"
+    },
+    {
+      "page": "doc_addon_any.html",
+      "id": 14,
+      "text": "bool retrieve(? &out value) const \n  bool retrieve(int64 &out value) const \n  bool retrieve(double &out value) const"
+    },
+    {
+      "page": "doc_addon_file.html",
+      "id": 8,
+      "text": "file"
+    },
+    {
+      "page": "doc_addon_filesystem.html",
+      "id": 7,
+      "text": "filesystem"
+    },
+    {
+      "page": "doc_addon_grid.html",
+      "id": 6,
+      "text": "grid() \n  grid(uint width, uint height) \n  grid(uint width, height, const T &in fillValue)"
+    },
+    {
+      "page": "doc_addon_grid.html",
+      "id": 8,
+      "text": "uint width() const \n  uint height() const"
+    },
+    {
+      "page": "doc_addon_grid.html",
+      "id": 10,
+      "text": "void resize(uint w, uint h)"
+    },
+    {
+      "page": "doc_addon_grid.html",
+      "id": 12,
+      "text": "T &opIndex(uint x, uint y) \n  const T &opIndex(uint x, uint y) const"
+    },
+    {
+      "page": "doc_addon_math.html",
+      "id": 7,
+      "text": "cos, sin, tan"
+    },
+    {
+      "page": "doc_addon_math.html",
+      "id": 9,
+      "text": "acos, asin, atan"
+    },
+    {
+      "page": "doc_addon_math.html",
+      "id": 11,
+      "text": "atan2"
+    },
+    {
+      "page": "doc_addon_math.html",
+      "id": 13,
+      "text": "cosh, sinh, tanh"
+    },
+    {
+      "page": "doc_addon_math.html",
+      "id": 15,
+      "text": "log, log10"
+    },
+    {
+      "page": "doc_addon_math.html",
+      "id": 17,
+      "text": "pow"
+    },
+    {
+      "page": "doc_addon_math.html",
+      "id": 19,
+      "text": "sqrt"
+    },
+    {
+      "page": "doc_addon_math.html",
+      "id": 21,
+      "text": "abs"
+    },
+    {
+      "page": "doc_addon_math.html",
+      "id": 23,
+      "text": "ceil, floor"
+    },
+    {
+      "page": "doc_addon_math.html",
+      "id": 25,
+      "text": "fraction"
+    },
+    {
+      "page": "doc_addon_math.html",
+      "id": 27,
+      "text": "closeTo"
+    },
+    {
+      "page": "doc_addon_math.html",
+      "id": 29,
+      "text": "fpFromIEEE, fpToIEEE"
+    },
+    {
+      "page": "doc_addon_math.html",
+      "id": 32,
+      "text": "complex"
+    },
+    {
+      "page": "doc_addon_math.html",
+      "id": 40,
+      "text": "abs"
+    },
+    {
+      "page": "doc_adv_custom_options.html",
+      "id": 8,
+      "text": "asEP_DISALLOW_EMPTY_LIST_ELEMENTS"
+    },
+    {
+      "page": "doc_adv_custom_options.html",
+      "id": 11,
+      "text": "asEP_DISALLOW_VALUE_ASSIGN_FOR_REF_TYPE"
+    },
+    {
+      "page": "doc_adv_custom_options.html",
+      "id": 13,
+      "text": "asEP_ALLOW_UNSAFE_REFERENCES"
+    },
+    {
+      "page": "doc_adv_custom_options.html",
+      "id": 16,
+      "text": "asEP_USE_CHARACTER_LITERALS ,  asEP_ALLOW_MULTILINE_STRINGS ,  asEP_SCRIPT_SCANNER ,  asEP_STRING_ENCODING"
+    },
+    {
+      "page": "doc_adv_custom_options.html",
+      "id": 18,
+      "text": "asEP_HEREDOC_TRIM_MODE"
+    },
+    {
+      "page": "doc_adv_custom_options.html",
+      "id": 20,
+      "text": "asEP_ALLOW_IMPLICIT_HANDLE_TYPES"
+    },
+    {
+      "page": "doc_adv_custom_options.html",
+      "id": 22,
+      "text": "asEP_REQUIRE_ENUM_SCOPE"
+    },
+    {
+      "page": "doc_adv_custom_options.html",
+      "id": 24,
+      "text": "asEP_PROPERTY_ACCESSOR_MODE"
+    },
+    {
+      "page": "doc_adv_custom_options.html",
+      "id": 30,
+      "text": "asEP_DISALLOW_GLOBAL_VARS"
+    },
+    {
+      "page": "doc_adv_custom_options.html",
+      "id": 32,
+      "text": "asEP_ALWAYS_IMPL_DEFAULT_CONSTRUCT"
+    },
+    {
+      "page": "doc_adv_custom_options.html",
+      "id": 34,
+      "text": "asEP_ALWAYS_IMPL_DEFAULT_COPY_CONSTRUCT"
+    },
+    {
+      "page": "doc_adv_custom_options.html",
+      "id": 37,
+      "text": "asEP_ALWAYS_IMPL_DEFAULT_COPY"
+    },
+    {
+      "page": "doc_adv_custom_options.html",
+      "id": 40,
+      "text": "asEP_ALTER_SYNTAX_NAMED_ARGS"
+    },
+    {
+      "page": "doc_adv_custom_options.html",
+      "id": 43,
+      "text": "asEP_DISABLE_INTEGER_DIVISION"
+    },
+    {
+      "page": "doc_adv_custom_options.html",
+      "id": 45,
+      "text": "asEP_PRIVATE_PROP_AS_PROTECTED"
+    },
+    {
+      "page": "doc_adv_custom_options.html",
+      "id": 48,
+      "text": "asEP_ALLOW_UNICODE_IDENTIFIERS"
+    },
+    {
+      "page": "doc_adv_custom_options.html",
+      "id": 50,
+      "text": "asEP_IGNORE_DUPLICATE_SHARED_INTF"
+    },
+    {
+      "page": "doc_adv_custom_options.html",
+      "id": 52,
+      "text": "asEP_BOOL_CONVERSION_MODE"
+    },
+    {
+      "page": "doc_adv_custom_options.html",
+      "id": 54,
+      "text": "asEP_FOREACH_SUPPORT"
+    },
+    {
+      "page": "doc_adv_custom_options.html",
+      "id": 56,
+      "text": "asEP_MEMBER_INIT_MODE"
+    },
+    {
+      "page": "doc_adv_custom_options.html",
+      "id": 60,
+      "text": "asEP_MAX_NESTED_CALLS"
+    },
+    {
+      "page": "doc_adv_custom_options.html",
+      "id": 63,
+      "text": "asEP_OPTIMIZE_BYTECODE"
+    },
+    {
+      "page": "doc_adv_custom_options.html",
+      "id": 65,
+      "text": "asEP_COPY_SCRIPT_SECTIONS"
+    },
+    {
+      "page": "doc_adv_custom_options.html",
+      "id": 67,
+      "text": "asEP_MAX_STACK_SIZE ,  asEP_INIT_STACK_SIZE ,  asEP_MAX_CALL_STACK_SIZE ,  asEP_INIT_CALL_STACK_SIZE"
+    },
+    {
+      "page": "doc_adv_custom_options.html",
+      "id": 72,
+      "text": "asEP_BUILD_WITHOUT_LINE_CUES"
+    },
+    {
+      "page": "doc_adv_custom_options.html",
+      "id": 74,
+      "text": "asEP_INIT_GLOBAL_VARS_AFTER_BUILD"
+    },
+    {
+      "page": "doc_adv_custom_options.html",
+      "id": 78,
+      "text": "asEP_INCLUDE_JIT_INSTRUCTIONS"
+    },
+    {
+      "page": "doc_adv_custom_options.html",
+      "id": 82,
+      "text": "asEP_EXPAND_DEF_ARRAY_TO_TMPL"
+    },
+    {
+      "page": "doc_adv_custom_options.html",
+      "id": 84,
+      "text": "asEP_AUTO_GARBAGE_COLLECT"
+    },
+    {
+      "page": "doc_adv_custom_options.html",
+      "id": 88,
+      "text": "asEP_DISABLE_SCRIPT_CLASS_GC"
+    },
+    {
+      "page": "doc_adv_custom_options.html",
+      "id": 92,
+      "text": "asEP_COMPILER_WARNINGS"
+    },
+    {
+      "page": "doc_adv_custom_options.html",
+      "id": 94,
+      "text": "asEP_GENERIC_CALL_MODE"
+    },
+    {
+      "page": "doc_adv_custom_options.html",
+      "id": 97,
+      "text": "asEP_NO_DEBUG_OUTPUT"
+    },
+    {
+      "page": "doc_adv_jit.html",
+      "id": 20,
+      "text": "asBC_DWORDARG"
+    },
+    {
+      "page": "doc_adv_jit.html",
+      "id": 21,
+      "text": "asBC_INTARG"
+    },
+    {
+      "page": "doc_adv_jit.html",
+      "id": 22,
+      "text": "asBC_QWORDARG"
+    },
+    {
+      "page": "doc_adv_jit.html",
+      "id": 23,
+      "text": "asBC_FLOATARG"
+    },
+    {
+      "page": "doc_adv_jit.html",
+      "id": 24,
+      "text": "asBC_PTRARG"
+    },
+    {
+      "page": "doc_adv_jit.html",
+      "id": 25,
+      "text": "asBC_WORDARG0"
+    },
+    {
+      "page": "doc_adv_jit.html",
+      "id": 26,
+      "text": "asBC_WORDARG1"
+    },
+    {
+      "page": "doc_adv_jit.html",
+      "id": 27,
+      "text": "asBC_SWORDARG0"
+    },
+    {
+      "page": "doc_adv_jit.html",
+      "id": 28,
+      "text": "asBC_SWORDARG1"
+    },
+    {
+      "page": "doc_adv_jit.html",
+      "id": 29,
+      "text": "asBC_SWORDARG2"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 14,
+      "text": "asBC_COPY"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 16,
+      "text": "asBC_STR"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 18,
+      "text": "asBC_ALLOC"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 20,
+      "text": "asBC_FREE"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 22,
+      "text": "asBC_LOADOBJ"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 24,
+      "text": "asBC_STOREOBJ"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 26,
+      "text": "asBC_REFCPY"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 28,
+      "text": "asBC_RefCpyV"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 30,
+      "text": "asBC_OBJTYPE"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 32,
+      "text": "asBC_TYPEID"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 34,
+      "text": "asBC_Cast"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 36,
+      "text": "asBC_FuncPtr"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 38,
+      "text": "asBC_LoadThisR"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 39,
+      "text": "asBC_LoadRObjR"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 41,
+      "text": "asBC_LoadVObjR"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 44,
+      "text": "asBC_NEGi"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 45,
+      "text": "asBC_NEGf"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 46,
+      "text": "asBC_NEGd"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 47,
+      "text": "asBC_NEGi64"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 49,
+      "text": "asBC_ADDi"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 50,
+      "text": "asBC_SUBi"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 51,
+      "text": "asBC_MULi"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 52,
+      "text": "asBC_DIVi"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 53,
+      "text": "asBC_MODi"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 54,
+      "text": "asBC_POWi"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 55,
+      "text": "asBC_POWu"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 56,
+      "text": "asBC_ADDf"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 57,
+      "text": "asBC_SUBf"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 58,
+      "text": "asBC_MULf"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 59,
+      "text": "asBC_DIVf"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 60,
+      "text": "asBC_MODf"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 61,
+      "text": "asBC_POWf"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 62,
+      "text": "asBC_ADDd"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 63,
+      "text": "asBC_SUBd"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 64,
+      "text": "asBC_MULd"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 65,
+      "text": "asBC_DIVd"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 66,
+      "text": "asBC_MODd"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 67,
+      "text": "asBC_POWd"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 68,
+      "text": "asBC_POWdi"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 69,
+      "text": "asBC_ADDi64"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 70,
+      "text": "asBC_SUBi64"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 71,
+      "text": "asBC_MULi64"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 72,
+      "text": "asBC_DIVi64"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 73,
+      "text": "asBC_MODi64"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 74,
+      "text": "asBC_POWi64"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 75,
+      "text": "asBC_POWu64"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 77,
+      "text": "asBC_ADDIi"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 78,
+      "text": "asBC_SUBIi"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 79,
+      "text": "asBC_MULIi"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 80,
+      "text": "asBC_ADDIf"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 81,
+      "text": "asBC_SUBIf"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 82,
+      "text": "asBC_MULIf"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 85,
+      "text": "asBC_NOT"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 87,
+      "text": "asBC_BNOT"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 88,
+      "text": "asBC_BNOT64"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 90,
+      "text": "asBC_BAND"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 91,
+      "text": "asBC_BOR"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 92,
+      "text": "asBC_BXOR"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 93,
+      "text": "asBC_BAND64"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 94,
+      "text": "asBC_BOR64"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 95,
+      "text": "asBC_BXOR64"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 96,
+      "text": "asBC_BSLL"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 97,
+      "text": "asBC_BSRL"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 98,
+      "text": "asBC_BSRA"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 99,
+      "text": "asBC_BSLL64"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 100,
+      "text": "asBC_BSRL64"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 101,
+      "text": "asBC_BSRA64"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 104,
+      "text": "asBC_CMPi"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 105,
+      "text": "asBC_CMPu"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 106,
+      "text": "asBC_CMPf"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 107,
+      "text": "asBC_CMPd"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 108,
+      "text": "asBC_CMPi64"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 109,
+      "text": "asBC_CMPu64"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 110,
+      "text": "asBC_CmpPtr"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 112,
+      "text": "asBC_CMPIi"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 113,
+      "text": "asBC_CMPIu"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 114,
+      "text": "asBC_CMPIf"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 116,
+      "text": "asBC_TZ"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 117,
+      "text": "asBC_TNZ"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 118,
+      "text": "asBC_TS"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 119,
+      "text": "asBC_TNS"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 120,
+      "text": "asBC_TP"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 121,
+      "text": "asBC_TNP"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 124,
+      "text": "asBC_iTOb"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 125,
+      "text": "asBC_iTOw"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 126,
+      "text": "asBC_sbTOi"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 127,
+      "text": "asBC_swTOi"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 128,
+      "text": "asBC_ubTOi"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 129,
+      "text": "asBC_uwTOi"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 130,
+      "text": "asBC_iTOf"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 131,
+      "text": "asBC_fTOi"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 132,
+      "text": "asBC_uTOf"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 133,
+      "text": "asBC_fTOu"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 134,
+      "text": "asBC_dTOi64"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 135,
+      "text": "asBC_dTOu64"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 136,
+      "text": "asBC_i64TOd"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 137,
+      "text": "asBC_u64TOd"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 139,
+      "text": "asBC_dTOi"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 140,
+      "text": "asBC_dTOu"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 141,
+      "text": "asBC_dTOf"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 142,
+      "text": "asBC_iTOd"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 143,
+      "text": "asBC_uTOd"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 144,
+      "text": "asBC_fTOd"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 145,
+      "text": "asBC_i64TOi"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 146,
+      "text": "asBC_i64TOf"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 147,
+      "text": "asBC_u64TOf"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 148,
+      "text": "asBC_uTOi64"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 149,
+      "text": "asBC_iTOi64"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 150,
+      "text": "asBC_fTOi64"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 151,
+      "text": "asBC_fTOu64"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 154,
+      "text": "asBC_INCi8"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 155,
+      "text": "asBC_DECi8"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 156,
+      "text": "asBC_INCi16"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 157,
+      "text": "asBC_DECi16"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 158,
+      "text": "asBC_INCi"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 159,
+      "text": "asBC_DECi"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 160,
+      "text": "asBC_INCi64"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 161,
+      "text": "asBC_DECi64"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 162,
+      "text": "asBC_INCf"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 163,
+      "text": "asBC_DECf"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 164,
+      "text": "asBC_INCd"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 165,
+      "text": "asBC_DECd"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 167,
+      "text": "asBC_IncVi"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 168,
+      "text": "asBC_DecVi"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 171,
+      "text": "asBC_CALL"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 172,
+      "text": "asBC_CALLINTF"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 173,
+      "text": "asBC_CALLBND"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 174,
+      "text": "asBC_CallPtr"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 176,
+      "text": "asBC_RET"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 178,
+      "text": "asBC_JMP"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 180,
+      "text": "asBC_JZ"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 181,
+      "text": "asBC_JNZ"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 182,
+      "text": "asBC_JS"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 183,
+      "text": "asBC_JNS"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 184,
+      "text": "asBC_JP"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 185,
+      "text": "asBC_JNP"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 186,
+      "text": "asBC_JMPP"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 187,
+      "text": "asBC_JLowZ"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 188,
+      "text": "asBC_JLowNZ"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 190,
+      "text": "asBC_CALLSYS"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 191,
+      "text": "asBC_Thiscall1"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 193,
+      "text": "asBC_SUSPEND"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 195,
+      "text": "asBC_JitEntry"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 198,
+      "text": "asBC_PshC4"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 199,
+      "text": "asBC_PshC8"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 200,
+      "text": "asBC_PshNull"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 202,
+      "text": "asBC_PSF"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 204,
+      "text": "asBC_SwapPtr"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 206,
+      "text": "asBC_RDSPtr"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 208,
+      "text": "asBC_ADDSi"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 210,
+      "text": "asBC_PshV4"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 211,
+      "text": "asBC_PshV8"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 212,
+      "text": "asBC_PshVPtr"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 214,
+      "text": "asBC_SetV1"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 215,
+      "text": "asBC_SetV2"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 216,
+      "text": "asBC_SetV4"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 217,
+      "text": "asBC_SetV8"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 218,
+      "text": "asBC_ClrVPtr"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 220,
+      "text": "asBC_CpyVtoV4"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 221,
+      "text": "asBC_CpyVtoV8"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 223,
+      "text": "asBC_CHKREF"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 224,
+      "text": "asBC_ChkRefS"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 225,
+      "text": "asBC_ChkNullV"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 226,
+      "text": "asBC_ChkNullS"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 228,
+      "text": "asBC_VAR"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 230,
+      "text": "asBC_GETREF"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 231,
+      "text": "asBC_GETOBJ"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 232,
+      "text": "asBC_GETOBJREF"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 234,
+      "text": "asBC_PopPtr"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 236,
+      "text": "asBC_PopRPtr"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 237,
+      "text": "asBC_PshRPtr"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 239,
+      "text": "asBC_CpyVtoR4"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 240,
+      "text": "asBC_CpyVtoR8"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 241,
+      "text": "asBC_CpyRtoV4"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 242,
+      "text": "asBC_CpyRtoV8"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 244,
+      "text": "asBC_WRTV1"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 245,
+      "text": "asBC_WRTV2"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 246,
+      "text": "asBC_WRTV4"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 247,
+      "text": "asBC_WRTV8"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 249,
+      "text": "asBC_RDR1"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 250,
+      "text": "asBC_RDR2"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 251,
+      "text": "asBC_RDR4"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 252,
+      "text": "asBC_RDR8"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 254,
+      "text": "asBC_LDV"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 256,
+      "text": "asBC_ClrHi"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 259,
+      "text": "asBC_PshG4"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 260,
+      "text": "asBC_PshGPtr"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 262,
+      "text": "asBC_LDG"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 264,
+      "text": "asBC_LdGRdR4"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 266,
+      "text": "asBC_CpyVtoG4"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 267,
+      "text": "asBC_CpyGtoV4"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 269,
+      "text": "asBC_PGA"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 271,
+      "text": "asBC_SetG4"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 274,
+      "text": "asBC_AllocMem"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 276,
+      "text": "asBC_SetListSize"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 278,
+      "text": "asBC_SetListType"
+    },
+    {
+      "page": "doc_adv_jit_1.html",
+      "id": 280,
+      "text": "asBC_PshListElmnt"
+    },
+    {
+      "page": "doc_adv_var_type.html",
+      "id": 9,
+      "text": "void opCast(?&out)"
+    },
+    {
+      "page": "doc_adv_var_type.html",
+      "id": 10,
+      "text": "void opConv(?&out)"
+    },
+    {
+      "page": "doc_as_vs_cpp_types.html",
+      "id": 3,
+      "text": "AngelScript"
+    },
+    {
+      "page": "doc_as_vs_cpp_types.html",
+      "id": 6,
+      "text": "void"
+    },
+    {
+      "page": "doc_as_vs_cpp_types.html",
+      "id": 7,
+      "text": "void"
+    },
+    {
+      "page": "doc_as_vs_cpp_types.html",
+      "id": 9,
+      "text": "int8"
+    },
+    {
+      "page": "doc_as_vs_cpp_types.html",
+      "id": 10,
+      "text": "signed char"
+    },
+    {
+      "page": "doc_as_vs_cpp_types.html",
+      "id": 12,
+      "text": "int16"
+    },
+    {
+      "page": "doc_as_vs_cpp_types.html",
+      "id": 13,
+      "text": "signed short"
+    },
+    {
+      "page": "doc_as_vs_cpp_types.html",
+      "id": 15,
+      "text": "int"
+    },
+    {
+      "page": "doc_as_vs_cpp_types.html",
+      "id": 16,
+      "text": "signed int (*)"
+    },
+    {
+      "page": "doc_as_vs_cpp_types.html",
+      "id": 18,
+      "text": "int64"
+    },
+    {
+      "page": "doc_as_vs_cpp_types.html",
+      "id": 19,
+      "text": "signed int64_t"
+    },
+    {
+      "page": "doc_as_vs_cpp_types.html",
+      "id": 21,
+      "text": "uint8"
+    },
+    {
+      "page": "doc_as_vs_cpp_types.html",
+      "id": 22,
+      "text": "unsigned char"
+    },
+    {
+      "page": "doc_as_vs_cpp_types.html",
+      "id": 24,
+      "text": "uint16"
+    },
+    {
+      "page": "doc_as_vs_cpp_types.html",
+      "id": 25,
+      "text": "unsigned short"
+    },
+    {
+      "page": "doc_as_vs_cpp_types.html",
+      "id": 27,
+      "text": "uint"
+    },
+    {
+      "page": "doc_as_vs_cpp_types.html",
+      "id": 28,
+      "text": "unsigned int (*)"
+    },
+    {
+      "page": "doc_as_vs_cpp_types.html",
+      "id": 30,
+      "text": "uint64"
+    },
+    {
+      "page": "doc_as_vs_cpp_types.html",
+      "id": 31,
+      "text": "unsigned uint64_t"
+    },
+    {
+      "page": "doc_as_vs_cpp_types.html",
+      "id": 33,
+      "text": "float"
+    },
+    {
+      "page": "doc_as_vs_cpp_types.html",
+      "id": 34,
+      "text": "float"
+    },
+    {
+      "page": "doc_as_vs_cpp_types.html",
+      "id": 36,
+      "text": "double"
+    },
+    {
+      "page": "doc_as_vs_cpp_types.html",
+      "id": 37,
+      "text": "double"
+    },
+    {
+      "page": "doc_as_vs_cpp_types.html",
+      "id": 39,
+      "text": "bool"
+    },
+    {
+      "page": "doc_as_vs_cpp_types.html",
+      "id": 40,
+      "text": "bool"
+    },
+    {
+      "page": "doc_as_vs_cpp_types.html",
+      "id": 58,
+      "text": "obj @m_obj;"
+    },
+    {
+      "page": "doc_as_vs_cpp_types.html",
+      "id": 59,
+      "text": "obj *m_obj = nullptr;"
+    },
+    {
+      "page": "doc_as_vs_cpp_types.html",
+      "id": 61,
+      "text": "obj @m_obj = aReference;"
+    },
+    {
+      "page": "doc_as_vs_cpp_types.html",
+      "id": 62,
+      "text": "obj *m_obj = aReference;"
+    },
+    {
+      "page": "doc_as_vs_cpp_types.html",
+      "id": 63,
+      "text": "obj &m_obj = *aReference;"
+    },
+    {
+      "page": "doc_as_vs_cpp_types.html",
+      "id": 64,
+      "text": "m_obj = aValue;"
+    },
+    {
+      "page": "doc_as_vs_cpp_types.html",
+      "id": 65,
+      "text": "*m_obj = aValue;"
+    },
+    {
+      "page": "doc_as_vs_cpp_types.html",
+      "id": 66,
+      "text": "m_obj = aValue;"
+    },
+    {
+      "page": "doc_as_vs_cpp_types.html",
+      "id": 67,
+      "text": "@m_obj = aReference;"
+    },
+    {
+      "page": "doc_as_vs_cpp_types.html",
+      "id": 68,
+      "text": "m_obj = aReference;"
+    },
+    {
+      "page": "doc_as_vs_cpp_types.html",
+      "id": 70,
+      "text": "m_obj.callMe();"
+    },
+    {
+      "page": "doc_as_vs_cpp_types.html",
+      "id": 71,
+      "text": "m_obj->callMe();"
+    },
+    {
+      "page": "doc_as_vs_cpp_types.html",
+      "id": 72,
+      "text": "m_obj.callMe()"
+    },
+    {
+      "page": "doc_as_vs_cpp_types.html",
+      "id": 89,
+      "text": "const &in"
+    },
+    {
+      "page": "doc_as_vs_cpp_types.html",
+      "id": 91,
+      "text": "&out"
+    },
+    {
+      "page": "doc_as_vs_cpp_types.html",
+      "id": 93,
+      "text": "const &out"
+    },
+    {
+      "page": "doc_as_vs_cpp_types.html",
+      "id": 95,
+      "text": "&inout"
+    },
+    {
+      "page": "doc_as_vs_cpp_types.html",
+      "id": 97,
+      "text": "const &inout"
+    },
+    {
+      "page": "doc_callconv.html",
+      "id": 8,
+      "text": "argN"
+    },
+    {
+      "page": "doc_callconv.html",
+      "id": 10,
+      "text": "arg2"
+    },
+    {
+      "page": "doc_callconv.html",
+      "id": 11,
+      "text": "arg1"
+    },
+    {
+      "page": "doc_callconv.html",
+      "id": 12,
+      "text": "var cnt = N"
+    },
+    {
+      "page": "doc_compile_lib.html",
+      "id": 28,
+      "text": "Microsoft Visual C++"
+    },
+    {
+      "page": "doc_compile_lib.html",
+      "id": 36,
+      "text": "Marmalade"
+    },
+    {
+      "page": "doc_cpp_exceptions.html",
+      "id": 8,
+      "text": "longjmp"
+    },
+    {
+      "page": "doc_datatypes_arrays.html",
+      "id": 0,
+      "text": "array"
+    },
+    {
+      "page": "doc_datatypes_arrays.html",
+      "id": 24,
+      "text": "uint length() const"
+    },
+    {
+      "page": "doc_datatypes_arrays.html",
+      "id": 26,
+      "text": "void resize(uint)"
+    },
+    {
+      "page": "doc_datatypes_arrays.html",
+      "id": 28,
+      "text": "void reverse()"
+    },
+    {
+      "page": "doc_datatypes_arrays.html",
+      "id": 30,
+      "text": "void insertAt(uint index, const T& in value) \n  void insertAt(uint index, const array<T>& arr)"
+    },
+    {
+      "page": "doc_datatypes_arrays.html",
+      "id": 32,
+      "text": "void insertLast(const T& in)"
+    },
+    {
+      "page": "doc_datatypes_arrays.html",
+      "id": 34,
+      "text": "void removeAt(uint index)"
+    },
+    {
+      "page": "doc_datatypes_arrays.html",
+      "id": 36,
+      "text": "void removeLast()"
+    },
+    {
+      "page": "doc_datatypes_arrays.html",
+      "id": 38,
+      "text": "void removeRange(uint start, uint count)"
+    },
+    {
+      "page": "doc_datatypes_arrays.html",
+      "id": 40,
+      "text": "void sortAsc() \n  void sortAsc(uint startAt, uint count)"
+    },
+    {
+      "page": "doc_datatypes_arrays.html",
+      "id": 43,
+      "text": "void sortDesc() \n  void sortDesc(uint startAt, uint count)"
+    },
+    {
+      "page": "doc_datatypes_arrays.html",
+      "id": 45,
+      "text": "void sort(const less &in compareFunc, uint startAt = 0, uint count = uint(-1))"
+    },
+    {
+      "page": "doc_datatypes_arrays.html",
+      "id": 50,
+      "text": "int find(const T& in) \n  int find(uint startAt, const T& in)"
+    },
+    {
+      "page": "doc_datatypes_arrays.html",
+      "id": 54,
+      "text": "int findByRef(const T& in) \n  int findByRef(uint startAt, const T& in)"
+    },
+    {
+      "page": "doc_datatypes_dictionary.html",
+      "id": 0,
+      "text": "dictionary"
+    },
+    {
+      "page": "doc_datatypes_dictionary.html",
+      "id": 16,
+      "text": "void set(const string &in key, ? &in value) \n  void set(const string &in key, int64 &in value) \n  void set(const string &in key, double &in value)"
+    },
+    {
+      "page": "doc_datatypes_dictionary.html",
+      "id": 18,
+      "text": "bool get(const string &in key, ? &out value) const \n  bool get(const string &in key, int64 &out value) const \n  bool get(const string &in key, double &out value) const"
+    },
+    {
+      "page": "doc_datatypes_dictionary.html",
+      "id": 20,
+      "text": "array<string> @getKeys() const"
+    },
+    {
+      "page": "doc_datatypes_dictionary.html",
+      "id": 22,
+      "text": "bool exists(const string &in key) const"
+    },
+    {
+      "page": "doc_datatypes_dictionary.html",
+      "id": 24,
+      "text": "bool delete(const string &in key)"
+    },
+    {
+      "page": "doc_datatypes_dictionary.html",
+      "id": 26,
+      "text": "void deleteAll()"
+    },
+    {
+      "page": "doc_datatypes_dictionary.html",
+      "id": 28,
+      "text": "bool isEmpty() const"
+    },
+    {
+      "page": "doc_datatypes_dictionary.html",
+      "id": 30,
+      "text": "uint getSize() const"
+    },
+    {
+      "page": "doc_datatypes_primitives.html",
+      "id": 1,
+      "text": "void"
+    },
+    {
+      "page": "doc_datatypes_primitives.html",
+      "id": 3,
+      "text": "bool"
+    },
+    {
+      "page": "doc_datatypes_primitives.html",
+      "id": 9,
+      "text": "int8"
+    },
+    {
+      "page": "doc_datatypes_primitives.html",
+      "id": 12,
+      "text": "int16"
+    },
+    {
+      "page": "doc_datatypes_primitives.html",
+      "id": 15,
+      "text": "int"
+    },
+    {
+      "page": "doc_datatypes_primitives.html",
+      "id": 18,
+      "text": "int64"
+    },
+    {
+      "page": "doc_datatypes_primitives.html",
+      "id": 21,
+      "text": "uint8"
+    },
+    {
+      "page": "doc_datatypes_primitives.html",
+      "id": 24,
+      "text": "uint16"
+    },
+    {
+      "page": "doc_datatypes_primitives.html",
+      "id": 27,
+      "text": "uint"
+    },
+    {
+      "page": "doc_datatypes_primitives.html",
+      "id": 30,
+      "text": "uint64"
+    },
+    {
+      "page": "doc_datatypes_primitives.html",
+      "id": 40,
+      "text": "float"
+    },
+    {
+      "page": "doc_datatypes_primitives.html",
+      "id": 44,
+      "text": "double"
+    },
+    {
+      "page": "doc_datatypes_ref.html",
+      "id": 0,
+      "text": "ref"
+    },
+    {
+      "page": "doc_datatypes_strings.html",
+      "id": 30,
+      "text": "\\xFFFF"
+    },
+    {
+      "page": "doc_datatypes_strings.html",
+      "id": 31,
+      "text": "0xFFFF"
+    },
+    {
+      "page": "doc_datatypes_strings.html",
+      "id": 33,
+      "text": "\\uFFFF"
+    },
+    {
+      "page": "doc_datatypes_strings.html",
+      "id": 34,
+      "text": "0xFFFF"
+    },
+    {
+      "page": "doc_datatypes_strings.html",
+      "id": 36,
+      "text": "\\UFFFFFFFF"
+    },
+    {
+      "page": "doc_datatypes_strings.html",
+      "id": 37,
+      "text": "0xFFFFFFFF"
+    },
+    {
+      "page": "doc_datatypes_strings.html",
+      "id": 43,
+      "text": "string"
+    },
+    {
+      "page": "doc_datatypes_weakref.html",
+      "id": 0,
+      "text": "weakref"
+    },
+    {
+      "page": "doc_datatypes_weakref.html",
+      "id": 6,
+      "text": "weakref<T> () \n  weakref<T> (T@) explicit \n  const_weakref<T> () \n  const_weakref<T> (const T@) explicit"
+    },
+    {
+      "page": "doc_datatypes_weakref.html",
+      "id": 17,
+      "text": "T@ get() const"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 34,
+      "text": "NUM"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 35,
+      "text": "NUM"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 38,
+      "text": "NUM"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 39,
+      "text": "NUM"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 42,
+      "text": "NUM"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 43,
+      "text": "NUM"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 44,
+      "text": "NUM"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 47,
+      "text": "NUM"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 48,
+      "text": "NUM"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 49,
+      "text": "NUM"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 52,
+      "text": "NUM"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 53,
+      "text": "NUM"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 54,
+      "text": "NUM"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 57,
+      "text": "NUM"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 58,
+      "text": "NUM"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 59,
+      "text": "NUM"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 62,
+      "text": "NUM"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 63,
+      "text": "NUM"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 64,
+      "text": "NUM"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 67,
+      "text": "NUM"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 68,
+      "text": "NUM"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 69,
+      "text": "NUM"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 79,
+      "text": "NUM"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 80,
+      "text": "NUM"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 83,
+      "text": "NUM"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 84,
+      "text": "NUM"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 85,
+      "text": "NUM"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 88,
+      "text": "NUM"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 89,
+      "text": "NUM"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 90,
+      "text": "NUM"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 93,
+      "text": "NUM"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 94,
+      "text": "NUM"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 95,
+      "text": "NUM"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 98,
+      "text": "NUM"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 99,
+      "text": "NUM"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 100,
+      "text": "NUM"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 103,
+      "text": "NUM"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 104,
+      "text": "NUM"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 105,
+      "text": "NUM"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 108,
+      "text": "NUM"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 109,
+      "text": "NUM"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 110,
+      "text": "NUM"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 122,
+      "text": "not"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 124,
+      "text": "bool"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 125,
+      "text": "bool"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 126,
+      "text": "and"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 128,
+      "text": "bool"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 129,
+      "text": "bool"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 130,
+      "text": "bool"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 133,
+      "text": "bool"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 134,
+      "text": "bool"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 135,
+      "text": "bool"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 136,
+      "text": "xor"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 138,
+      "text": "bool"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 139,
+      "text": "bool"
+    },
+    {
+      "page": "doc_expressions.html",
+      "id": 140,
+      "text": "bool"
+    },
+    {
+      "page": "doc_memory.html",
+      "id": 31,
+      "text": "asSetGlobalMemoryFunctions"
+    },
+    {
+      "page": "doc_operator_precedence.html",
+      "id": 15,
+      "text": "not !"
+    },
+    {
+      "page": "doc_operator_precedence.html",
+      "id": 41,
+      "text": "== != is !is xor ^^"
+    },
+    {
+      "page": "doc_operator_precedence.html",
+      "id": 43,
+      "text": "and &&"
+    },
+    {
+      "page": "doc_register_val_type.html",
+      "id": 21,
+      "text": "asOBJ_APP_CLASS"
+    },
+    {
+      "page": "doc_register_val_type.html",
+      "id": 23,
+      "text": "asOBJ_APP_CLASS_CONSTRUCTOR"
+    },
+    {
+      "page": "doc_register_val_type.html",
+      "id": 25,
+      "text": "asOBJ_APP_CLASS_DESTRUCTOR"
+    },
+    {
+      "page": "doc_register_val_type.html",
+      "id": 27,
+      "text": "asOBJ_APP_CLASS_ASSIGNMENT"
+    },
+    {
+      "page": "doc_register_val_type.html",
+      "id": 29,
+      "text": "asOBJ_APP_CLASS_COPY_CONSTRUCTOR"
+    },
+    {
+      "page": "doc_register_val_type.html",
+      "id": 31,
+      "text": "asOBJ_APP_PRIMITIVE"
+    },
+    {
+      "page": "doc_register_val_type.html",
+      "id": 33,
+      "text": "asOBJ_APP_FLOAT"
+    },
+    {
+      "page": "doc_register_val_type.html",
+      "id": 35,
+      "text": "asOBJ_APP_ARRAY"
+    },
+    {
+      "page": "doc_register_val_type.html",
+      "id": 43,
+      "text": "asOBJ_APP_CLASS_MORE_CONSTRUCTORS"
+    },
+    {
+      "page": "doc_register_val_type.html",
+      "id": 45,
+      "text": "asOBJ_APP_CLASS_ALLINTS"
+    },
+    {
+      "page": "doc_register_val_type.html",
+      "id": 47,
+      "text": "asOBJ_APP_CLASS_ALLFLOATS"
+    },
+    {
+      "page": "doc_register_val_type.html",
+      "id": 49,
+      "text": "asOBJ_APP_CLASS_ALIGN8"
+    },
+    {
+      "page": "doc_register_val_type.html",
+      "id": 51,
+      "text": "asOBJ_APP_CLASS_UNION"
+    },
+    {
+      "page": "doc_reserved_keywords.html",
+      "id": 2,
+      "text": "and \n\nauto \n\nbool \n\nbreak \n\ncase \n\ncast \n\ncatch \n\nclass \n\nconst \n\ncontinue \n\ndefault"
+    },
+    {
+      "page": "doc_reserved_keywords.html",
+      "id": 3,
+      "text": "do \n\ndouble \n\nelse \n\nenum \n\nfalse \n\nfloat \n\nfor \n\nforeach \n\nfuncdef \n\nif \n\nimport"
+    },
+    {
+      "page": "doc_reserved_keywords.html",
+      "id": 4,
+      "text": "in \n\ninout \n\nint \n\ninterface \n\nint8 \n\nint16 \n\nint32 \n\nint64 \n\nis \n\nmixin \n\nnamespace"
+    },
+    {
+      "page": "doc_reserved_keywords.html",
+      "id": 5,
+      "text": "not \n\nnull \n\nor \n\nout \n\nprivate \n\nprotected \n\nreturn \n\nswitch \n\ntrue \n\ntry"
+    },
+    {
+      "page": "doc_reserved_keywords.html",
+      "id": 6,
+      "text": "typedef \n\nuint \n\nuint8 \n\nuint16 \n\nuint32 \n\nuint64 \n\nusing \n\nvoid \n\nwhile \n\nxor"
+    },
+    {
+      "page": "doc_reserved_keywords.html",
+      "id": 8,
+      "text": "abstract \n\ndelete \n\nexplicit"
+    },
+    {
+      "page": "doc_reserved_keywords.html",
+      "id": 9,
+      "text": "external \n\nfinal \n\nfrom"
+    },
+    {
+      "page": "doc_reserved_keywords.html",
+      "id": 10,
+      "text": "function \n\nget \n\noverride"
+    },
+    {
+      "page": "doc_reserved_keywords.html",
+      "id": 11,
+      "text": "property \n\nset \n\nshared"
+    },
+    {
+      "page": "doc_reserved_keywords.html",
+      "id": 12,
+      "text": "super \n\nthis"
+    },
+    {
+      "page": "doc_samples_asbuild.html",
+      "id": 6,
+      "text": "asIScriptEngine::SetMessageCallback"
+    },
+    {
+      "page": "doc_samples_asbuild.html",
+      "id": 7,
+      "text": "asEP_INIT_GLOBAL_VARS_AFTER_BUILD"
+    },
+    {
+      "page": "doc_samples_asbuild.html",
+      "id": 8,
+      "text": "asIScriptEngine::ParseToken"
+    },
+    {
+      "page": "doc_samples_asbuild.html",
+      "id": 9,
+      "text": "asIScriptModule::SaveByteCode"
+    },
+    {
+      "page": "doc_samples_asbuild.html",
+      "id": 10,
+      "text": "asIBinaryStream"
+    },
+    {
+      "page": "doc_samples_asrun.html",
+      "id": 16,
+      "text": "asIScriptEngine::SetContextCallbacks"
+    },
+    {
+      "page": "doc_samples_concurrent.html",
+      "id": 5,
+      "text": "sleep()"
+    },
+    {
+      "page": "doc_samples_console.html",
+      "id": 4,
+      "text": "ExecuteString"
+    },
+    {
+      "page": "doc_samples_console.html",
+      "id": 5,
+      "text": "CompileFunction ,  CompileGlobalVar ,  RemoveFunction ,  RemoveGlobalVar"
+    },
+    {
+      "page": "doc_samples_game.html",
+      "id": 3,
+      "text": "asIScriptModule"
+    },
+    {
+      "page": "doc_samples_game.html",
+      "id": 4,
+      "text": "asITypeInfo::SetUserData"
+    },
+    {
+      "page": "doc_samples_tutorial.html",
+      "id": 3,
+      "text": "asIScriptEngine::SetMessageCallback"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 5,
+      "text": "opfunc"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 7,
+      "text": "opNeg"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 9,
+      "text": "opCom"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 11,
+      "text": "opPreInc"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 13,
+      "text": "opPreDec"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 17,
+      "text": "opfunc"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 19,
+      "text": "opPostInc"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 21,
+      "text": "opPostDec"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 25,
+      "text": "opfunc"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 27,
+      "text": "opEquals"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 29,
+      "text": "opEquals"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 31,
+      "text": "opCmp"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 33,
+      "text": "opCmp"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 35,
+      "text": "opCmp"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 37,
+      "text": "opCmp"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 39,
+      "text": "opEquals"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 41,
+      "text": "opEquals"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 48,
+      "text": "opfunc"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 50,
+      "text": "opAssign"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 52,
+      "text": "opAddAssign"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 54,
+      "text": "opSubAssign"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 56,
+      "text": "opMulAssign"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 58,
+      "text": "opDivAssign"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 60,
+      "text": "opModAssign"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 62,
+      "text": "opPowAssign"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 64,
+      "text": "opAndAssign"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 66,
+      "text": "opOrAssign"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 68,
+      "text": "opXorAssign"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 70,
+      "text": "opShlAssign"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 72,
+      "text": "opShrAssign"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 74,
+      "text": "opUShrAssign"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 81,
+      "text": "opfunc"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 82,
+      "text": "opfunc_r"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 84,
+      "text": "opAdd"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 85,
+      "text": "opAdd_r"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 87,
+      "text": "opSub"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 88,
+      "text": "opSub_r"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 90,
+      "text": "opMul"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 91,
+      "text": "opMul_r"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 93,
+      "text": "opDiv"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 94,
+      "text": "opDiv_r"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 96,
+      "text": "opMod"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 97,
+      "text": "opMod_r"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 99,
+      "text": "opPow"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 100,
+      "text": "opPow_r"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 102,
+      "text": "opAnd"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 103,
+      "text": "opAnd_r"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 105,
+      "text": "opOr"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 106,
+      "text": "opOr_r"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 108,
+      "text": "opXor"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 109,
+      "text": "opXor_r"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 111,
+      "text": "opShl"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 112,
+      "text": "opShl_r"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 114,
+      "text": "opShr"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 115,
+      "text": "opShr_r"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 117,
+      "text": "opUShr"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 118,
+      "text": "opUShr_r"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 122,
+      "text": "opfunc"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 124,
+      "text": "opIndex"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 130,
+      "text": "opfunc"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 132,
+      "text": "opCall"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 136,
+      "text": "opfunc"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 137,
+      "text": "type ( expr )"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 139,
+      "text": "cast< type >( expr )"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 140,
+      "text": "opCast, opImplCast"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 152,
+      "text": "opfunc"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 154,
+      "text": "opForBegin"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 156,
+      "text": "opForEnd"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 158,
+      "text": "opForNext"
+    },
+    {
+      "page": "doc_script_class_ops.html",
+      "id": 160,
+      "text": "opForValue, opForValue0, opForValue1, opForValue2..."
+    },
+    {
+      "page": "doc_script_stdlib.html",
+      "id": 2,
+      "text": "string"
+    },
+    {
+      "page": "doc_script_stdlib.html",
+      "id": 3,
+      "text": "array"
+    },
+    {
+      "page": "doc_script_stdlib.html",
+      "id": 4,
+      "text": "dictionary"
+    },
+    {
+      "page": "doc_script_stdlib.html",
+      "id": 5,
+      "text": "ref"
+    },
+    {
+      "page": "doc_script_stdlib.html",
+      "id": 6,
+      "text": "weakref"
+    },
+    {
+      "page": "doc_script_stdlib.html",
+      "id": 7,
+      "text": "datetime"
+    },
+    {
+      "page": "doc_script_stdlib.html",
+      "id": 8,
+      "text": "file"
+    },
+    {
+      "page": "doc_script_stdlib.html",
+      "id": 9,
+      "text": "filesystem"
+    },
+    {
+      "page": "doc_script_stdlib.html",
+      "id": 10,
+      "text": "socket"
+    },
+    {
+      "page": "doc_script_stdlib_coroutine.html",
+      "id": 4,
+      "text": "funcdef void coroutine(dictionary@) \n  void createCoRoutine(coroutine @, dictionary @)"
+    },
+    {
+      "page": "doc_script_stdlib_coroutine.html",
+      "id": 7,
+      "text": "void yield()"
+    },
+    {
+      "page": "doc_script_stdlib_datetime.html",
+      "id": 0,
+      "text": "datetime"
+    },
+    {
+      "page": "doc_script_stdlib_datetime.html",
+      "id": 7,
+      "text": "datetime() \n  datetime(const datetime &in other) \n  datetime(uint y, uint m, uint d, uint h = 0, uint mi = 0, uint s = 0)"
+    },
+    {
+      "page": "doc_script_stdlib_datetime.html",
+      "id": 12,
+      "text": "uint get_year() const property"
+    },
+    {
+      "page": "doc_script_stdlib_datetime.html",
+      "id": 14,
+      "text": "uint get_month() const property"
+    },
+    {
+      "page": "doc_script_stdlib_datetime.html",
+      "id": 16,
+      "text": "uint get_day() const property"
+    },
+    {
+      "page": "doc_script_stdlib_datetime.html",
+      "id": 18,
+      "text": "uint get_hour() const property"
+    },
+    {
+      "page": "doc_script_stdlib_datetime.html",
+      "id": 20,
+      "text": "uint get_minute() const property"
+    },
+    {
+      "page": "doc_script_stdlib_datetime.html",
+      "id": 22,
+      "text": "uint get_second() const property"
+    },
+    {
+      "page": "doc_script_stdlib_datetime.html",
+      "id": 24,
+      "text": "bool setDate(uint year, uint month, uint day) \n  bool setTime(uint hour, uint minute, uint second)"
+    },
+    {
+      "page": "doc_script_stdlib_datetime.html",
+      "id": 26,
+      "text": "uint get_weekDay() const property"
+    },
+    {
+      "page": "doc_script_stdlib_exception.html",
+      "id": 4,
+      "text": "void throw(const string &in exception)"
+    },
+    {
+      "page": "doc_script_stdlib_exception.html",
+      "id": 6,
+      "text": "string getExceptionInfo()"
+    },
+    {
+      "page": "doc_script_stdlib_file.html",
+      "id": 0,
+      "text": "file"
+    },
+    {
+      "page": "doc_script_stdlib_file.html",
+      "id": 6,
+      "text": "int open(const string &in filename, const string &in mode)"
+    },
+    {
+      "page": "doc_script_stdlib_file.html",
+      "id": 9,
+      "text": "int close()"
+    },
+    {
+      "page": "doc_script_stdlib_file.html",
+      "id": 12,
+      "text": "int getSize() const"
+    },
+    {
+      "page": "doc_script_stdlib_file.html",
+      "id": 14,
+      "text": "bool isEndOfFile() const"
+    },
+    {
+      "page": "doc_script_stdlib_file.html",
+      "id": 16,
+      "text": "string readString(uint length)"
+    },
+    {
+      "page": "doc_script_stdlib_file.html",
+      "id": 18,
+      "text": "string readLine()"
+    },
+    {
+      "page": "doc_script_stdlib_file.html",
+      "id": 20,
+      "text": "int64 readInt(uint bytes)"
+    },
+    {
+      "page": "doc_script_stdlib_file.html",
+      "id": 22,
+      "text": "uint64 readUInt(uint bytes)"
+    },
+    {
+      "page": "doc_script_stdlib_file.html",
+      "id": 24,
+      "text": "float readFloat()"
+    },
+    {
+      "page": "doc_script_stdlib_file.html",
+      "id": 26,
+      "text": "double readDouble()"
+    },
+    {
+      "page": "doc_script_stdlib_file.html",
+      "id": 28,
+      "text": "int writeString(const string &in str)"
+    },
+    {
+      "page": "doc_script_stdlib_file.html",
+      "id": 31,
+      "text": "int writeInt(int64 value, uint bytes)"
+    },
+    {
+      "page": "doc_script_stdlib_file.html",
+      "id": 34,
+      "text": "int writeUInt(uint64 value, uint bytes)"
+    },
+    {
+      "page": "doc_script_stdlib_file.html",
+      "id": 37,
+      "text": "int writeFloat(float value)"
+    },
+    {
+      "page": "doc_script_stdlib_file.html",
+      "id": 40,
+      "text": "int writeDouble(double value)"
+    },
+    {
+      "page": "doc_script_stdlib_file.html",
+      "id": 43,
+      "text": "int getPos() const"
+    },
+    {
+      "page": "doc_script_stdlib_file.html",
+      "id": 45,
+      "text": "int setPos(int pos)"
+    },
+    {
+      "page": "doc_script_stdlib_file.html",
+      "id": 47,
+      "text": "int movePos(int delta)"
+    },
+    {
+      "page": "doc_script_stdlib_file.html",
+      "id": 50,
+      "text": "bool mostSignificantByteFirst"
+    },
+    {
+      "page": "doc_script_stdlib_filesystem.html",
+      "id": 0,
+      "text": "filesystem"
+    },
+    {
+      "page": "doc_script_stdlib_filesystem.html",
+      "id": 5,
+      "text": "bool changeCurrentPath(const string &in path)"
+    },
+    {
+      "page": "doc_script_stdlib_filesystem.html",
+      "id": 8,
+      "text": "string getCurrentPath() const"
+    },
+    {
+      "page": "doc_script_stdlib_filesystem.html",
+      "id": 10,
+      "text": "array<string> @getDirs()"
+    },
+    {
+      "page": "doc_script_stdlib_filesystem.html",
+      "id": 12,
+      "text": "array<string> @getFiles()"
+    },
+    {
+      "page": "doc_script_stdlib_filesystem.html",
+      "id": 14,
+      "text": "bool isDir(const string &in path)"
+    },
+    {
+      "page": "doc_script_stdlib_filesystem.html",
+      "id": 16,
+      "text": "bool isLink(const string &in path)"
+    },
+    {
+      "page": "doc_script_stdlib_filesystem.html",
+      "id": 18,
+      "text": "int64 getSize(const string &in) const"
+    },
+    {
+      "page": "doc_script_stdlib_filesystem.html",
+      "id": 21,
+      "text": "int makeDir(const string &in)"
+    },
+    {
+      "page": "doc_script_stdlib_filesystem.html",
+      "id": 23,
+      "text": "int removeDir(const string &in)"
+    },
+    {
+      "page": "doc_script_stdlib_filesystem.html",
+      "id": 25,
+      "text": "int deleteFile(const string &in)"
+    },
+    {
+      "page": "doc_script_stdlib_filesystem.html",
+      "id": 27,
+      "text": "int copyFile(const string &in, const string &in)"
+    },
+    {
+      "page": "doc_script_stdlib_filesystem.html",
+      "id": 29,
+      "text": "int move(const string &in, const string &in)"
+    },
+    {
+      "page": "doc_script_stdlib_filesystem.html",
+      "id": 31,
+      "text": "datetime getCreateDateTime(const string &in)"
+    },
+    {
+      "page": "doc_script_stdlib_filesystem.html",
+      "id": 34,
+      "text": "datetime getModifyDateTime(const string &in)"
+    },
+    {
+      "page": "doc_script_stdlib_socket.html",
+      "id": 0,
+      "text": "socket"
+    },
+    {
+      "page": "doc_script_stdlib_socket.html",
+      "id": 7,
+      "text": "int listen(uint16 port)"
+    },
+    {
+      "page": "doc_script_stdlib_socket.html",
+      "id": 10,
+      "text": "int close()"
+    },
+    {
+      "page": "doc_script_stdlib_socket.html",
+      "id": 13,
+      "text": "socket @accept(int64 timeout = 0)"
+    },
+    {
+      "page": "doc_script_stdlib_socket.html",
+      "id": 17,
+      "text": "int connect(uint ipv4address, uint16 port)"
+    },
+    {
+      "page": "doc_script_stdlib_socket.html",
+      "id": 21,
+      "text": "int send(const string &in data)"
+    },
+    {
+      "page": "doc_script_stdlib_socket.html",
+      "id": 24,
+      "text": "string receive(int64 timeout = 0)"
+    },
+    {
+      "page": "doc_script_stdlib_socket.html",
+      "id": 28,
+      "text": "bool isActive() const"
+    },
+    {
+      "page": "doc_script_stdlib_string.html",
+      "id": 0,
+      "text": "string"
+    },
+    {
+      "page": "doc_script_stdlib_string.html",
+      "id": 22,
+      "text": "uint length() const"
+    },
+    {
+      "page": "doc_script_stdlib_string.html",
+      "id": 24,
+      "text": "void resize(uint)"
+    },
+    {
+      "page": "doc_script_stdlib_string.html",
+      "id": 26,
+      "text": "bool isEmpty() const"
+    },
+    {
+      "page": "doc_script_stdlib_string.html",
+      "id": 28,
+      "text": "string substr(uint start = 0, int count = -1) const"
+    },
+    {
+      "page": "doc_script_stdlib_string.html",
+      "id": 30,
+      "text": "void insert(uint pos, const string &in other)"
+    },
+    {
+      "page": "doc_script_stdlib_string.html",
+      "id": 32,
+      "text": "void erase(uint pos, int count = -1)"
+    },
+    {
+      "page": "doc_script_stdlib_string.html",
+      "id": 34,
+      "text": "int findFirst(const string &in str, uint start = 0) const"
+    },
+    {
+      "page": "doc_script_stdlib_string.html",
+      "id": 36,
+      "text": "int findLast(const string &in str, int start = -1) const"
+    },
+    {
+      "page": "doc_script_stdlib_string.html",
+      "id": 38,
+      "text": "int findFirstOf(const string &in chars, int start = 0) const \n  int findFirstNotOf(const string &in chars, int start = 0) const \n  int findLastOf(const string &in chars, int start = -1) const \n  int findLastNotOf(const string &in chars, int start = -1) const"
+    },
+    {
+      "page": "doc_script_stdlib_string.html",
+      "id": 41,
+      "text": "int regexFind(const string &in regex, uint start = 0, uint &out lengthOfMatch = void) const"
+    },
+    {
+      "page": "doc_script_stdlib_string.html",
+      "id": 45,
+      "text": "array<string>@ split(const string &in delimiter) const"
+    },
+    {
+      "page": "doc_script_stdlib_string.html",
+      "id": 48,
+      "text": "string join(const array<string> &in arr, const string &in delimiter)"
+    },
+    {
+      "page": "doc_script_stdlib_string.html",
+      "id": 50,
+      "text": "uint scan(const string&in str, ?&out ...)"
+    },
+    {
+      "page": "doc_script_stdlib_string.html",
+      "id": 53,
+      "text": "int64 parseInt(const string &in str, uint base = 10, uint &out byteCount = 0) \n  uint64 parseUInt(const string &in str, uint base = 10, uint &out byteCount = 0)"
+    },
+    {
+      "page": "doc_script_stdlib_string.html",
+      "id": 55,
+      "text": "double parseFloat(const string &in, uint &out byteCount = 0)"
+    },
+    {
+      "page": "doc_script_stdlib_string.html",
+      "id": 57,
+      "text": "string format(const string&in fmt, const ?&in ...)"
+    },
+    {
+      "page": "doc_script_stdlib_string.html",
+      "id": 59,
+      "text": "string formatInt(int64 val, const string &in options = '', uint width = 0) \n  string formatUInt(uint64 val, const string &in options = '', uint width = 0) \n  string formatFloat(double val, const string &in options = '', uint width = 0, uint precision = 0)"
+    },
+    {
+      "page": "doc_script_stdlib_system.html",
+      "id": 4,
+      "text": "void print(const string &in line)"
+    },
+    {
+      "page": "doc_script_stdlib_system.html",
+      "id": 9,
+      "text": "string getInput()"
+    },
+    {
+      "page": "doc_script_stdlib_system.html",
+      "id": 11,
+      "text": "array<string> @getCommandLineArgs()"
+    },
+    {
+      "page": "doc_script_stdlib_system.html",
+      "id": 13,
+      "text": "int exec(const string &in cmd) \n  int exec(const string &in cmd, string &out output)"
+    }
+  ]
+}

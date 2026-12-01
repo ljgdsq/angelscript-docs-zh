@@ -1,0 +1,74 @@
+[
+  {
+    "id": 0,
+    "html": "反射 "
+  },
+  {
+    "id": 1,
+    "html": "虽然脚本语言没有提供内置反射功能，但宿主应用程序接口提供了枚举脚本中所有内容所需的全部方法。"
+  },
+  {
+    "id": 2,
+    "html": "<a class=\"el\" href=\"doc_debug.html\">调试</a>一文介绍了部分此类接口，不过侧重于调试，而非反射。<a class=\"el\" href=\"doc_adv_dynamic_build.html\">动态编译</a>一文则展示了另一个方面，即在运行时对脚本进行局部修改。"
+  },
+  {
+    "id": 3,
+    "html": "下面将概述可用于枚举脚本中各类实体的方法。"
+  },
+  {
+    "id": 4,
+    "html": "<a class=\"anchor\" id=\"doc_adv_reflection_vars\"></a>\n枚举变量和属性"
+  },
+  {
+    "id": 5,
+    "html": "脚本模块中的全局变量通过 <a class=\"el\" href=\"classas_i_script_module.html\">asIScriptModule</a> 接口枚举，具体使用 <a class=\"el\" href=\"classas_i_script_module.html#a87e29773f7e6f2980d75288faaa74d02\">GetGlobalVarCount</a> 和 <a class=\"el\" href=\"classas_i_script_module.html#a939e6caf004c6fdae78fe89bb244d962\">GetGlobalVar</a> 方法。如果事先知道目标变量的名称和／或声明，也可以使用 <a class=\"el\" href=\"classas_i_script_module.html#a00cff95b43c256cc6b9062e135a473a2\">GetGlobalVarIndexByName</a> 和 <a class=\"el\" href=\"classas_i_script_module.html#ac3d5dafe8ca92bf618f438dc79ef2906\">GetGlobalVarIndexByDecl</a>。要查看乃至修改全局变量的值，应使用 <a class=\"el\" href=\"classas_i_script_module.html#aa305c506281141e0da4cb77b944d9494\">GetAddressOfGlobalVar</a> 方法。"
+  },
+  {
+    "id": 6,
+    "html": "引擎接口 <a class=\"el\" href=\"classas_i_script_engine.html\">asIScriptEngine</a> 提供了一组类似的方法，用于枚举宿主应用程序注册的全局属性，即 <a class=\"el\" href=\"classas_i_script_engine.html#aa69f6b37f9c7bdf9b52b9c1692daf048\">GetGlobalPropertyCount</a>、<a class=\"el\" href=\"classas_i_script_engine.html#a93bd686853a48647d2136792e27380fb\">GetGlobalPropertyByIndex</a>、<a class=\"el\" href=\"classas_i_script_engine.html#a07e85878869e4d0597c1177d767dc717\">GetGlobalPropertyIndexByName</a> 和 <a class=\"el\" href=\"classas_i_script_engine.html#a91a4cc8af51ca439ca82b9b6630439b3\">GetGlobalPropertyIndexByDecl</a>。"
+  },
+  {
+    "id": 7,
+    "html": "对于存活的对象实例，通过 <a class=\"el\" href=\"classas_i_script_object.html\">asIScriptObject</a> 接口访问类的成员属性；如果没有存活的对象实例，则通过 <a class=\"el\" href=\"classas_i_type_info.html\">asITypeInfo</a> 接口查看类声明。"
+  },
+  {
+    "id": 8,
+    "html": "只要脚本编译时包含调试信息，也可以枚举函数中的局部变量。此时，使用 <a class=\"el\" href=\"classas_i_script_function.html\">asIScriptFunction</a> 接口查看声明，并直接通过 <a class=\"el\" href=\"classas_i_script_context.html\">asIScriptContext</a> 查看和／或修改栈上的变量。"
+  },
+  {
+    "id": 9,
+    "html": "<a class=\"anchor\" id=\"doc_adv_reflection_funcs\"></a>\n枚举函数和方法"
+  },
+  {
+    "id": 10,
+    "html": "脚本中的全局函数通过 <a class=\"el\" href=\"classas_i_script_module.html\">asIScriptModule</a> 接口枚举，使用的方法包括 <a class=\"el\" href=\"classas_i_script_module.html#a373d102f109ae0fa20584f243ead4035\">GetFunctionCount</a>、<a class=\"el\" href=\"classas_i_script_module.html#a9c632d0b8c82900e478f4ccc309d19cb\">GetFunctionByIndex</a>、<a class=\"el\" href=\"classas_i_script_module.html#af332a2474591b032bd6b6da1c951a7b2\">GetFunctionByName</a> 和 <a class=\"el\" href=\"classas_i_script_module.html#ab16a29831b08294423390a8170605523\">GetFunctionByDecl</a>。"
+  },
+  {
+    "id": 11,
+    "html": "引擎接口 <a class=\"el\" href=\"classas_i_script_engine.html\">asIScriptEngine</a> 也提供了以类似方式枚举宿主应用程序注册函数的方法。"
+  },
+  {
+    "id": 12,
+    "html": "要枚举类的方法，应使用 <a class=\"el\" href=\"classas_i_type_info.html\">asITypeInfo</a> 接口。"
+  },
+  {
+    "id": 13,
+    "html": "<a class=\"anchor\" id=\"doc_adv_reflection_types\"></a>\n枚举类型"
+  },
+  {
+    "id": 14,
+    "html": "当然，<a class=\"el\" href=\"classas_i_script_module.html\">asIScriptModule</a> 也用于枚举脚本中声明的类型。<a class=\"el\" href=\"classas_i_script_module.html#a931d0c00cba2df1b4e368e59bac1a207\">GetObjectTypeCount</a>、<a class=\"el\" href=\"classas_i_script_module.html#a6659eff5d1ede3e205048d467a23e325\">GetObjectTypeByIndex</a> 和 <a class=\"el\" href=\"classas_i_script_module.html#a530ac35b11b18e78629f907af3aabfcd\">GetTypeInfoByName</a> 方法用于枚举类和接口；<a class=\"el\" href=\"classas_i_script_module.html#a1a241b3dfd47f7ab5bb475c757e38df9\">GetEnumCount</a> 和 <a class=\"el\" href=\"classas_i_script_module.html#a1496c97f264fef10fb8f898f00460767\">GetEnumByIndex</a> 方法用于枚举枚举类型。"
+  },
+  {
+    "id": 15,
+    "html": "<a class=\"el\" href=\"classas_i_script_engine.html\">asIScriptEngine</a> 接口提供了几乎完全相同的方法，用于枚举宿主应用程序注册的类型。"
+  },
+  {
+    "id": 16,
+    "html": "上述许多方法会返回称为类型 ID 的值，用来描述对应变量、属性或函数形参的类型。在很多情况下，可以直接将类型 ID 作为位域检查，从中获取所需的类型信息。低位只是一个序号，其中前 12 个编号表示内置基本类型，更大的编号表示宿主应用程序注册的类型或脚本声明的类型。高位则表明该类型是基本类型、对象还是句柄。可使用 <a class=\"el\" href=\"angelscript_8h.html#ae8c3a67a97321be53181e9ed396ad83a\">asETypeIdFlags</a> 中的标志对类型 ID 进行必要的检查。"
+  },
+  {
+    "id": 17,
+    "html": "对于表示对象类型的类型 ID，可能需要获取相应的 <a class=\"el\" href=\"classas_i_type_info.html\">asITypeInfo</a> 实例，才能获得更详细的类型信息。<a class=\"el\" href=\"classas_i_script_engine.html#ae56ca78714742d3b21c775c93c91aba3\">GetTypeInfoById</a> 方法用于将类型 ID 转换为 <a class=\"el\" href=\"classas_i_type_info.html\">asITypeInfo</a>。 "
+  }
+]

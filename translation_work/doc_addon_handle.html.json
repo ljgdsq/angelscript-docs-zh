@@ -1,0 +1,74 @@
+[
+  {
+    "id": 0,
+    "html": "ref object "
+  },
+  {
+    "id": 1,
+    "html": "<b>Path:</b> /sdk/add_on/scripthandle/"
+  },
+  {
+    "id": 2,
+    "html": "The <code>ref</code> type is a generic container that can hold any handle. It is a value type, but behaves very much like an object handle."
+  },
+  {
+    "id": 3,
+    "html": "The type is registered with <code>RegisterScriptHandle(asIScriptEngine*)</code>."
+  },
+  {
+    "id": 4,
+    "html": "See also"
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"el\" href=\"doc_adv_generic_handle.html\">Registering a generic handle type</a>"
+  },
+  {
+    "id": 6,
+    "html": "<a class=\"anchor\" id=\"doc_addon_handle_1\"></a>\nPublic C++ interface"
+  },
+  {
+    "id": 7,
+    "html": "<a class=\"anchor\" id=\"doc_addon_handle_3\"></a>\nPublic script interface"
+  },
+  {
+    "id": 8,
+    "html": "See also"
+  },
+  {
+    "id": 9,
+    "html": "<a class=\"el\" href=\"doc_datatypes_ref.html\">ref in the script language</a>"
+  },
+  {
+    "id": 10,
+    "html": "<a class=\"anchor\" id=\"doc_addon_handle_4\"></a>\nExample usage from C++"
+  },
+  {
+    "id": 11,
+    "html": "Even though the CScriptHandle is a value type, when registering properties of its type they should be registered as handles. The same goes for function arguments and return types."
+  },
+  {
+    "id": 12,
+    "html": "To set an object pointer in the handle from the application, you'll use the Set() method passing a pointer to the object and the type of the object."
+  },
+  {
+    "id": 13,
+    "html": "To retrieve an object pointer from the application you'll use the Cast() method passing in a pointer to the pointer and the wanted type id. If the type id given doesn't match the stored handle the returned pointer will be null."
+  },
+  {
+    "id": 14,
+    "html": "To retrieve an object of an unknown type use the GetType() or GetTypeId() to determine the type stored in the handle, then use the Cast() method."
+  },
+  {
+    "id": 15,
+    "html": "<a class=\"anchor\" id=\"doc_addon_handle_5\"></a>\nExample on how to return a newly registered function from C++"
+  },
+  {
+    "id": 16,
+    "html": "The following is a bit more practical example of using the CScriptHandle to return a recently registered function. The function could for example have been loaded from a shared library, based on informed function and name from the script."
+  },
+  {
+    "id": 17,
+    "html": "In the script the this would be used in the following way:"
+  }
+]

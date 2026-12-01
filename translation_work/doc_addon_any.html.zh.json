@@ -1,0 +1,78 @@
+[
+  {
+    "id": 0,
+    "html": "any 对象 "
+  },
+  {
+    "id": 1,
+    "html": "<b>路径：</b> /sdk/add_on/scriptany/"
+  },
+  {
+    "id": 2,
+    "html": "<code>any</code> 类型是一种可存储任意值的通用容器，属于引用类型。"
+  },
+  {
+    "id": 3,
+    "html": "使用 <code>RegisterScriptAny(asIScriptEngine*)</code> 注册此类型。"
+  },
+  {
+    "id": 4,
+    "html": "<a class=\"anchor\" id=\"doc_addon_any_1\"></a>\n公共 C++ 接口"
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"anchor\" id=\"doc_addon_any_2\"></a>\n公共脚本接口"
+  },
+  {
+    "id": 6,
+    "html": "<b>any()</b><br>\n <b>any(? &amp;in value)</b><br>\n <b>any(int64 &amp;in value)</b><br>\n <b>any(double &amp;in value)</b><br>\n"
+  },
+  {
+    "id": 7,
+    "html": "默认构造函数创建一个空对象，第二个构造函数使用所提供的值初始化对象。"
+  },
+  {
+    "id": 8,
+    "html": "int64 和 double 重载会先将数值转换为相应的 64 位类型，再存入对象。"
+  },
+  {
+    "id": 9,
+    "html": "<b>any &amp;opAssign(const any &amp;in other)</b><br>\n"
+  },
+  {
+    "id": 10,
+    "html": "赋值运算符会从另一个对象复制其存储的值。"
+  },
+  {
+    "id": 11,
+    "html": "<b>void store(? &amp;in value)</b><br>\n <b>void store(int64 &amp;in value)</b><br>\n <b>void store(double &amp;in value)</b><br>\n"
+  },
+  {
+    "id": 12,
+    "html": "这些方法用于设置对象中存储的值。"
+  },
+  {
+    "id": 13,
+    "html": "int64 和 double 重载会先将数值转换为相应的 64 位类型，再存入对象。"
+  },
+  {
+    "id": 14,
+    "html": "<b>bool retrieve(? &amp;out value) const</b><br>\n <b>bool retrieve(int64 &amp;out value) const</b><br>\n <b>bool retrieve(double &amp;out value) const</b><br>\n"
+  },
+  {
+    "id": 15,
+    "html": "这些方法用于获取对象中存储的值。如果存储的值与所请求的类型兼容，方法将返回 true。"
+  },
+  {
+    "id": 16,
+    "html": "<a class=\"anchor\" id=\"doc_addon_any_3\"></a>\n用法示例"
+  },
+  {
+    "id": 17,
+    "html": "在脚本中，可按以下方式使用："
+  },
+  {
+    "id": 18,
+    "html": "在 C++ 中，可按以下方式使用此类型："
+  }
+]

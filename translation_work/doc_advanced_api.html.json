@@ -1,0 +1,62 @@
+[
+  {
+    "id": 0,
+    "html": "Advanced application interface "
+  },
+  {
+    "id": 1,
+    "html": "<a class=\"el\" href=\"doc_strings.html\">Custom string type</a>"
+  },
+  {
+    "id": 2,
+    "html": "<a class=\"el\" href=\"doc_arrays.html\">Custom array type</a>"
+  },
+  {
+    "id": 3,
+    "html": "<a class=\"el\" href=\"doc_gc_object.html\">Garbage collected objects</a>"
+  },
+  {
+    "id": 4,
+    "html": "<a class=\"el\" href=\"doc_generic.html\">The generic calling convention</a>"
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"el\" href=\"doc_adv_generic_handle.html\">Registering a generic handle type</a>"
+  },
+  {
+    "id": 6,
+    "html": "<a class=\"el\" href=\"doc_adv_scoped_type.html\">Registering a scoped reference type</a>"
+  },
+  {
+    "id": 7,
+    "html": "<a class=\"el\" href=\"doc_adv_single_ref_type.html\">Registering a single-reference type</a>"
+  },
+  {
+    "id": 8,
+    "html": "<a class=\"el\" href=\"doc_adv_class_hierarchy.html\">Class hierarchies</a>"
+  },
+  {
+    "id": 9,
+    "html": "<a class=\"el\" href=\"doc_adv_var_type.html\">The variable parameter type</a>"
+  },
+  {
+    "id": 10,
+    "html": "<a class=\"el\" href=\"doc_adv_variadic.html\">Variadic arguments</a>"
+  },
+  {
+    "id": 11,
+    "html": "<a class=\"el\" href=\"doc_adv_template.html\">Template types</a>"
+  },
+  {
+    "id": 12,
+    "html": "<a class=\"el\" href=\"doc_adv_template_func.html\">Template functions</a>"
+  },
+  {
+    "id": 13,
+    "html": "<a class=\"el\" href=\"doc_adv_weakref.html\">Weak references</a>"
+  },
+  {
+    "id": 14,
+    "html": "<a class=\"el\" href=\"doc_cpp_exceptions.html\">C++ exceptions and longjmp</a> "
+  }
+]

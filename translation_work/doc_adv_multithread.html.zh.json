@@ -1,0 +1,70 @@
+[
+  {
+    "id": 0,
+    "html": "多线程 "
+  },
+  {
+    "id": 1,
+    "html": "AngelScript 支持多线程，但目前尚未覆盖所有平台。可以调用 <a class=\"el\" href=\"group__api__auxiliary__functions.html#gae1c91abaa2ea97bc2b82ba5e07d3db8b\">asGetLibraryOptions</a> 函数，检查返回的字符串中是否包含 <code>\"AS_NO_THREADS\"</code>，以确定当前平台是否支持多线程。如果返回的字符串中包含该标识符，则表示不支持多线程。"
+  },
+  {
+    "id": 2,
+    "html": "即使不想使用或无法使用多线程，也仍然可以编写<a class=\"el\" href=\"doc_adv_concurrent.html\">同时执行多个脚本</a>的宿主应用程序。"
+  },
+  {
+    "id": 3,
+    "html": "<a class=\"anchor\" id=\"doc_adv_multithread_1\"></a>\n多线程环境中的注意事项"
+  },
+  {
+    "id": 4,
+    "html": "如果计划在多个线程中创建引擎，宿主应用程序应在创建第一个引擎之前调用 <a class=\"el\" href=\"group__api__multithread__functions.html#gaa5bea65c3f2a224bb1c677515e3bb0e2\">asPrepareMultithread</a>，并在释放最后一个引擎之后调用 <a class=\"el\" href=\"group__api__multithread__functions.html#ga011355a8978d438cec77b4e1f041cba7\">asUnprepareMultithread</a>。这样可以避免引擎创建内部共享线程管理器时发生竞态条件。如果只使用一个脚本引擎，则无需执行这些额外步骤。"
+  },
+  {
+    "id": 5,
+    "html": "在终止访问过脚本引擎的线程之前，务必调用 <a class=\"el\" href=\"group__api__multithread__functions.html#ga51079811680d5217046aad2a2b695dc7\">asThreadCleanup</a>。否则，专门为该线程分配的内存将无法回收，直到脚本引擎被释放。"
+  },
+  {
+    "id": 6,
+    "html": "如果宿主应用程序由多个应用程序模块（DLL）组成，可能需要在这些模块之间共享同一个线程管理器。为此，在主模块中调用 <a class=\"el\" href=\"group__api__multithread__functions.html#ga72f005266d6b5258c1dbe10449c78d24\">asGetThreadManager</a>，然后在其他模块中调用 <a class=\"el\" href=\"group__api__multithread__functions.html#gaa5bea65c3f2a224bb1c677515e3bb0e2\">asPrepareMultithread</a>，传入前者返回的指针。"
+  },
+  {
+    "id": 7,
+    "html": "多个线程可以在各自独立的上下文中执行脚本。这些上下文可以执行来自同一个模块的脚本，但如果模块包含全局变量，就必须确保脚本对访问进行适当控制，以免多个线程同时更新这些变量时破坏其数据。"
+  },
+  {
+    "id": 8,
+    "html": "引擎在任意时刻只允许一个线程构建脚本，因为构建会改变引擎的内部状态，无法安全地由多个线程同时执行。"
+  },
+  {
+    "id": 9,
+    "html": "对于会被不同线程中的脚本引用的对象，其引用计数器必须是线程安全的，以免多个线程尝试更新同一引用计数器时发生竞态条件。库提供了一对函数，用于简化线程安全引用计数器的实现。请参阅 <a class=\"el\" href=\"group__api__multithread__functions.html#gaf0074d581ac2edd06e63e56e4be52c8e\">asAtomicInc</a> 和 <a class=\"el\" href=\"group__api__multithread__functions.html#ga0565bcb53be170dd85ae27a5b6f2b828\">asAtomicDec</a>。"
+  },
+  {
+    "id": 10,
+    "html": "脚本模块共享的资源（例如已注册的属性和对象）必须由宿主应用程序保护其并发访问，因为脚本引擎不会自动提供这种保护。库提供了可用于此目的的读写锁。请参阅 <a class=\"el\" href=\"group__api__multithread__functions.html#ga016dbf716a1c761b3f903b92eb8bb580\">asAcquireExclusiveLock</a>、<a class=\"el\" href=\"group__api__multithread__functions.html#ga8a0617637eea3d76e33a52758b2cd49f\">asReleaseExclusiveLock</a>、<a class=\"el\" href=\"group__api__multithread__functions.html#gaa45545a038adcc8c73348cfe9488f32d\">asAcquireSharedLock</a> 和 <a class=\"el\" href=\"group__api__multithread__functions.html#ga44f7327c5601e8dbf74768a2f3cc0dc3\">asReleaseSharedLock</a>。"
+  },
+  {
+    "id": 11,
+    "html": "如果使用<a class=\"el\" href=\"doc_adv_custom_options.html#doc_adv_custom_options_engine\">自动垃圾回收</a>（默认开启），则必须确保为类型注册的、用于<a class=\"el\" href=\"doc_gc_object.html\">支持垃圾回收</a>的行为是线程安全的，因为垃圾回收器可能从任意执行脚本的线程中被调用。"
+  },
+  {
+    "id": 12,
+    "html": "许多扩展库并非线程安全。你可以自行实现，也可以仔细检查准备使用的扩展库，确保其线程安全性。"
+  },
+  {
+    "id": 13,
+    "html": "<a class=\"anchor\" id=\"doc_adv_fibers\"></a>\n纤程"
+  },
+  {
+    "id": 14,
+    "html": "AngelScript 也可以与纤程配合使用。不过，纤程并不是真正的线程，因此，当多个纤程需要执行脚本时必须格外小心。AngelScript 通过在栈上压入和弹出上下文指针来跟踪活动上下文。使用纤程时，如果不注意脚本执行发生的位置和时机，很容易破坏这个栈。"
+  },
+  {
+    "id": 15,
+    "html": "尽量避免在脚本执行期间切换纤程。应先<a class=\"el\" href=\"classas_i_script_context.html#ad4ac8be3586c46069b5870e40c86544a\">挂起</a>当前脚本的执行，等上下文的 <a class=\"el\" href=\"classas_i_script_context.html#a8e52894432737acac2e1a422e496bf84\">Execute</a> 方法返回后，再切换到另一个纤程。如果确实必须在执行脚本时切换纤程，则应确保第二个纤程在切回原纤程之前，已开始并完成自身的脚本执行。"
+  },
+  {
+    "id": 16,
+    "html": "在 Windows 上，可以启用纤程局部存储来保存上下文栈，使多个纤程可以交替调用脚本函数。编译库时定义预处理标志 AS_WINDOWS_USEFLS，即可启用此功能。 "
+  }
+]

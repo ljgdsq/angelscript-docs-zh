@@ -1,0 +1,15 @@
+[
+  {"id":0,"html":"ref "},
+  {"id":1,"html":"注意"},
+  {"id":2,"html":"<code>ref</code> 只有在应用程序<a class=\"el\" href=\"doc_addon_handle.html\">注册了相应支持</a>后才能在脚本中使用。"},
+  {"id":3,"html":"<code>ref</code> 类型相当于通用对象句柄。通常，<a class=\"el\" href=\"doc_datatypes_obj.html#handles\">句柄</a>只能引用特定类型及其相关类型的对象，但对象类型之间并不总有关联。<code>ref</code> 不受这种类型关系的限制，可以引用任意类型的对象，只要该类型是<a class=\"el\" href=\"doc_datatypes_obj.html\">引用类型</a>。"},
+  {"id":4,"html":"<a class=\"anchor\" id=\"doc_datatypes_ref_addon\"></a>\nref 对象"},
+  {"id":5,"html":"ref 对象仅用于保存句柄，因此只支持少数几个运算符。"},
+  {"id":6,"html":"<a class=\"anchor\" id=\"doc_datatypes_ref_addon_ops\"></a>\n运算符"},
+  {"id":7,"html":"<b>@= 句柄赋值</b><br>\n"},
+  {"id":8,"html":"句柄赋值运算符用于设置 ref 类型引用的对象。"},
+  {"id":9,"html":"<b>is, !is 同一性运算符</b><br>\n"},
+  {"id":10,"html":"同一性运算符用于比较 ref 类型引用的对象的地址。"},
+  {"id":11,"html":"<b>cast&lt;type&gt; 类型转换运算符</b><br>\n"},
+  {"id":12,"html":"类型转换运算符用于动态转换为所需类型。如果该类型与 ref 类型引用的对象不兼容，则返回 null。 "}
+]

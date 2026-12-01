@@ -1,0 +1,15 @@
+[
+{"id":0,"html":"funcdef 与脚本回调函数 "},
+{"id":1,"html":"<a class=\"el\" href=\"doc_global_funcdef.html\">funcdef</a> 用于定义回调函数的签名。随后可以用该 funcdef 声明变量或函数形参，用来保存指向签名匹配的函数的句柄。"},
+{"id":2,"html":"如果希望脚本设置由宿主应用程序调用的回调函数，宿主应用程序也可以<a class=\"el\" href=\"classas_i_script_engine.html#a03c1a2cc23ae4b742c927f3472a1a4f7\">注册 funcdef</a>，将其纳入宿主应用程序接口。完成注册后，宿主应用程序便可以通过 <a class=\"el\" href=\"classas_i_script_function.html\" title=\"The interface for a script function description.\">asIScriptFunction</a> 指针接收函数句柄，再按通常的方式<a class=\"el\" href=\"doc_call_script_func.html\">执行</a>该函数。"},
+{"id":3,"html":"<a class=\"anchor\" id=\"doc_callbacks_example\"></a>\n示例"},
+{"id":4,"html":"假设宿主应用程序需要让脚本设置一个回调函数，并在某个事件发生时调用它。为此，宿主应用程序首先要注册定义回调签名的 funcdef，然后注册供脚本设置回调的函数。"},
+{"id":5,"html":"有了这个接口，脚本就可以这样指定回调函数："},
+{"id":6,"html":"SetCallback 函数的实现可以如下所示。"},
+{"id":7,"html":"需要调用回调函数时，宿主应用程序使用脚本上下文执行它，方式与其他<a class=\"el\" href=\"doc_call_script_func.html\">脚本函数调用</a>相同。"},
+{"id":8,"html":"<a class=\"anchor\" id=\"doc_callbacks_delegate\"></a>\n委托"},
+{"id":9,"html":"当然，回调也可以使用<a class=\"el\" href=\"doc_datatypes_funcptr.html\">委托</a>。委托是一种特殊的函数对象，保存了对某个对象的引用以及要在该对象上调用的方法。如果这正是宿主应用程序希望的处理方式，那么上面的示例可以原样使用，宿主应用程序无须关心回调究竟是全局函数还是委托对象。"},
+{"id":10,"html":"不过，有时将委托拆开，由宿主应用程序分别保存实际对象和方法会更合适。例如，宿主应用程序可能希望使用<a class=\"el\" href=\"doc_adv_weakref.html\">弱引用</a>，避免对象的存活时间超出预期。下面展示了如何获取委托内部保存的信息："},
+{"id":11,"html":"注意"},
+{"id":12,"html":"虽然委托使用 <a class=\"el\" href=\"classas_i_script_function.html\" title=\"The interface for a script function description.\">asIScriptFunction</a> 接口，但它们并不是真正的函数。因此，委托不属于任何模块，即 <a class=\"el\" href=\"classas_i_script_function.html#af984c26f8515e016065feb6db17aea69\">GetModule</a> 始终返回 null。同样，委托也没有特定的函数 ID，即 <a class=\"el\" href=\"classas_i_script_function.html#a7aca255486dd77b8846f545495128cac\">GetId</a> 返回 0。 "}
+]

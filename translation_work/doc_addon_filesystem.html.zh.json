@@ -1,0 +1,34 @@
+[
+  {
+    "id": 0,
+    "html": "filesystem 对象 "
+  },
+  {
+    "id": 1,
+    "html": "<b>路径：</b> /sdk/add_on/scriptfile/"
+  },
+  {
+    "id": 2,
+    "html": "此对象支持查看文件系统中的目录信息。"
+  },
+  {
+    "id": 3,
+    "html": "使用 <code>RegisterScriptFileSystem(asIScriptEngine*)</code> 注册。"
+  },
+  {
+    "id": 4,
+    "html": "<a class=\"anchor\" id=\"doc_addon_filesystem_1\"></a>\n公共 C++ 接口"
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"anchor\" id=\"doc_addon_filesystem_2\"></a>\n公共脚本接口"
+  },
+  {
+    "id": 6,
+    "html": "另请参阅"
+  },
+  {
+    "id": 7,
+    "html": "<a class=\"el\" href=\"doc_script_stdlib_filesystem.html\">filesystem</a> "
+  }
+]

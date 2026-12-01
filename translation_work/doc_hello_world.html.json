@@ -1,0 +1,62 @@
+[
+  {
+    "id": 0,
+    "html": "Your first script "
+  },
+  {
+    "id": 1,
+    "html": "This tutorial will show you the basics on how to configure the engine, compile a script, and then execute it. The code in this article is not complete, it only contains the relevant parts to explain the basic structure for using the script library. For complete source codes see the <a class=\"el\" href=\"doc_samples.html\">samples</a> that come with the SDK."
+  },
+  {
+    "id": 2,
+    "html": "In this tutorial a couple of add-ons are used to make the code easier. You are not required to use these in your own application, but they will most likely let you get your project up and running faster. You'll want to take a look at the rest of the <a class=\"el\" href=\"doc_addon.html\">add-ons</a> later on to see what else may be useful for you."
+  },
+  {
+    "id": 3,
+    "html": "Being an embedded scripting library there isn't much that AngelScript allows the scripts to do by themselves, so the first thing the application must do is to <a class=\"el\" href=\"doc_register_api.html\">register the interface</a> that the script will have to interact with the application. The interface may consist of functions, variables, and even complete classes."
+  },
+  {
+    "id": 4,
+    "html": "Pay special attention to how the <a class=\"el\" href=\"doc_compile_script.html#doc_compile_script_msg\">message callback</a> is registered right after the engine is created. The message callback is used by the engine to give human readable error messages when something isn't working as it should, e.g. a registration is done incorrectly, or a script has an error that fails to compile. While you still need to verify the return codes, the message callback can give you valuable information that will let you figure out what is wrong without much effort."
+  },
+  {
+    "id": 5,
+    "html": "After the engine has been configured, the next step is to compile the scripts that should be executed."
+  },
+  {
+    "id": 6,
+    "html": "The following is our script that will call the registered <span class=\"tt\">print</span> function to write <span class=\"tt\">Hello world</span> on the standard output stream. Let's say it's stored in the file <span class=\"tt\">test.as</span>."
+  },
+  {
+    "id": 7,
+    "html": "Here's the code for loading the script file and compiling it. The AngelScript engine itself doesn't have access to the filesystem so the loading the files has to be done by the application. Here we're going to use the <a class=\"el\" href=\"doc_addon_build.html\">script builder</a> add-on, which does the loading of the script files, and some preprocessing, such as handling #include directives."
+  },
+  {
+    "id": 8,
+    "html": "The last step is to identify the function that is to be called, and set up a context for executing it."
+  },
+  {
+    "id": 9,
+    "html": "The exception handling above is very basic. The application may also obtain information about line number, function, call stack, and even values of local and global variables if wanted."
+  },
+  {
+    "id": 10,
+    "html": "Don't forget to clean up after you're done with the engine."
+  },
+  {
+    "id": 11,
+    "html": "<a class=\"anchor\" id=\"doc_hello_world_1\"></a>\nHelper functions"
+  },
+  {
+    "id": 12,
+    "html": "The print function is implemented as a very simple wrapper on the printf function."
+  },
+  {
+    "id": 13,
+    "html": "See also"
+  },
+  {
+    "id": 14,
+    "html": "<a class=\"el\" href=\"doc_compile_script.html#doc_compile_script_msg\">Message callback</a>, <a class=\"el\" href=\"doc_addon_build.html\">Script builder</a>, <a class=\"el\" href=\"doc_addon_std_string.html\">string object</a>, <a class=\"el\" href=\"doc_samples.html\">Samples</a> "
+  }
+]

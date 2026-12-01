@@ -1,0 +1,62 @@
+[
+  {
+    "id": 0,
+    "html": "Shared script entities "
+  },
+  {
+    "id": 1,
+    "html": "If the application uses multiple script modules to control different parts of the application it may sometimes be beneficial to allow parts of the scripts to be shared between the script modules. The main benefits of shared entities is the reduced memory consumption, and the fact that the type of the shared entity is the same for the modules thus simplifying the information exchange between modules where this is used."
+  },
+  {
+    "id": 2,
+    "html": "Shared entities have a restriction in that they cannot access non-shared entities because the non-shared entities are exclusive to the script module in which they were compiled."
+  },
+  {
+    "id": 3,
+    "html": "<a class=\"anchor\" id=\"doc_script_shared_1\"></a>\nHow to declare shared entities"
+  },
+  {
+    "id": 4,
+    "html": "To declare a shared entity simply put the keyword 'shared' before the ordinary declaration, e.g."
+  },
+  {
+    "id": 5,
+    "html": "If the script tries to access any non-shared entity from within the shared entity then the compiler will give an error message."
+  },
+  {
+    "id": 6,
+    "html": "Obviously, in order to work the scripts in all modules that share the entity must implement the entity the same way. If this is not done, the compiler will give an error in the scripts that are compiled after the first script that implemented the shared entity."
+  },
+  {
+    "id": 7,
+    "html": "The easiest way to guarantee that the implementation is the same is by using the same source file, but this is not a requirement."
+  },
+  {
+    "id": 8,
+    "html": "<a class=\"anchor\" id=\"doc_script_shared_external\"></a>\nExternal shared entities"
+  },
+  {
+    "id": 9,
+    "html": "An alternative to declaring the full shared entity in each module is to declared the shared entity that is known to have been compiled before as external. This can shorten the script, both reducing the size of the source code and the time to compile it."
+  },
+  {
+    "id": 10,
+    "html": "To declare a shared entity as external, simply add the keyword 'external' before the declaration and end the statement with ';' after the signature that uniquely identifies the entity."
+  },
+  {
+    "id": 11,
+    "html": "When compiling a shared entity declared as external and the shared entity hasn't been compiled in any other module before it, the compiler will give an error message."
+  },
+  {
+    "id": 12,
+    "html": "<a class=\"anchor\" id=\"doc_script_shared_2\"></a>\nWhat can be shared"
+  },
+  {
+    "id": 13,
+    "html": "Currently only the <a class=\"el\" href=\"doc_script_class.html\">class</a>, <a class=\"el\" href=\"doc_global_interface.html\">interface</a>, <a class=\"el\" href=\"doc_script_func.html\">function</a>, <a class=\"el\" href=\"doc_global_enums.html\">enum</a>, and <a class=\"el\" href=\"doc_datatypes_funcptr.html\">funcdefs</a> entities can be shared."
+  },
+  {
+    "id": 14,
+    "html": "Future versions may allow <a class=\"el\" href=\"doc_global_variable.html\">global variables</a> to be shared too. "
+  }
+]

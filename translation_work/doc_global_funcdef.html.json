@@ -1,0 +1,18 @@
+[
+  {
+    "id": 0,
+    "html": "Funcdefs "
+  },
+  {
+    "id": 1,
+    "html": "Funcdefs are used to define a function signature that will be used to store pointers to functions with matching signatures. With this a function pointer can be created, which is able to store dynamic pointers that can be invoked at a later time as a normal function call."
+  },
+  {
+    "id": 2,
+    "html": "See also"
+  },
+  {
+    "id": 3,
+    "html": "<a class=\"el\" href=\"doc_datatypes_funcptr.html\">Function handles</a> for more information on how to use this "
+  }
+]

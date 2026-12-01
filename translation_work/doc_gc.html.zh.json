@@ -1,0 +1,66 @@
+[
+  {
+    "id": 0,
+    "html": "垃圾回收 "
+  },
+  {
+    "id": 1,
+    "html": "虽然 AngelScript 使用引用计数管理内存，但仍然需要垃圾回收器处理少数对象之间存在循环引用、导致引用计数无法归零的情况。默认情况下，每次创建参与垃圾回收的新对象时，AngelScript 都会自动执行几个增量回收步骤。这样既能自动销毁垃圾，又不会浪费时间或影响宿主应用程序的响应能力。"
+  },
+  {
+    "id": 2,
+    "html": "自动执行并不总能充分清理垃圾，例如脚本生成大量带循环引用的垃圾时。在这种情况下，宿主应用程序可能需要不时手动调用垃圾回收器。因此，建议宿主应用程序监控垃圾回收器的统计信息，并按需调整手动调用的频率。调用 <a class=\"el\" href=\"classas_i_script_engine.html#a166e6cdd0cb35bcfd942824d8e882783\">GetGCStatistics</a> 可以获取统计信息，包括垃圾回收器当前跟踪的对象数量、已销毁的对象数量，以及已检测出带循环引用的垃圾对象数量。"
+  },
+  {
+    "id": 3,
+    "html": "AngelScript 的垃圾回收器采用增量实现，可以每次运行很短的时间，而不必暂停整个宿主应用程序。因此，建议在正常事件处理过程中，至少安排一次对 <a class=\"el\" href=\"classas_i_script_engine.html#a17511a1de72ecdb836b974768f2ec422\">GarbageCollect</a>(<a class=\"el\" href=\"angelscript_8h.html#ac06582350753eb4d89d6ba9442eadf9da33a4cea43ee17e4f01bef742762e5af8\">asGC_ONE_STEP</a>) 的调用，也可以调用多次。具体调用次数取决于产生的垃圾量。"
+  },
+  {
+    "id": 4,
+    "html": "如果脚本产生了大量垃圾，但其中带循环引用的垃圾很少，宿主应用程序可以调用 <a class=\"el\" href=\"classas_i_script_engine.html#a17511a1de72ecdb836b974768f2ec422\">GarbageCollect</a>(<a class=\"el\" href=\"angelscript_8h.html#ac06582350753eb4d89d6ba9442eadf9da31e476bfb875b0f4fb209a3ef2540709\">asGC_FULL_CYCLE</a> | <a class=\"el\" href=\"angelscript_8h.html#ac06582350753eb4d89d6ba9442eadf9da61ab8361ad09823a287572d026efe7f1\">asGC_DESTROY_GARBAGE</a>)。该调用只销毁已知垃圾，而不尝试检测循环引用。它相对较快，因为垃圾回收器只需进行简单的局部检查，即可判断对象是否为不带循环引用的垃圾。"
+  },
+  {
+    "id": 5,
+    "html": "最后，如果宿主应用程序进入对响应速度要求不高的状态，可以考虑让垃圾回收器执行一个完整周期，一次清理所有垃圾。为此，调用 <a class=\"el\" href=\"classas_i_script_engine.html#a17511a1de72ecdb836b974768f2ec422\">GarbageCollect</a>(<a class=\"el\" href=\"angelscript_8h.html#ac06582350753eb4d89d6ba9442eadf9da31e476bfb875b0f4fb209a3ef2540709\">asGC_FULL_CYCLE</a>)。"
+  },
+  {
+    "id": 6,
+    "html": "如果不希望执行自动垃圾回收，例如在要求最高性能的关键内层循环中，只需调用 <a class=\"el\" href=\"classas_i_script_engine.html#a1bce4e5f573a2ca0ff55163e28f761dd\">SetEngineProperty</a>(<a class=\"el\" href=\"angelscript_8h.html#a53c2e8a74ade77c928316396394ebe0fa9b5d1d8ff5143a6a77dfd18143d87c7d\">asEP_AUTO_GARBAGE_COLLECT</a>, false) 即可关闭。"
+  },
+  {
+    "id": 7,
+    "html": "另请参阅"
+  },
+  {
+    "id": 8,
+    "html": "<a class=\"el\" href=\"doc_memory.html\">内存管理</a>"
+  },
+  {
+    "id": 9,
+    "html": "<a class=\"anchor\" id=\"doc_gc_circcallback\"></a>\n检测到循环引用时的回调"
+  },
+  {
+    "id": 10,
+    "html": "在项目测试阶段，应尽量找出会产生循环引用的场景，因为它们可能显著影响性能。虽然 <a class=\"el\" href=\"classas_i_script_engine.html#a166e6cdd0cb35bcfd942824d8e882783\">GetGCStatistics</a> 可以告知是否检测并销毁了循环引用，但它无法提供多少关于循环引用所涉及对象的具体信息。为帮助分析，宿主应用程序可以通过 <a class=\"el\" href=\"classas_i_script_engine.html#aac3d5b7c9920b4f98405a19e515ceb26\">SetCircularRefDetectedCallback</a> 设置回调，在检测到循环引用时接收通知。"
+  },
+  {
+    "id": 11,
+    "html": "调用此回调时，循环引用中的对象尚未被销毁，因此宿主应用程序可以检查其内容，获取有关创建位置和创建时机的重要线索。不过，此时绝不能尝试修改这些对象，否则会导致未定义行为，甚至可能使宿主应用程序崩溃。"
+  },
+  {
+    "id": 12,
+    "html": "<a class=\"anchor\" id=\"doc_gc_threads\"></a>\n垃圾回收与多线程"
+  },
+  {
+    "id": 13,
+    "html": "垃圾回收器本身是线程安全的，但要在多线程环境中安全使用它，宿主应用程序必须确保所有可能进入垃圾回收器的对象，都以线程安全的方式实现了<a class=\"el\" href=\"doc_gc_object.html\">垃圾回收行为</a>。"
+  },
+  {
+    "id": 14,
+    "html": "另请参阅"
+  },
+  {
+    "id": 15,
+    "html": "<a class=\"el\" href=\"doc_gc_object.html#doc_reg_gcref_4\">支持垃圾回收的对象与多线程</a> "
+  }
+]

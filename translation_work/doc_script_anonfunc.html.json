@@ -1,0 +1,26 @@
+[
+  {
+    "id": 0,
+    "html": "Anonymous functions "
+  },
+  {
+    "id": 1,
+    "html": "Anonymous functions, or lambdas as they are sometimes called, are functions that are declared locally for use with <a class=\"el\" href=\"doc_datatypes_funcptr.html\">function handles</a>."
+  },
+  {
+    "id": 2,
+    "html": "The following is a quick demonstration on how to use anonymous functions."
+  },
+  {
+    "id": 3,
+    "html": "The anonymous function takes on the signature of the function handle it is assigned to, so the type of the arguments and the return type doesn't have to be explicitly declared."
+  },
+  {
+    "id": 4,
+    "html": "It is not yet possible for anonymous functions to access variables declared in the same scope as the function, i.e. they cannot be used as closures."
+  },
+  {
+    "id": 5,
+    "html": "If there are multiple matching uses for the anonymous function it will be necessary to explicitly inform the parameter types, so the ambiguity can be resolved."
+  }
+]

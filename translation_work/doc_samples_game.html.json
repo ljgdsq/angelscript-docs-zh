@@ -1,0 +1,42 @@
+[
+  {
+    "id": 0,
+    "html": "Game "
+  },
+  {
+    "id": 1,
+    "html": "<b>Path:</b> /sdk/samples/game/"
+  },
+  {
+    "id": 2,
+    "html": "This sample shows one way of integrating the scripting library in a game engine. It is a simple game where the player is trying to avoid getting eaten by zombies. Each game object type has it's own script that controls its behaviour, these are loaded independently into separately modules."
+  },
+  {
+    "id": 3,
+    "html": "<a class=\"el\" href=\"classas_i_script_module.html\">asIScriptModule</a>"
+  },
+  {
+    "id": 4,
+    "html": "<a class=\"el\" href=\"classas_i_type_info.html#a444104ea5c96540bc700d6f5c8b97d34\">asITypeInfo::SetUserData</a>"
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"el\" href=\"doc_global_interface.html\">Interfaces</a>"
+  },
+  {
+    "id": 6,
+    "html": "<a class=\"el\" href=\"doc_script_class.html\">Script classes</a>"
+  },
+  {
+    "id": 7,
+    "html": "<a class=\"el\" href=\"doc_addon_build.html\">Script builder</a>"
+  },
+  {
+    "id": 8,
+    "html": "<a class=\"el\" href=\"doc_addon_handle.html\">ref object</a>"
+  },
+  {
+    "id": 9,
+    "html": "<a class=\"el\" href=\"doc_script_shared.html\">Shared script entities</a> "
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "id": 0,
+    "html": "socket object "
+  },
+  {
+    "id": 1,
+    "html": "<b>Path:</b> /sdk/add_on/scriptsocket/"
+  },
+  {
+    "id": 2,
+    "html": "The <code>CScriptSocket</code> provides an easy to use TCP socket for the scripts."
+  },
+  {
+    "id": 3,
+    "html": "Note"
+  },
+  {
+    "id": 4,
+    "html": "Currently this add-on only works on Windows."
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"anchor\" id=\"doc_addon_socket_1\"></a>\nPublic C++ interface"
+  },
+  {
+    "id": 6,
+    "html": "<a class=\"anchor\" id=\"doc_addon_socket_2\"></a>\nPublic script interface"
+  },
+  {
+    "id": 7,
+    "html": "See also"
+  },
+  {
+    "id": 8,
+    "html": "<a class=\"el\" href=\"doc_script_stdlib_socket.html\">socket in the script language</a> "
+  }
+]

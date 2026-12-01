@@ -1,0 +1,94 @@
+[
+  {
+    "id": 0,
+    "html": "Function overloading "
+  },
+  {
+    "id": 1,
+    "html": "Function overloading happens when more than one function with the same name is declared with different parameters. This is a useful feature when an operation needs to be able to work with different types of input, yet produce similar result."
+  },
+  {
+    "id": 2,
+    "html": "The compiler is able to resolve which function to call by matching the type of each argument expression to the function parameter, and eliminating the functions where there is no possible conversion available. The compiler will do this for each argument from first to last. When all arguments have been evaluated only one function should be the best match, otherwise the compiler will give an error about the impossibility to determine the correct function to call."
+  },
+  {
+    "id": 3,
+    "html": "The type of conversion that needs to be performed on the argument to get to the type of the parameter determines how well a function matches. The following list gives the order of how one type of conversion compares to another."
+  },
+  {
+    "id": 4,
+    "html": "no conversion needed"
+  },
+  {
+    "id": 5,
+    "html": "conversion to const"
+  },
+  {
+    "id": 6,
+    "html": "conversion of enum to integer of same size"
+  },
+  {
+    "id": 7,
+    "html": "conversion of enum to integer of different size"
+  },
+  {
+    "id": 8,
+    "html": "size of primitive type increases"
+  },
+  {
+    "id": 9,
+    "html": "size of primitive type decreases"
+  },
+  {
+    "id": 10,
+    "html": "signed integer to unsigned integer conversion"
+  },
+  {
+    "id": 11,
+    "html": "unsigned integer to signed integer conversion"
+  },
+  {
+    "id": 12,
+    "html": "integer type to float type"
+  },
+  {
+    "id": 13,
+    "html": "float type to integer type"
+  },
+  {
+    "id": 14,
+    "html": "reference cast"
+  },
+  {
+    "id": 15,
+    "html": "object to primitive conversion"
+  },
+  {
+    "id": 16,
+    "html": "conversion to object"
+  },
+  {
+    "id": 17,
+    "html": "variable argument type"
+  },
+  {
+    "id": 18,
+    "html": "Example:"
+  },
+  {
+    "id": 19,
+    "html": "For functions with output parameters, <span class=\"tt\">&amp;out</span>, the compiler will follow the same order. The exception is when the conversion from the argument type to the expression type is not possible, in which case that match is discarded. Example:"
+  },
+  {
+    "id": 20,
+    "html": "Observe that it is not possible to create overloads where the only difference is the return type. This is because the return type is not part of the selection criteria that the compiler uses to determine which function to call, the return type is just the result of the called function."
+  },
+  {
+    "id": 21,
+    "html": "The exceptions are <a class=\"el\" href=\"doc_script_class_ops.html#doc_script_class_conv\">opConv and opCast</a> where the compiler looks specifically at the return type to determine the match."
+  },
+  {
+    "id": 22,
+    "html": "Functions with variadic argument list, ..., will not match if there is another matching function without variadic argument list. "
+  }
+]

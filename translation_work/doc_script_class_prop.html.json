@@ -1,0 +1,70 @@
+[
+  {
+    "id": 0,
+    "html": "Property accessors "
+  },
+  {
+    "id": 1,
+    "html": "Note"
+  },
+  {
+    "id": 2,
+    "html": "The application can optionally <a class=\"el\" href=\"doc_adv_custom_options.html#doc_adv_custom_options_lang_mod\">turn off support for property accessors</a>, so you need to verify your application's manual to determine if this is supported for your application or not."
+  },
+  {
+    "id": 3,
+    "html": "Many times when working with properties it is necessary to make sure specific logic is followed when accessing them. An example would be to always send a notification when a property is modified, or computing the value of the property from other properties. By implementing property accessor methods for the properties this can be implemented by the class itself, making it easier for the one who accesses the properties."
+  },
+  {
+    "id": 4,
+    "html": "In AngelScript property accessors are declared with the following syntax:"
+  },
+  {
+    "id": 5,
+    "html": "Behind the scene the compiler transforms this into two methods with the name of the property and the prefixes <span class=\"tt\">get_</span> and <span class=\"tt\">set_</span>, and with the function decorator 'property'. The following generates the equivalent code, and is perfectly valid too:"
+  },
+  {
+    "id": 6,
+    "html": "If you implement the property accessors by explicitly writing the two methods you must make sure the return type of the get accessor and the parameter type of the set accessor match, otherwise the compiler will not know which is the correct type to use."
+  },
+  {
+    "id": 7,
+    "html": "For interfaces the first alternative is usually the preferred way of declaring the property accessors, as it gets quite short and easy to read."
+  },
+  {
+    "id": 8,
+    "html": "You can also leave out either the get or set accessor. If you leave out the set accessor, then the property will be read-only. If you leave out the get accessor, then the property will be write-only."
+  },
+  {
+    "id": 9,
+    "html": "Property accessors can also be implemented for global properties, which follows the same rules, except the functions are global."
+  },
+  {
+    "id": 10,
+    "html": "When the property accessors have been declared it is possible to access them like ordinary properties, and the compiler will automatically expand the expressions to the appropriate function calls, either <span class=\"tt\">set_</span> or <span class=\"tt\">get_</span> depending on how the property is used in the expression."
+  },
+  {
+    "id": 11,
+    "html": "Observe that as property accessors are actually a pair of methods rather than direct access to the value, some restrictions apply as to how they can be used in expressions that inspect and mutate in the same operation. Compound assignments can be used on property accessors if the owning object is a reference type, but not if the owning object is a value type. This is because the compiler must be able to guarantee that the object stays alive between the two calls to the get accessor and set accessor."
+  },
+  {
+    "id": 12,
+    "html": "The increment and decrement operators are currently not supported."
+  },
+  {
+    "id": 13,
+    "html": "In such cases the expression must be expanded so that the read and write operation are performed separately, e.g. the increment operator must be rewritten as follows:"
+  },
+  {
+    "id": 14,
+    "html": "<a class=\"anchor\" id=\"doc_script_class_prop_index\"></a>\nIndexed property accessors"
+  },
+  {
+    "id": 15,
+    "html": "Property accessors can be used to emulate a single property or an array of properties accessed through the index operator. Property accessors for indexed access work the same way as ordinary property accessors, except that they take an index argument. The get accessor should take the index argument as the only argument, and the set accessor should take the index argument as the first argument, and the new value as the second argument."
+  },
+  {
+    "id": 16,
+    "html": "Compound assignments currently doesn't work for indexed properties. "
+  }
+]

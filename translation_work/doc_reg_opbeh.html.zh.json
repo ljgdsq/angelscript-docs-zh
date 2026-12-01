@@ -1,0 +1,38 @@
+[
+  {
+    "id": 0,
+    "html": "注册运算符行为 "
+  },
+  {
+    "id": 1,
+    "html": "要让 AngelScript 知道如何处理宿主应用程序注册的类型，必须注册一些行为，例如内存管理行为。"
+  },
+  {
+    "id": 2,
+    "html": "内存管理行为在<a class=\"el\" href=\"doc_reg_basicref.html\">引用类型</a>和<a class=\"el\" href=\"doc_register_val_type.html\">值类型</a>的注册章节中介绍。"
+  },
+  {
+    "id": 3,
+    "html": "其他高级行为在<a class=\"el\" href=\"doc_advanced_api.html\">高级类型</a>中介绍。"
+  },
+  {
+    "id": 4,
+    "html": "大多数行为都实现为普通类方法，只是使用编译器能够识别的特定名称。"
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"anchor\" id=\"doc_reg_opbeh_1\"></a>\n运算符重载"
+  },
+  {
+    "id": 6,
+    "html": "AngelScript 中的所有运算符重载都实现为<a class=\"el\" href=\"doc_script_class_ops.html\">具有预定义名称的类方法</a>，而 C++ 既可使用类方法，也可使用全局函数。特别是二元运算符（即接受两个操作数的运算符），C++ 通常会将一种操作数顺序实现为类方法，将相反顺序实现为全局函数。"
+  },
+  {
+    "id": 7,
+    "html": "注册 C++ 运算符重载时，应使用<a class=\"el\" href=\"doc_register_func.html#doc_register_func_1\">如何获取宿主应用程序函数或方法的地址</a>中介绍的方法。"
+  },
+  {
+    "id": 8,
+    "html": "注册运算符重载的示例"
+  }
+]

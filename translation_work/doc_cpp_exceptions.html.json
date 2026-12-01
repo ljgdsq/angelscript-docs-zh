@@ -1,0 +1,42 @@
+[
+  {
+    "id": 0,
+    "html": "C++ exceptions and longjmp "
+  },
+  {
+    "id": 1,
+    "html": "<a class=\"anchor\" id=\"doc_cpp_exceptions_1\"></a>\nExceptions"
+  },
+  {
+    "id": 2,
+    "html": "Application functions and class methods registered with the script engine are allowed to throw C++ exceptions. The virtual machine will automatically catch any C++ exception, abort the script execution, and return control to the application."
+  },
+  {
+    "id": 3,
+    "html": "By default the VM has no way of distinguishing between different types of exceptions and will just give a standard exception string for all of them. If desired a <a class=\"el\" href=\"classas_i_script_engine.html#a7213c801fe5aee67e30145dfc70fc74a\">callback can be registered</a> with the engine to provide a translation of the exception type to a more informative exception string."
+  },
+  {
+    "id": 4,
+    "html": "See also"
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"el\" href=\"doc_addon_helpers.html\">GetExceptionInfo</a> helper function"
+  },
+  {
+    "id": 6,
+    "html": "Note"
+  },
+  {
+    "id": 7,
+    "html": "The ability to catch exceptions can be turned off by compiling the library with the AS_NO_EXCEPTIONS defined. If this is done, the application should not register any functions that may throw exceptions, as the end result will be undefined should an exception occur."
+  },
+  {
+    "id": 8,
+    "html": "<a class=\"anchor\" id=\"doc_cpp_exceptions_2\"></a>\nlongjmp"
+  },
+  {
+    "id": 9,
+    "html": "Some applications uses longjmp to do error handling. When performing a longjmp to a previously saved state, there is no chance for the code to do a cleanup of all that happened after the saved state. Because of that the application must not register functions that can perform a longjmp out from the function, as that can leave the virtual machine in an undefined state. "
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "id": 0,
+    "html": "Using namespaces "
+  },
+  {
+    "id": 1,
+    "html": "Namespaces can be used to group related functions and other entities together. Doing so avoids potential conflicts with other entities that happen to use the same name, but is otherwise unrelated."
+  },
+  {
+    "id": 2,
+    "html": "Namespaces can be used in the application registered interface, as well as in the <a class=\"el\" href=\"doc_global_namespace.html\">scripts</a>."
+  },
+  {
+    "id": 3,
+    "html": "<a class=\"anchor\" id=\"doc_adv_namespace_reg\"></a>\nRegistering the interface with namespaces"
+  },
+  {
+    "id": 4,
+    "html": "To register a function, or other entity in a specific namespace, the application should first call the method <a class=\"el\" href=\"classas_i_script_engine.html#a605f114814f1f64804c04391816d948b\">SetDefaultNamespace</a> to define the desired namespace. After that the registration follows the normal procedure as described in the <a class=\"el\" href=\"doc_register_api_topic.html\">chapter on registering the interface</a>."
+  },
+  {
+    "id": 5,
+    "html": "If desired nested namespaces can also be used by separating them with the scoping token, ::, e.g. SetDefaultNamespace(\"outer::inner\");"
+  },
+  {
+    "id": 6,
+    "html": "<a class=\"anchor\" id=\"doc_adv_namespace_enum\"></a>\nFinding entities in namespaces"
+  },
+  {
+    "id": 7,
+    "html": "As namespaces allow multiple declarations with the same signature, it is necessary to specify in which namespace a search for an entity is to be done. This is also done with the SetDefaultNamespace method. This applies to both the <a class=\"el\" href=\"classas_i_script_engine.html#a605f114814f1f64804c04391816d948b\">engine</a> and the <a class=\"el\" href=\"classas_i_script_module.html#ab8629af79cee8212d0d244314d36f42a\">module</a> interfaces."
+  }
+]

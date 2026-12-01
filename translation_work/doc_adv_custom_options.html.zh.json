@@ -1,0 +1,398 @@
+[
+  {
+    "id": 0,
+    "html": "自定义选项 "
+  },
+  {
+    "id": 1,
+    "html": "不同应用程序有不同需求。AngelScript 尽可能保持灵活，提供多种自定义选项，让脚本引擎更好地适应宿主应用程序。"
+  },
+  {
+    "id": 2,
+    "html": "<a class=\"anchor\" id=\"doc_adv_custom_options_reg_types\"></a>\n可注册的类型"
+  },
+  {
+    "id": 3,
+    "html": "即使是通常被视为脚本语言内置类型的 string、array 和其他容器类，在 AngelScript 中也由<a class=\"el\" href=\"doc_register_type.html\">宿主应用程序注册</a>。这样，宿主应用程序就能自行选择所需的具体实现。"
+  },
+  {
+    "id": 4,
+    "html": "如果希望直接使用现成实现，也可以选用<a class=\"el\" href=\"doc_addon_script.html\">扩展库提供的实现</a>。"
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"anchor\" id=\"doc_adv_custom_options_lang_mod\"></a>\n调整语言行为"
+  },
+  {
+    "id": 6,
+    "html": "引擎方法 <a class=\"el\" href=\"classas_i_script_engine.html#a1bce4e5f573a2ca0ff55163e28f761dd\">SetEngineProperty</a> 允许在运行时配置引擎的多种行为。"
+  },
+  {
+    "id": 7,
+    "html": "以下选项会改变脚本语言的部分规则："
+  },
+  {
+    "id": 8,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a53c2e8a74ade77c928316396394ebe0fabed7d49670612ec27227210021926692\">asEP_DISALLOW_EMPTY_LIST_ELEMENTS</a>"
+  },
+  {
+    "id": 9,
+    "html": "启用后，编译器不再允许初始化列表中出现空元素。例如，下面的写法将不再受支持："
+  },
+  {
+    "id": 10,
+    "html": "未启用时，空元素会保留为未初始化的值，与同类型的未初始化变量相同。"
+  },
+  {
+    "id": 11,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a53c2e8a74ade77c928316396394ebe0fa563bec877e91b0646c47197b2ae7ac0c\">asEP_DISALLOW_VALUE_ASSIGN_FOR_REF_TYPE</a>"
+  },
+  {
+    "id": 12,
+    "html": "启用后，编译器不再允许对引用类型使用值赋值运算符。这个限制看似严格，却能避免脚本编写者本想进行句柄赋值，结果误用了值赋值。引用类型通常也不应被复制，因此一般不会给正常使用带来问题。"
+  },
+  {
+    "id": 13,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a53c2e8a74ade77c928316396394ebe0fa8facaf887921a6b26e5a1f06e01ec37a\">asEP_ALLOW_UNSAFE_REFERENCES</a>"
+  },
+  {
+    "id": 14,
+    "html": "启用不安全引用后，基本类型和值类型也可以使用输入输出引用。这通常能像 C++ 等语言一样正常工作，但如果没有妥善保护引用，脚本就可能越界访问内存或导致崩溃。启用后，便不能再认为脚本运行在安全沙箱内。"
+  },
+  {
+    "id": 15,
+    "html": "启用此选项还会让表达式中的临时对象一直存活到整个表达式结束，而不是尽早销毁。这样，同一表达式中的函数调用便可以接收临时对象的引用，不会因对象过早销毁而使引用失效。"
+  },
+  {
+    "id": 16,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a53c2e8a74ade77c928316396394ebe0fa6dc1c33f9227c66f18fc0f95a0c798b2\">asEP_USE_CHARACTER_LITERALS</a>, <a class=\"el\" href=\"angelscript_8h.html#a53c2e8a74ade77c928316396394ebe0fa218fdf7e181bf9ee0498112f5a87c415\">asEP_ALLOW_MULTILINE_STRINGS</a>, <a class=\"el\" href=\"angelscript_8h.html#a53c2e8a74ade77c928316396394ebe0fa02405d96a12b81aa816986b22bf752c2\">asEP_SCRIPT_SCANNER</a>, <a class=\"el\" href=\"angelscript_8h.html#a53c2e8a74ade77c928316396394ebe0fab6daa2ae0c712da7f6f16d698305fba1\">asEP_STRING_ENCODING</a>"
+  },
+  {
+    "id": 17,
+    "html": "这些选项决定编译器如何处理字符串，详见<a class=\"el\" href=\"doc_strings.html\">自定义字符串类型</a>。"
+  },
+  {
+    "id": 18,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a53c2e8a74ade77c928316396394ebe0fa9658b61d2368cc84fe816c817444e0ba\">asEP_HEREDOC_TRIM_MODE</a>"
+  },
+  {
+    "id": 19,
+    "html": "此选项控制<a class=\"el\" href=\"doc_datatypes_strings.html\">heredoc 字符串</a>的空白裁剪方式：始终裁剪、仅在字符串跨多行时裁剪，或完全不裁剪。"
+  },
+  {
+    "id": 20,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a53c2e8a74ade77c928316396394ebe0fa77c3747503489ca122aa61276dae3c1f\">asEP_ALLOW_IMPLICIT_HANDLE_TYPES</a>"
+  },
+  {
+    "id": 21,
+    "html": "这是一个实验性选项。启用后，在脚本类名之前加上 @，就可以声明该类始终按句柄使用。该类型的所有变量都会成为句柄，赋值运算符也始终执行句柄赋值。"
+  },
+  {
+    "id": 22,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a53c2e8a74ade77c928316396394ebe0fa90adb1e54ce0217235545941daa2dccd\">asEP_REQUIRE_ENUM_SCOPE</a>"
+  },
+  {
+    "id": 23,
+    "html": "启用后，使用任何枚举值时，都必须通过作用域运算符加上枚举类型名进行限定。"
+  },
+  {
+    "id": 24,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a53c2e8a74ade77c928316396394ebe0facc694c9d52274a113262ebf5984f20ad\">asEP_PROPERTY_ACCESSOR_MODE</a>"
+  },
+  {
+    "id": 25,
+    "html": "默认情况下，如果将<a class=\"el\" href=\"doc_script_class_prop.html\">虚拟属性访问器</a>声明为独立函数，就必须用 'property' 关键字标记，否则编译器不会将它们视为虚拟属性。这项规则从 2.33.1 开始采用。"
+  },
+  {
+    "id": 26,
+    "html": "此前，只要函数签名符合要求，编译器就会自动将带 'get_' 或 'set_' 前缀的函数识别为属性访问器。有时开发者只是碰巧使用了这些名称，并不打算提供虚拟属性，这就会导致意外行为。"
+  },
+  {
+    "id": 27,
+    "html": "为了兼容旧脚本，仍可将 asEP_PROPERTY_ACCESSOR_MODE 设为 2，恢复上述自动识别行为。"
+  },
+  {
+    "id": 28,
+    "html": "设为 0 可完全禁用虚拟属性访问器。"
+  },
+  {
+    "id": 29,
+    "html": "设为 1 时，仅允许已注册的宿主函数充当属性访问器，而且不要求 'property' 关键字。"
+  },
+  {
+    "id": 30,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a53c2e8a74ade77c928316396394ebe0fab81c81f4fdeb616dd6487da48a0c3456\">asEP_DISALLOW_GLOBAL_VARS</a>"
+  },
+  {
+    "id": 31,
+    "html": "宿主应用程序可以完全禁止脚本声明全局变量。如果需要严格控制脚本可以持久保存哪些数据，这个选项会很有用。<br>\n"
+  },
+  {
+    "id": 32,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a53c2e8a74ade77c928316396394ebe0fa6d80b60995ad046918b2376d7d79f2af\">asEP_ALWAYS_IMPL_DEFAULT_CONSTRUCT</a>"
+  },
+  {
+    "id": 33,
+    "html": "此属性决定是否自动为类生成默认构造函数。设为 0（默认）时遵循<a class=\"el\" href=\"doc_script_class_construct.html#doc_script_class_construct_auto\">语言规范</a>；设为 1 时始终生成；设为 2 时不生成。"
+  },
+  {
+    "id": 34,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a53c2e8a74ade77c928316396394ebe0fac4fe80e571abe858a854ee416a18174c\">asEP_ALWAYS_IMPL_DEFAULT_COPY_CONSTRUCT</a>"
+  },
+  {
+    "id": 35,
+    "html": "此属性决定是否自动为类生成拷贝构造函数。设为 0（默认）时遵循<a class=\"el\" href=\"doc_script_class_construct.html#doc_script_class_construct_auto\">语言规范</a>；设为 1 时始终生成；设为 2 时不生成。"
+  },
+  {
+    "id": 36,
+    "html": "2.37.0 之前不会自动生成拷贝构造函数。原文建议在需要向后兼容时将此项设为 0。（译注：原文此处的 0 与上文说明不符；按本版本引擎实现，0 会按语言规则自动生成拷贝构造函数，若要禁止自动生成以兼容旧行为，应设为 2。）"
+  },
+  {
+    "id": 37,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a53c2e8a74ade77c928316396394ebe0fa06863b2383c5e7b96ad9920dabe62de3\">asEP_ALWAYS_IMPL_DEFAULT_COPY</a>"
+  },
+  {
+    "id": 38,
+    "html": "此属性决定是否自动为类生成复制赋值运算符。设为 0（默认）时遵循<a class=\"el\" href=\"doc_script_class_ops.html#doc_script_class_assign_ops_auto\">语言规范</a>；设为 1 时始终生成；设为 2 时不生成。"
+  },
+  {
+    "id": 39,
+    "html": "2.37.0 之前始终自动生成复制赋值运算符。如需兼容旧版本，请将此项设为 1。"
+  },
+  {
+    "id": 40,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a53c2e8a74ade77c928316396394ebe0fa9c876445c7d138ad096705fc18f311d1\">asEP_ALTER_SYNTAX_NAMED_ARGS</a>"
+  },
+  {
+    "id": 41,
+    "html": "设为 1 或 2 时，编译器也允许用 '=' 代替 ':' 来<a class=\"el\" href=\"doc_expressions.html#function\">在函数调用中指定实参名</a>。设为 1 时会给出警告，提醒脚本编写者改为正确的 ':'；设为 2 时，两种写法都会被直接接受，不产生警告。"
+  },
+  {
+    "id": 42,
+    "html": "用 '=' 指定实参名容易造成混淆，尤其是在存在同名变量时：脚本编写者可能以为自己在修改变量，实际上只是指定了实参对应的形参名。"
+  },
+  {
+    "id": 43,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a53c2e8a74ade77c928316396394ebe0fae6af9c6963372e11c6da873868f594cd\">asEP_DISABLE_INTEGER_DIVISION</a>"
+  },
+  {
+    "id": 44,
+    "html": "此选项改变 / 和 /= 的默认行为。设为 true 时，整数除法会改成浮点除法，例如 1/2 == 0.5，而不再是 1/2 == 0。"
+  },
+  {
+    "id": 45,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a53c2e8a74ade77c928316396394ebe0faa6f88a81f5706542acb94f3c470ac3f3\">asEP_PRIVATE_PROP_AS_PROTECTED</a>"
+  },
+  {
+    "id": 46,
+    "html": "设为 true 时，编译器不会禁止派生类访问从基类继承的私有属性，只会给出警告。"
+  },
+  {
+    "id": 47,
+    "html": "此选项用于兼容 2.19.1 到 2.30.0 之间编写的脚本。2.19.1 引入私有属性，但当时其行为更接近 protected；从 2.30.0 起，私有属性才改为其他语言中常见的规则，即不允许派生类访问。"
+  },
+  {
+    "id": 48,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a53c2e8a74ade77c928316396394ebe0fa651f1843c922a61ccee5c81fac58e4d1\">asEP_ALLOW_UNICODE_IDENTIFIERS</a>"
+  },
+  {
+    "id": 49,
+    "html": "设为 true 时，编译器允许标识符包含字节值大于 127 的字符。因此，脚本使用 UTF-8 编码时，可以在标识符中使用非 ASCII 字符并正常编译。"
+  },
+  {
+    "id": 50,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a53c2e8a74ade77c928316396394ebe0fa306fee7f4e1fc0f6d43657e26fc7b045\">asEP_IGNORE_DUPLICATE_SHARED_INTF</a>"
+  },
+  {
+    "id": 51,
+    "html": "启用后，编译器会接受模块中共享接口的重复声明，不再报告错误。此选项用于兼容 2.35.0。"
+  },
+  {
+    "id": 52,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a53c2e8a74ade77c928316396394ebe0fa2098bed5a86ea7f6ba9400d94cf93017\">asEP_BOOL_CONVERSION_MODE</a>"
+  },
+  {
+    "id": 53,
+    "html": "默认只会通过值类型的 opImplConv 隐式转换为布尔值。设为 1 后，在条件判断等需要布尔值的场景中，编译器也会尝试使用显式转换运算符 opConv，引用类型也适用。"
+  },
+  {
+    "id": 54,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a53c2e8a74ade77c928316396394ebe0fa04a74c4ec6b6d49a84b58b28e9beb8dc\">asEP_FOREACH_SUPPORT</a>"
+  },
+  {
+    "id": 55,
+    "html": "关闭此属性会禁用<a class=\"el\" href=\"doc_script_statements.html#while\">foreach 循环</a>。此选项用于兼容 2.38.0 之前的脚本，因为旧脚本可能已经将保留关键字 <span class=\"tt\">foreach</span> 用作标识符。"
+  },
+  {
+    "id": 56,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a53c2e8a74ade77c928316396394ebe0fa8590cbf6d36f2f4fa86f6a7a7e807a09\">asEP_MEMBER_INIT_MODE</a>"
+  },
+  {
+    "id": 57,
+    "html": "设为 0 时，在声明中指定了初始化表达式的类成员总会在 super() 调用之后初始化，而且不允许在构造函数体内显式初始化成员。设为 1（默认）时，按<a class=\"el\" href=\"doc_script_class_memberinit.html\">类成员初始化</a>所述的规则处理。此选项用于兼容 2.38.0 之前的版本。"
+  },
+  {
+    "id": 58,
+    "html": "<a class=\"anchor\" id=\"doc_adv_custom_options_engine\"></a>\n引擎行为"
+  },
+  {
+    "id": 59,
+    "html": "<a class=\"el\" href=\"classas_i_script_engine.html#a1bce4e5f573a2ca0ff55163e28f761dd\">SetEngineProperty</a> 还提供以下选项，用于调整引擎自身的行为。"
+  },
+  {
+    "id": 60,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a53c2e8a74ade77c928316396394ebe0fab441e1bdd7488bbe8f6dfa9c6b80e4fc\">asEP_MAX_NESTED_CALLS</a>"
+  },
+  {
+    "id": 61,
+    "html": "此属性限制引擎允许的递归嵌套调用层数。这里的“嵌套调用”是指脚本调用已注册的宿主函数，而宿主函数又调用另一个脚本函数；第二次脚本调用即为嵌套调用。"
+  },
+  {
+    "id": 62,
+    "html": "默认最多允许 100 层嵌套调用。"
+  },
+  {
+    "id": 63,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a53c2e8a74ade77c928316396394ebe0fa6159294272e4d20dd4b35359a25f3ac6\">asEP_OPTIMIZE_BYTECODE</a>"
+  },
+  {
+    "id": 64,
+    "html": "此选项通常只用于测试库。不过，如果脚本编译耗时过长，也可以将其设为 false，关闭字节码优化阶段。"
+  },
+  {
+    "id": 65,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a53c2e8a74ade77c928316396394ebe0fabf1577418b716c92f0a85be3e2617243\">asEP_COPY_SCRIPT_SECTIONS</a>"
+  },
+  {
+    "id": 66,
+    "html": "如果传给引擎的脚本片段已经存放在稳定的内存区域中，可以关闭此选项，减少额外的动态内存占用。但必须保证在模块构建完成前，既不修改也不释放这些脚本片段。"
+  },
+  {
+    "id": 67,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a53c2e8a74ade77c928316396394ebe0fa1ab4c8f8734f0d90bee4005afd810f83\">asEP_MAX_STACK_SIZE</a>, <a class=\"el\" href=\"angelscript_8h.html#a53c2e8a74ade77c928316396394ebe0fa6d74b8325be718ace661484f1e8e7fb1\">asEP_INIT_STACK_SIZE</a>, <a class=\"el\" href=\"angelscript_8h.html#a53c2e8a74ade77c928316396394ebe0fa4d8ec81a881162a1f0689b56ba864346\">asEP_MAX_CALL_STACK_SIZE</a>, <a class=\"el\" href=\"angelscript_8h.html#a53c2e8a74ade77c928316396394ebe0faabb0261a40d98af8a0f6d38c2150a4e8\">asEP_INIT_CALL_STACK_SIZE</a>"
+  },
+  {
+    "id": 68,
+    "html": "脚本上下文的数据栈会在执行时按需增长，默认没有大小限制。可以用 asEP_MAX_STACK_SIZE 设置上限，单位为字节，但这只是近似限制。例如设为 1MB，并不保证栈恰好增长到 1MB 时停止，但可以保证不会超出太多。"
+  },
+  {
+    "id": 69,
+    "html": "如果上下文尝试将栈增长到超过允许的大小，就会中止执行并产生“栈溢出”脚本异常。"
+  },
+  {
+    "id": 70,
+    "html": "调用栈同样按需增长，默认也没有大小限制。可以通过 asEP_MAX_CALL_STACK_SIZE 设置上限，此处的单位是函数调用次数。"
+  },
+  {
+    "id": 71,
+    "html": "有时也适合预先设置初始栈大小，例如已知需要较大的栈，或希望避免执行期间再分配内存。可分别使用 asEP_INIT_STACK_SIZE 设置数据栈初始大小、asEP_INIT_CALL_STACK_SIZE 设置调用栈初始大小。"
+  },
+  {
+    "id": 72,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a53c2e8a74ade77c928316396394ebe0fa73b396e4ea6376f0962d19add962bd91\">asEP_BUILD_WITHOUT_LINE_CUES</a>"
+  },
+  {
+    "id": 73,
+    "html": "此选项能略微加快脚本执行，详见<a class=\"el\" href=\"doc_finetuning.html#doc_finetuning_3\">编译时不生成行提示指令</a>。"
+  },
+  {
+    "id": 74,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a53c2e8a74ade77c928316396394ebe0facac241d97facce4eaf9e5b0ca40dfcf1\">asEP_INIT_GLOBAL_VARS_AFTER_BUILD</a>"
+  },
+  {
+    "id": 75,
+    "html": "默认情况下，脚本模块的全局变量会在脚本构建完成后立即初始化。有时需要推迟这一过程，例如要调试初始化代码、制作离线编译器，或在初始化前额外检查变量，确保脚本没有声明不允许使用的变量。"
+  },
+  {
+    "id": 76,
+    "html": "另请参阅"
+  },
+  {
+    "id": 77,
+    "html": "<a class=\"el\" href=\"doc_adv_precompile.html\">预编译字节码</a>"
+  },
+  {
+    "id": 78,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a53c2e8a74ade77c928316396394ebe0fa7ff74f4afa490b55839daaf217cf898c\">asEP_INCLUDE_JIT_INSTRUCTIONS</a>"
+  },
+  {
+    "id": 79,
+    "html": "为了正确进行 JIT 编译，字节码需要包含提示，标明何时从虚拟机解释执行切换到 JIT 生成的代码。默认关闭此选项，以免增加无用的字节码开销；启用 JIT 时，直接执行机器码带来的性能收益可以抵消这部分开销。"
+  },
+  {
+    "id": 80,
+    "html": "另请参阅"
+  },
+  {
+    "id": 81,
+    "html": "<a class=\"el\" href=\"doc_adv_jit.html\">如何实现 JIT 编译器</a>"
+  },
+  {
+    "id": 82,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a53c2e8a74ade77c928316396394ebe0fa530e8d9576f94a258446c5fb9b7bd7a5\">asEP_EXPAND_DEF_ARRAY_TO_TMPL</a>"
+  },
+  {
+    "id": 83,
+    "html": "此选项决定<a class=\"el\" href=\"classas_i_script_engine.html#ac9451feece1297eba8d1649036039e82\">默认数组类型</a>在编译器消息和函数声明中的显示方式，例如显示为 int[]，还是 array&lt;int&gt;。"
+  },
+  {
+    "id": 84,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a53c2e8a74ade77c928316396394ebe0fa9b5d1d8ff5143a6a77dfd18143d87c7d\">asEP_AUTO_GARBAGE_COLLECT</a>"
+  },
+  {
+    "id": 85,
+    "html": "默认情况下，AngelScript 会在宿主应用程序调用脚本时执行增量垃圾回收。这会带来少量开销，一般可以接受。如果宿主应用程序需要将这些 CPU 时间用于其他工作，可以关闭自动回收，等有空闲时间时再主动执行垃圾回收。"
+  },
+  {
+    "id": 86,
+    "html": "另请参阅"
+  },
+  {
+    "id": 87,
+    "html": "<a class=\"el\" href=\"doc_gc.html\">垃圾回收</a>"
+  },
+  {
+    "id": 88,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a53c2e8a74ade77c928316396394ebe0fac7f5fcb3f1b480f0beead81ccf6750dd\">asEP_DISABLE_SCRIPT_CLASS_GC</a>"
+  },
+  {
+    "id": 89,
+    "html": "默认情况下，编译器会识别可能形成循环引用的脚本类，并为其启用垃圾检测。如果确定不会形成循环引用，或脚本会自行解除循环引用，可以关闭此功能以提高性能。"
+  },
+  {
+    "id": 90,
+    "html": "另请参阅"
+  },
+  {
+    "id": 91,
+    "html": "<a class=\"el\" href=\"doc_gc.html\">垃圾回收</a>"
+  },
+  {
+    "id": 92,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a53c2e8a74ade77c928316396394ebe0fadd96da828860b5de2352de07c2456633\">asEP_COMPILER_WARNINGS</a>"
+  },
+  {
+    "id": 93,
+    "html": "此属性可以关闭编译器警告，或将警告视为错误。"
+  },
+  {
+    "id": 94,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a53c2e8a74ade77c928316396394ebe0fa58fa0f29330923b24ab795e7c6ada52e\">asEP_GENERIC_CALL_MODE</a>"
+  },
+  {
+    "id": 95,
+    "html": "默认情况下，<a class=\"el\" href=\"doc_generic.html\">通用调用约定</a>与原生调用约定采用相同的句柄引用计数规则：传入函数的句柄如果标记为自动句柄，就会自动释放其持有的对象引用；返回的句柄如果标记为自动句柄，就会增加所引用对象的引用计数。"
+  },
+  {
+    "id": 96,
+    "html": "如需兼容 2.33.0 之前的行为，请设为 0。此时，通用调用约定总会释放通过实参接收的句柄引用，而且不会增加返回句柄的引用计数。"
+  },
+  {
+    "id": 97,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a53c2e8a74ade77c928316396394ebe0fa2d9111cf683634f0c9652da78e6bfdfe\">asEP_NO_DEBUG_OUTPUT</a>"
+  },
+  {
+    "id": 98,
+    "html": "使用 AS_DEBUG 构建库时，默认会向 AS_DEBUG 文件夹写入调试输出。启用此属性可关闭这些输出。 "
+  }
+]

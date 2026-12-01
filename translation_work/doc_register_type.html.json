@@ -1,0 +1,34 @@
+[
+  {
+    "id": 0,
+    "html": "Registering an object type "
+  },
+  {
+    "id": 1,
+    "html": "The are two principal paths to take when registering a new type, either the type is a reference type that is located in dynamic memory, or the type is a value type that is located on the stack or locally as members of other objects. A reference type support object handles (unless restricted by application) but cannot be passed by value to application registered functions, a value type doesn't support handles and can be passed by value or reference to application registered functions."
+  },
+  {
+    "id": 2,
+    "html": "There is no given rule when to use one or the other, but in general you'll use reference types when the type must be able to outlive the scope in which it is created, and value types when the type is normally used to perform quick calculations after which the object can be discarded. If the type is large or complex, then it is likely it should be a reference type."
+  },
+  {
+    "id": 3,
+    "html": "<a class=\"el\" href=\"doc_reg_basicref.html\">Registering a reference type</a>"
+  },
+  {
+    "id": 4,
+    "html": "<a class=\"el\" href=\"doc_register_val_type.html\">Registering a value type</a>"
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"el\" href=\"doc_reg_opbeh.html\">Registering operator behaviours</a>"
+  },
+  {
+    "id": 6,
+    "html": "<a class=\"el\" href=\"doc_reg_objmeth.html\">Registering object methods</a>"
+  },
+  {
+    "id": 7,
+    "html": "<a class=\"el\" href=\"doc_reg_objprop.html\">Registering object properties</a> "
+  }
+]

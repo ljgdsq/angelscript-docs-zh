@@ -1,0 +1,54 @@
+[
+  {
+    "id": 0,
+    "html": "上下文管理器 "
+  },
+  {
+    "id": 1,
+    "html": "<b>路径：</b> /sdk/add_on/contextmgr/"
+  },
+  {
+    "id": 2,
+    "html": "<code>CContextMgr</code> 类用于管理多个交替执行的脚本，既支持<a class=\"el\" href=\"doc_adv_concurrent.html\">并发脚本线程</a>，也支持<a class=\"el\" href=\"doc_adv_coroutine.html\">协程</a>。"
+  },
+  {
+    "id": 3,
+    "html": "如果宿主应用程序不需要多个上下文，即每个脚本总是在下一个脚本开始执行前就已执行完毕，那么就不需要此类。"
+  },
+  {
+    "id": 4,
+    "html": "上下文管理器使用 <a class=\"el\" href=\"classas_i_script_engine.html#a14fcb46b5193d8fd43680a5513d60200\">asIScriptEngine::RequestContext</a>，以利用引擎中注册的上下文回调，例如用于调试或上下文池管理的回调。"
+  },
+  {
+    "id": 5,
+    "html": "可以使用多个上下文管理器。例如，一组脚本控制游戏中的对象，另一组脚本控制 GUI 元素，就可以分别由不同的上下文管理器管理。"
+  },
+  {
+    "id": 6,
+    "html": "请注意，上下文管理器类并未针对多线程设计。如果宿主应用程序需要从多个线程执行脚本，务必谨慎处理。"
+  },
+  {
+    "id": 7,
+    "html": "另请参阅"
+  },
+  {
+    "id": 8,
+    "html": "有关用法，请参阅<a class=\"el\" href=\"doc_samples_concurrent.html\">并发脚本</a>和<a class=\"el\" href=\"doc_samples_corout.html\">协程</a>示例"
+  },
+  {
+    "id": 9,
+    "html": "<a class=\"anchor\" id=\"doc_addon_ctxmgr_1\"></a>\n公共 C++ 接口"
+  },
+  {
+    "id": 10,
+    "html": "<a class=\"anchor\" id=\"doc_addon_ctxmgr_2\"></a>\n公共脚本接口"
+  },
+  {
+    "id": 11,
+    "html": "另请参阅"
+  },
+  {
+    "id": 12,
+    "html": "<a class=\"el\" href=\"doc_script_stdlib_coroutine.html\">协程</a> "
+  }
+]

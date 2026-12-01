@@ -1,0 +1,30 @@
+[
+  {
+    "id": 0,
+    "html": "Application modules "
+  },
+  {
+    "id": 1,
+    "html": "<a class=\"el\" href=\"doc_addon_build.html\">Script builder</a>"
+  },
+  {
+    "id": 2,
+    "html": "<a class=\"el\" href=\"doc_addon_ctxmgr.html\">Context manager</a>"
+  },
+  {
+    "id": 3,
+    "html": "<a class=\"el\" href=\"doc_addon_debugger.html\">Debugger</a>"
+  },
+  {
+    "id": 4,
+    "html": "<a class=\"el\" href=\"doc_addon_serializer.html\">Serializer</a>"
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"el\" href=\"doc_addon_helpers.html\">Helper functions</a>"
+  },
+  {
+    "id": 6,
+    "html": "<a class=\"el\" href=\"doc_addon_autowrap.html\">Automatic wrapper functions</a> "
+  }
+]

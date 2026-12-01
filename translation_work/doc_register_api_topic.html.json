@@ -1,0 +1,26 @@
+[
+  {
+    "id": 0,
+    "html": "Registering the application interface "
+  },
+  {
+    "id": 1,
+    "html": "<a class=\"el\" href=\"doc_register_api.html\">What can be registered</a>"
+  },
+  {
+    "id": 2,
+    "html": "<a class=\"el\" href=\"doc_register_func.html\">Registering a function</a>"
+  },
+  {
+    "id": 3,
+    "html": "<a class=\"el\" href=\"doc_register_prop.html\">Registering global properties</a>"
+  },
+  {
+    "id": 4,
+    "html": "<a class=\"el\" href=\"doc_register_type.html\">Registering an object type</a>"
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"el\" href=\"doc_advanced_api.html\">Advanced application interface</a> "
+  }
+]

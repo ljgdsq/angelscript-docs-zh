@@ -1,0 +1,22 @@
+[
+  {
+    "id": 0,
+    "html": "概述 "
+  },
+  {
+    "id": 1,
+    "html": "AngelScript 围绕<a class=\"el\" href=\"classas_i_script_engine.html\">引擎</a>组织。宿主应用程序应向引擎<a class=\"el\" href=\"doc_register_api.html\">注册</a>可供脚本使用的<a class=\"el\" href=\"doc_register_func.html\">函数</a>、<a class=\"el\" href=\"doc_register_prop.html\">属性</a>，甚至<a class=\"el\" href=\"doc_register_type.html\">类型</a>。脚本随后被编译为<a class=\"el\" href=\"doc_module.html\">模块</a>；根据需求，宿主应用程序可以使用一个或多个模块。宿主应用程序还可以通过<a class=\"el\" href=\"doc_adv_access_mask.html\">访问配置</a>向各模块开放不同接口。当宿主应用程序使用多种脚本时，例如 GUI 脚本、AI 控制脚本等，这一点尤其有用。"
+  },
+  {
+    "id": 2,
+    "html": "由于脚本会编译为字节码，AngelScript 还提供了虚拟机，也称为<a class=\"el\" href=\"classas_i_script_context.html\">脚本上下文</a>，用于<a class=\"el\" href=\"doc_call_script_func.html\">执行</a>字节码。宿主应用程序可以同时拥有任意数量的脚本上下文，不过大多数应用程序可能只需要一个。上下文支持<a class=\"el\" href=\"classas_i_script_context.html#ad4ac8be3586c46069b5870e40c86544a\">暂停</a>执行并在之后恢复，因此宿主应用程序很容易实现<a class=\"el\" href=\"doc_adv_concurrent.html\">并发脚本</a>和<a class=\"el\" href=\"doc_adv_coroutine.html\">协程</a>等功能。脚本上下文还提供了提取运行时信息的接口，可用于<a class=\"el\" href=\"doc_debug.html\">调试</a>脚本。"
+  },
+  {
+    "id": 3,
+    "html": "<a class=\"el\" href=\"doc_script.html\">脚本语言</a>以广为人知的 C++ 语法以及 Java、C#、D 等较现代语言的语法为基础。熟悉这些语言，或熟悉 JavaScript、ActionScript 等语法相近的脚本语言的人，应该都能很快适应 AngelScript。与大多数脚本语言不同，AngelScript 是强类型语言，减少了运行时判断值的实际类型的需要，因此代码执行更快，与宿主应用程序的交互也更顺畅。"
+  },
+  {
+    "id": 4,
+    "html": "AngelScript 的<a class=\"el\" href=\"doc_memory.html\">内存管理</a>以引用计数为基础，并通过增量式<a class=\"el\" href=\"doc_gc.html\">垃圾回收器</a>检测和释放存在循环引用的对象。这样既能控制内存管理，也不会在垃圾回收器释放内存时造成宿主应用程序长时间停顿。 "
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "id": 0,
+    "html": "ref "
+  },
+  {
+    "id": 1,
+    "html": "Note"
+  },
+  {
+    "id": 2,
+    "html": "<code>ref</code> is only available in the scripts if the application <a class=\"el\" href=\"doc_addon_handle.html\">registers the support for it</a>."
+  },
+  {
+    "id": 3,
+    "html": "The <code>ref</code> type works like a generic object handle. Normally a <a class=\"el\" href=\"doc_datatypes_obj.html#handles\">handle</a> can only refer to objects of a specific type or those related to it, however not all object types are related, and this is where <code>ref</code> comes in. Being completely generic it can refer to any object type (as long as it is a <a class=\"el\" href=\"doc_datatypes_obj.html\">reference type</a>)."
+  },
+  {
+    "id": 4,
+    "html": "<a class=\"anchor\" id=\"doc_datatypes_ref_addon\"></a>\nSupporting ref object"
+  },
+  {
+    "id": 5,
+    "html": "The ref object supports only a few operators as it is just a place holder for handles."
+  },
+  {
+    "id": 6,
+    "html": "<a class=\"anchor\" id=\"doc_datatypes_ref_addon_ops\"></a>\nOperators"
+  },
+  {
+    "id": 7,
+    "html": "<b>@= handle assignment</b><br>\n"
+  },
+  {
+    "id": 8,
+    "html": "The handle assignment operator is used to set the object that the referred to by the ref type."
+  },
+  {
+    "id": 9,
+    "html": "<b>is, !is identity operator</b><br>\n"
+  },
+  {
+    "id": 10,
+    "html": "The identity operators are used to compare the address of the object referred to by the ref type."
+  },
+  {
+    "id": 11,
+    "html": "<b>cast&lt;type&gt; cast operator</b><br>\n"
+  },
+  {
+    "id": 12,
+    "html": "The cast operator is used to perform a dynamic cast to the desired type. If the type is not compatible with the object referred to by the ref type this will return null. "
+  }
+]

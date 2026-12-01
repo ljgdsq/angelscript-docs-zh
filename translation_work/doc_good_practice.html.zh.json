@@ -1,0 +1,50 @@
+[
+  {
+    "id": 0,
+    "html": "良好实践 "
+  },
+  {
+    "id": 1,
+    "html": "本文介绍一些良好实践，帮助您更快上手，并在出现问题时更容易找到解决办法。"
+  },
+  {
+    "id": 2,
+    "html": "<a class=\"anchor\" id=\"doc_checkretval\"></a>\n始终检查注册操作的返回值"
+  },
+  {
+    "id": 3,
+    "html": "配置脚本引擎时，应始终检查返回值，至少在调试模式下如此。所有错误码都是负数，因此只需使用 <code>assert( r &gt;= 0 )</code>（r 为返回值），即可定位配置失败的位置。"
+  },
+  {
+    "id": 4,
+    "html": "如果配置过程中有函数调用失败，<a class=\"el\" href=\"classas_i_script_module.html#a8acf107194c5f079d7f7507309ebe613\">Build</a> 方法就一定会失败，并返回 <a class=\"el\" href=\"angelscript_8h.html#a6e2a1647f02f2c5da931bab09e860f54a7416ebaf18f32e180595fb366a072754\">asINVALID_CONFIGURATION</a>。除非事先检查了所有配置调用的错误码，否则将无法确定具体出了什么问题。"
+  },
+  {
+    "id": 5,
+    "html": "引擎注册操作可以放心使用 <code>assert()</code> 检查，因为函数调用失败时，引擎会将内部状态设为配置无效。即使在发布模式下，也会在构建脚本时发现注册失败。"
+  },
+  {
+    "id": 6,
+    "html": "<a class=\"anchor\" id=\"doc_usemsgcallbck\"></a>\n使用消息回调接收详细错误信息"
+  },
+  {
+    "id": 7,
+    "html": "各注册函数、<a class=\"el\" href=\"classas_i_script_module.html#a8acf107194c5f079d7f7507309ebe613\">Build</a> 和 <a class=\"el\" href=\"classas_i_script_module.html#a1258d7cfeed965f36ba312beeb49e81c\">CompileFunction</a> 的返回码只能说明发生了问题，不能说明具体原因。要帮助确定问题所在，应使用消息回调。脚本库会通过消息，以清晰的文字说明错误或警告。"
+  },
+  {
+    "id": 8,
+    "html": "有关消息回调的更多信息，请参阅<a class=\"el\" href=\"doc_compile_script.html#doc_compile_script_msg\">消息回调</a>。"
+  },
+  {
+    "id": 9,
+    "html": "<a class=\"anchor\" id=\"doc_checkexceptions\"></a>\n执行脚本函数后始终检查返回值"
+  },
+  {
+    "id": 10,
+    "html": "虚拟机可以提供脚本中发生的任何异常的详细信息，例如问题所在的函数和代码行。还可以枚举调用栈，甚至局部变量。"
+  },
+  {
+    "id": 11,
+    "html": "请参阅<a class=\"el\" href=\"doc_call_script_func.html#doc_call_script_4\">异常处理</a> "
+  }
+]

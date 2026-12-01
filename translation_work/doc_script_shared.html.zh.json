@@ -1,0 +1,62 @@
+[
+  {
+    "id": 0,
+    "html": "共享脚本实体 "
+  },
+  {
+    "id": 1,
+    "html": "应用程序如果用多个脚本模块控制不同功能，有时可以让模块共享部分脚本实体。这样既能减少内存占用，又能让各模块使用同一个实体类型，便于在模块之间交换数据。"
+  },
+  {
+    "id": 2,
+    "html": "共享实体不能访问非共享实体，因为后者只属于编译它的那个脚本模块。"
+  },
+  {
+    "id": 3,
+    "html": "<a class=\"anchor\" id=\"doc_script_shared_1\"></a>\n如何声明共享实体"
+  },
+  {
+    "id": 4,
+    "html": "只需在普通声明前加上关键字 'shared'，即可声明共享实体，例如："
+  },
+  {
+    "id": 5,
+    "html": "如果脚本尝试从共享实体内部访问任何非共享实体，编译器就会报错。"
+  },
+  {
+    "id": 6,
+    "html": "共享同一实体的所有模块都必须采用相同的实现。如果实现不一致，编译器会在后续模块编译时报告错误。"
+  },
+  {
+    "id": 7,
+    "html": "让各模块使用同一个源文件，是保证实现一致的最简单方法，但并不强制要求这样做。"
+  },
+  {
+    "id": 8,
+    "html": "<a class=\"anchor\" id=\"doc_script_shared_external\"></a>\n外部共享实体"
+  },
+  {
+    "id": 9,
+    "html": "如果某个共享实体已在其他模块中编译过，就可以将它声明为 external，而不必在每个模块中重复给出完整实现。这样既能减少源代码量，也能缩短编译时间。"
+  },
+  {
+    "id": 10,
+    "html": "在声明前加上 'external'，并在能够唯一标识该实体的签名后加上 ';'，即可声明外部共享实体。"
+  },
+  {
+    "id": 11,
+    "html": "如果声明为 external 的共享实体尚未在任何其他模块中编译过，编译器就会报错。"
+  },
+  {
+    "id": 12,
+    "html": "<a class=\"anchor\" id=\"doc_script_shared_2\"></a>\n哪些实体可以共享"
+  },
+  {
+    "id": 13,
+    "html": "目前只有<a class=\"el\" href=\"doc_script_class.html\">类</a>、<a class=\"el\" href=\"doc_global_interface.html\">接口</a>、<a class=\"el\" href=\"doc_script_func.html\">函数</a>、<a class=\"el\" href=\"doc_global_enums.html\">枚举</a>和 <a class=\"el\" href=\"doc_datatypes_funcptr.html\">funcdef</a> 实体可以共享。"
+  },
+  {
+    "id": 14,
+    "html": "未来版本可能也会允许共享<a class=\"el\" href=\"doc_global_variable.html\">全局变量</a>。 "
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "id": 0,
+    "html": "Compiling scripts "
+  },
+  {
+    "id": 1,
+    "html": "After <a class=\"el\" href=\"doc_register_api.html\">registering the application interface</a> it's time to compile the scripts that will be executed."
+  },
+  {
+    "id": 2,
+    "html": "<a class=\"anchor\" id=\"doc_compile_script_msg\"></a>\nMessage callback"
+  },
+  {
+    "id": 3,
+    "html": "Before starting the compilation, remember to have the message callback set in the engine so that you can get more information on compilation errors than just an error code. In fact, it is recommended to set the message callback right after creating the script engine, as the message callback may even be helpful while registering the application interface."
+  },
+  {
+    "id": 4,
+    "html": "The message callback has been designed so that it doesn't output anything if there are no errors or warnings, so when everything is ok, you shouldn't get anything from it. But if the <a class=\"el\" href=\"classas_i_script_module.html#a8acf107194c5f079d7f7507309ebe613\">Build</a> method returns an error, the message callback will have received detailed information about the error."
+  },
+  {
+    "id": 5,
+    "html": "If desired, the application may send its own messages to the callback via the <a class=\"el\" href=\"classas_i_script_engine.html#a936ce6566af958bb75ba1c0945d8b03a\">WriteMessage</a> method on the engine."
+  },
+  {
+    "id": 6,
+    "html": "<a class=\"anchor\" id=\"doc_compile_script_load\"></a>\nLoading and compiling scripts"
+  },
+  {
+    "id": 7,
+    "html": "To build a script module you first obtain a module from the engine, then add the script sections, and finally compile them. A compiled script module may be composed of one or more script sections, so your application may store each section in different files, or even generate them dynamically. It doesn't matter in which order the script sections are added to the module, as the compiler is able to resolve all names regardless of where they are declared in the script."
+  },
+  {
+    "id": 8,
+    "html": "AngelScript doesn't provide built-in functions for loading script files as most applications have their own way of loading files. However, it is quite easy to write your own routines for loading script files, for example:"
+  },
+  {
+    "id": 9,
+    "html": "As AngelScript doesn't load the files itself, it also doesn't have built-in support for including other files from within the script. However, if you look in the add-on directory, you'll find a <a class=\"el\" href=\"doc_addon_build.html\">CScriptBuilder</a> class that provides this support and more. It is a helper class for loading files, perform a pre-processing pass, and then building the module. You can a see an example of how to use the script builder in <a class=\"el\" href=\"doc_hello_world.html\">Your first script</a>."
+  },
+  {
+    "id": 10,
+    "html": "See also"
+  },
+  {
+    "id": 11,
+    "html": "<a class=\"el\" href=\"doc_adv_precompile.html\">Pre-compiled byte code</a> "
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "id": 0,
+    "html": "Standard library "
+  },
+  {
+    "id": 1,
+    "html": "This pages describes the standard library provided by the AngelScript SDK. The applications that use AngelScript may or may not expose the standard library to the scripts. Always consult the application's manual for information on the API it exposes."
+  },
+  {
+    "id": 2,
+    "html": "<a class=\"el\" href=\"doc_script_stdlib_string.html\">string</a>"
+  },
+  {
+    "id": 3,
+    "html": "<a class=\"el\" href=\"doc_datatypes_arrays.html\">array</a>"
+  },
+  {
+    "id": 4,
+    "html": "<a class=\"el\" href=\"doc_datatypes_dictionary.html\">dictionary</a>"
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"el\" href=\"doc_datatypes_ref.html\">ref</a>"
+  },
+  {
+    "id": 6,
+    "html": "<a class=\"el\" href=\"doc_datatypes_weakref.html\">weakref</a>"
+  },
+  {
+    "id": 7,
+    "html": "<a class=\"el\" href=\"doc_script_stdlib_datetime.html\">datetime</a>"
+  },
+  {
+    "id": 8,
+    "html": "<a class=\"el\" href=\"doc_script_stdlib_file.html\">file</a>"
+  },
+  {
+    "id": 9,
+    "html": "<a class=\"el\" href=\"doc_script_stdlib_filesystem.html\">filesystem</a>"
+  },
+  {
+    "id": 10,
+    "html": "<a class=\"el\" href=\"doc_script_stdlib_socket.html\">socket</a>"
+  },
+  {
+    "id": 11,
+    "html": "<a class=\"el\" href=\"doc_script_stdlib_exception.html\">Exception handling</a>"
+  },
+  {
+    "id": 12,
+    "html": "<a class=\"el\" href=\"doc_script_stdlib_coroutine.html\">Co-routines</a>"
+  },
+  {
+    "id": 13,
+    "html": "<a class=\"el\" href=\"doc_script_stdlib_system.html\">System functions</a> "
+  }
+]

@@ -1,0 +1,70 @@
+[
+  {
+    "id": 0,
+    "html": "Multithreading "
+  },
+  {
+    "id": 1,
+    "html": "AngelScript supports multithreading, though not yet on all platforms. You can determine if multithreading is supported on your platform by calling the <a class=\"el\" href=\"group__api__auxiliary__functions.html#gae1c91abaa2ea97bc2b82ba5e07d3db8b\">asGetLibraryOptions</a> function and checking the returned string for <code>\"AS_NO_THREADS\"</code>. If the identifier is in the returned string then multithreading is not supported."
+  },
+  {
+    "id": 2,
+    "html": "Even if you don't want or can't use multithreading, you can still write applications that execute <a class=\"el\" href=\"doc_adv_concurrent.html\">multiple scripts simultaneously</a>."
+  },
+  {
+    "id": 3,
+    "html": "<a class=\"anchor\" id=\"doc_adv_multithread_1\"></a>\nThings to think about with a multithreaded environment"
+  },
+  {
+    "id": 4,
+    "html": "If you plan on creating engines in multiple threads, the application should call <a class=\"el\" href=\"group__api__multithread__functions.html#gaa5bea65c3f2a224bb1c677515e3bb0e2\">asPrepareMultithread</a> before the first engine is created, and <a class=\"el\" href=\"group__api__multithread__functions.html#ga011355a8978d438cec77b4e1f041cba7\">asUnprepareMultithread</a> after the last engine has been released. This is to avoid race conditions when the engine creates the internal shared thread manager. If only one script engine is used, then it is not necessary to do go through these extra steps."
+  },
+  {
+    "id": 5,
+    "html": "Always call <a class=\"el\" href=\"group__api__multithread__functions.html#ga51079811680d5217046aad2a2b695dc7\">asThreadCleanup</a> before terminating a thread that accesses the script engine. If this is not done, the memory allocated specifically for that thread will be lost until the script engine is freed."
+  },
+  {
+    "id": 6,
+    "html": "If the application is composed of multiple application modules (dlls) then it may be necessary to share a single thread manager across the modules. Do this by calling <a class=\"el\" href=\"group__api__multithread__functions.html#ga72f005266d6b5258c1dbe10449c78d24\">asGetThreadManager</a> in the main module and then call <a class=\"el\" href=\"group__api__multithread__functions.html#gaa5bea65c3f2a224bb1c677515e3bb0e2\">asPrepareMultithread</a> on the secondary modules with the returned pointer."
+  },
+  {
+    "id": 7,
+    "html": "Multiple threads may execute scripts in separate contexts. The contexts may execute scripts from the same module, but if the module has global variables you need to make sure the scripts perform proper access control so that they do not get corrupted, if multiple threads try to update them simultaneously."
+  },
+  {
+    "id": 8,
+    "html": "The engine will only allow one thread to build scripts at any one time, since this is something that changes the internal state of the engine and cannot safely be done in multiple threads simultaneously."
+  },
+  {
+    "id": 9,
+    "html": "Reference counters for objects that will be referred to by scripts in different threads must be thread safe in order to avoid race conditions as multiple threads attempt to update the same reference counter. The library provides a pair of functions to facilitate the implementation of thread safe reference counters. See <a class=\"el\" href=\"group__api__multithread__functions.html#gaf0074d581ac2edd06e63e56e4be52c8e\">asAtomicInc</a> and <a class=\"el\" href=\"group__api__multithread__functions.html#ga0565bcb53be170dd85ae27a5b6f2b828\">asAtomicDec</a>."
+  },
+  {
+    "id": 10,
+    "html": "Resources that are shared by script modules such as registered properties and objects must be protected by the application for simultaneous access, as the script engine doesn't do this automatically. A read-write lock is provided by the library that can be used for this. See <a class=\"el\" href=\"group__api__multithread__functions.html#ga016dbf716a1c761b3f903b92eb8bb580\">asAcquireExclusiveLock</a>, <a class=\"el\" href=\"group__api__multithread__functions.html#ga8a0617637eea3d76e33a52758b2cd49f\">asReleaseExclusiveLock</a>, <a class=\"el\" href=\"group__api__multithread__functions.html#gaa45545a038adcc8c73348cfe9488f32d\">asAcquireSharedLock</a>, and <a class=\"el\" href=\"group__api__multithread__functions.html#ga44f7327c5601e8dbf74768a2f3cc0dc3\">asReleaseSharedLock</a>."
+  },
+  {
+    "id": 11,
+    "html": "If you use <a class=\"el\" href=\"doc_adv_custom_options.html#doc_adv_custom_options_engine\">automatic garbage collection</a> (turned on by default) then you must make sure the behaviours registered for types to <a class=\"el\" href=\"doc_gc_object.html\">support garbage collection</a> must be thread safe as the garbage collector can be invoked from any thread that is executing a script."
+  },
+  {
+    "id": 12,
+    "html": "Many of the add-ons are not thread safe. Either create your own or make sure you review the add-ons you wish to use to guarantee thread safety."
+  },
+  {
+    "id": 13,
+    "html": "<a class=\"anchor\" id=\"doc_adv_fibers\"></a>\nFibers"
+  },
+  {
+    "id": 14,
+    "html": "AngelScript can be used with fibers as well. However, as fibers are not real threads you need to be careful if multiple fibers need to execute scripts. AngelScript keeps track of active contexts by pushing and popping the context pointers on a stack. With fibers you can easily corrupt this stack if you do not pay attention to where and when script executions are performed."
+  },
+  {
+    "id": 15,
+    "html": "Try to avoid switching fibers when a script is executing, instead you should <a class=\"el\" href=\"classas_i_script_context.html#ad4ac8be3586c46069b5870e40c86544a\">suspend</a> the current script execution and only switch to the other fiber when the context's <a class=\"el\" href=\"classas_i_script_context.html#a8e52894432737acac2e1a422e496bf84\">Execute</a> method returns. If you really must switch fibers while executing a script, then make sure the second fiber initiates and concludes its own script execution before switching back to the original fiber."
+  },
+  {
+    "id": 16,
+    "html": "Fiber Local Storage can be enabled on Windows to hold the context stack so multiple fibers can call script functions interchangably. This is enabled by compiling the library with the precompiler flag AS_WINDOWS_USEFLS defined. "
+  }
+]

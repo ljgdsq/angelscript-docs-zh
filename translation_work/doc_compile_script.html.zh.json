@@ -1,0 +1,50 @@
+[
+  {
+    "id": 0,
+    "html": "编译脚本 "
+  },
+  {
+    "id": 1,
+    "html": "<a class=\"el\" href=\"doc_register_api.html\">注册宿主应用程序接口</a>后，就可以编译准备执行的脚本了。"
+  },
+  {
+    "id": 2,
+    "html": "<a class=\"anchor\" id=\"doc_compile_script_msg\"></a>\n消息回调"
+  },
+  {
+    "id": 3,
+    "html": "开始编译之前，请记得为引擎设置消息回调，这样遇到编译错误时，就能获得比错误码更详细的信息。实际上，建议在创建脚本引擎之后立即设置消息回调，因为注册宿主应用程序接口时它也可能有所帮助。"
+  },
+  {
+    "id": 4,
+    "html": "消息回调的设计是：没有错误或警告时，不输出任何内容。因此，一切正常时不应收到消息。但如果 <a class=\"el\" href=\"classas_i_script_module.html#a8acf107194c5f079d7f7507309ebe613\">Build</a> 方法返回错误，消息回调就会收到详细的错误信息。"
+  },
+  {
+    "id": 5,
+    "html": "如有需要，宿主应用程序可以通过引擎的 <a class=\"el\" href=\"classas_i_script_engine.html#a936ce6566af958bb75ba1c0945d8b03a\">WriteMessage</a> 方法向回调发送自己的消息。"
+  },
+  {
+    "id": 6,
+    "html": "<a class=\"anchor\" id=\"doc_compile_script_load\"></a>\n加载和编译脚本"
+  },
+  {
+    "id": 7,
+    "html": "构建脚本模块时，首先从引擎获取模块，然后添加脚本片段，最后编译这些片段。一个编译后的脚本模块可以由一个或多个脚本片段组成，因此宿主应用程序可以将各片段存储在不同文件中，甚至动态生成。向模块添加脚本片段的顺序并不重要，因为无论名称在脚本何处声明，编译器都能解析。"
+  },
+  {
+    "id": 8,
+    "html": "AngelScript 不提供加载脚本文件的内置函数，因为大多数宿主应用程序都有自己的文件加载方式。不过，自行编写加载脚本文件的例程很简单，例如："
+  },
+  {
+    "id": 9,
+    "html": "由于 AngelScript 不自行加载文件，也就没有内置支持让脚本包含其他文件。不过，扩展库目录中的 <a class=\"el\" href=\"doc_addon_build.html\">CScriptBuilder</a> 类提供了这项支持及更多功能。这个辅助类负责加载文件、执行预处理，再构建模块。<a class=\"el\" href=\"doc_hello_world.html\">您的第一个脚本</a>中演示了如何使用脚本构建器。"
+  },
+  {
+    "id": 10,
+    "html": "另请参阅"
+  },
+  {
+    "id": 11,
+    "html": "<a class=\"el\" href=\"doc_adv_precompile.html\">预编译字节码</a> "
+  }
+]

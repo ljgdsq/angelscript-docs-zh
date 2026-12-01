@@ -1,0 +1,46 @@
+[
+  {
+    "id": 0,
+    "html": "类层次结构 "
+  },
+  {
+    "id": 1,
+    "html": "AngelScript 无法自动确定已注册类之间的关系。因此，要建立可供脚本语言使用的层次结构，除了常规的<a class=\"el\" href=\"doc_register_type.html\">对象注册</a>外，还需要进行一些额外注册。"
+  },
+  {
+    "id": 2,
+    "html": "目前只能为<a class=\"el\" href=\"doc_reg_basicref.html\">引用类型</a>注册层次结构，<a class=\"el\" href=\"doc_register_val_type.html\">值类型</a>不支持这一功能。"
+  },
+  {
+    "id": 3,
+    "html": "<a class=\"anchor\" id=\"doc_adv_class_hierarchy_1\"></a>\n建立关系"
+  },
+  {
+    "id": 4,
+    "html": "要让 AngelScript 知道两个类型存在关联，需要注册引用转换运算符 <a class=\"el\" href=\"doc_script_class_ops.html#doc_script_class_conv\">opCast</a> 和 <a class=\"el\" href=\"doc_script_class_ops.html#doc_script_class_conv\">opImplCast</a>。如果只想允许通过 <span class=\"tt\"><a class=\"el\" href=\"doc_expressions.html#conversion\">cast&lt;class&gt;</a></span> 运算符显式执行转换，应使用 opCast。如果希望允许编译器在需要时隐式执行转换，则应使用 opImplCast。"
+  },
+  {
+    "id": 5,
+    "html": "通常，从派生类型转换为基类型时应使用 opImplCast，从基类型转换为派生类型时应使用 opCast。"
+  },
+  {
+    "id": 6,
+    "html": "请注意，可能需要为 <span class=\"tt\">asFUNCTION</span> 宏添加额外的括号，以免预处理器将模板声明中的 <span class=\"tt\">,</span> 误认为宏实参的分隔符。"
+  },
+  {
+    "id": 7,
+    "html": "<a class=\"anchor\" id=\"doc_adv_class_hierarchy_2\"></a>\n继承的方法和属性"
+  },
+  {
+    "id": 8,
+    "html": "正如无法自动确定类之间的关系一样，也无法让 AngelScript 自动将继承的方法和属性添加到派生类型中。这是因为基类与派生类的方法指针和属性偏移量可能不同，尤其是在使用多重继承时，而且无法自动准确确定这些差异。"
+  },
+  {
+    "id": 9,
+    "html": "因此，宿主应用程序需要为派生类注册所有继承的方法和属性，这可能会产生一些重复代码。不过，稍加巧思也许就能避免重复。下面的示例展示了如何为基类和派生类注册方法与属性（为简洁起见，省略了行为的注册）："
+  },
+  {
+    "id": 10,
+    "html": "请注意，如果派生类型隐藏了基类型的成员，就不能使用这种方法。此时只能显式注册派生类型中的每个可见成员，并排除基类型中被隐藏的成员。"
+  }
+]

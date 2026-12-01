@@ -1,0 +1,46 @@
+[
+  {
+    "id": 0,
+    "html": "Class hierarchies "
+  },
+  {
+    "id": 1,
+    "html": "AngelScript cannot automatically determine relationships between registered classes, so in order to establish the hierarchies for use within the script language it is necessary to do a bit more registration beyond the normal <a class=\"el\" href=\"doc_register_type.html\">object registration</a>."
+  },
+  {
+    "id": 2,
+    "html": "Hierarchies can currently only be registered for <a class=\"el\" href=\"doc_reg_basicref.html\">reference types</a>, not for <a class=\"el\" href=\"doc_register_val_type.html\">value types</a>."
+  },
+  {
+    "id": 3,
+    "html": "<a class=\"anchor\" id=\"doc_adv_class_hierarchy_1\"></a>\nEstablishing the relationship"
+  },
+  {
+    "id": 4,
+    "html": "In order to let AngelScript know that two types are related you need to register the reference cast operators <a class=\"el\" href=\"doc_script_class_ops.html#doc_script_class_conv\">opCast</a> and <a class=\"el\" href=\"doc_script_class_ops.html#doc_script_class_conv\">opImplCast</a>. The opCast should be used if you only want to allow the cast through an explicit call with the <span class=\"tt\"><a class=\"el\" href=\"doc_expressions.html#conversion\">cast&lt;class&gt;</a></span> operator. opImplCast should be used when you want to allow the compiler to implicitly perform the cast as necessary."
+  },
+  {
+    "id": 5,
+    "html": "Usually you'll want to use opImplCast for casts from a derived type to the base type, and opCast for casts from a base type to a derived type."
+  },
+  {
+    "id": 6,
+    "html": "Note that it may be necessary to add extra parenthesis to the <span class=\"tt\">asFUNCTION</span> macro so that the preprocessor doesn't interpret the <span class=\"tt\">,</span> in the template declaration as the argument separator in the macro."
+  },
+  {
+    "id": 7,
+    "html": "<a class=\"anchor\" id=\"doc_adv_class_hierarchy_2\"></a>\nInherited methods and properties"
+  },
+  {
+    "id": 8,
+    "html": "Just as relationships cannot be determined, there is also no way to automatically let AngelScript add inherited methods and properties to derived types. The reason for this is that method pointers and property offsets may differ between the base class and derived class, especially when multiple inheritance is used, and there is no way to automatically determine exactly what the difference is."
+  },
+  {
+    "id": 9,
+    "html": "For this reason the application needs to register all the inherited methods and properties for the derived classes, which may lead to a bit of duplicate code. However, you may be able to avoid the duplication through a bit of clever thinking. Here is an example of registering the methods and properties for a base class and the derived class (registration of behaviours has been omitted for briefness):"
+  },
+  {
+    "id": 10,
+    "html": "Observe that this way of doing it is not possible if the derived type hides members of the base type. If this is the case, then there is no option but to register each visible member in the derived type explicitly, excluding the hidden members of the base type."
+  }
+]

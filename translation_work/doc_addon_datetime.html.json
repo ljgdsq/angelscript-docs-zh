@@ -1,0 +1,42 @@
+[
+  {
+    "id": 0,
+    "html": "datetime object "
+  },
+  {
+    "id": 1,
+    "html": "<b>Path:</b> /sdk/add_on/datetime/"
+  },
+  {
+    "id": 2,
+    "html": "The <code>CDateTime</code> class provides a way for scripts to get the system date and time."
+  },
+  {
+    "id": 3,
+    "html": "Register the type with the <code>RegisterScriptDateTime(asIScriptEngine*)</code> function."
+  },
+  {
+    "id": 4,
+    "html": "Note"
+  },
+  {
+    "id": 5,
+    "html": "This class requires C++11 or later to compile."
+  },
+  {
+    "id": 6,
+    "html": "<a class=\"anchor\" id=\"doc_addon_datetime_1\"></a>\nPublic C++ interface"
+  },
+  {
+    "id": 7,
+    "html": "<a class=\"anchor\" id=\"doc_addon_datetime_2\"></a>\nPublic script interface"
+  },
+  {
+    "id": 8,
+    "html": "See also"
+  },
+  {
+    "id": 9,
+    "html": "<a class=\"el\" href=\"doc_script_stdlib_datetime.html\">datetime in the script language</a> "
+  }
+]

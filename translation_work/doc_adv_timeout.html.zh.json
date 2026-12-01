@@ -1,0 +1,46 @@
+[
+  {
+    "id": 0,
+    "html": "为长时间运行的脚本设置超时 "
+  },
+  {
+    "id": 1,
+    "html": "为了防止长时间运行的脚本使宿主应用程序卡死，可能需要为执行过程添加超时机制。本文介绍两种不同的实现方式。"
+  },
+  {
+    "id": 2,
+    "html": "<a class=\"anchor\" id=\"doc_adv_timeout_1\"></a>\n使用行回调"
+  },
+  {
+    "id": 3,
+    "html": "行回调功能可用于在脚本执行过程中进行特殊处理。每条脚本语句都会触发回调，因此可以检查脚本是否已经<br>\n 执行了过长时间；如果是，则挂起执行，留待以后恢复。"
+  },
+  {
+    "id": 4,
+    "html": "在调用上下文的 <a class=\"el\" href=\"classas_i_script_context.html#a8e52894432737acac2e1a422e496bf84\">Execute</a> 方法之前，按以下方式设置回调函数："
+  },
+  {
+    "id": 5,
+    "html": "可以查看<a class=\"el\" href=\"doc_samples_events.html\">事件</a>示例，了解此机制的实际用法。"
+  },
+  {
+    "id": 6,
+    "html": "请注意，如果编译脚本时启用了 <a class=\"el\" href=\"angelscript_8h.html#a53c2e8a74ade77c928316396394ebe0fa73b396e4ea6376f0962d19add962bd91\">asEP_BUILD_WITHOUT_LINE_CUES</a>，行回调的调用频率会降低，但仍保证每次循环或函数调用至少会触发一次。"
+  },
+  {
+    "id": 7,
+    "html": "<a class=\"anchor\" id=\"doc_adv_timeout_2\"></a>\n使用辅助线程"
+  },
+  {
+    "id": 8,
+    "html": "可以设置第二个线程，在超时后挂起执行。执行脚本期间，可以让该线程休眠，以免影响性能。该线程醒来后，应调用上下文的 <a class=\"el\" href=\"classas_i_script_context.html#ad4ac8be3586c46069b5870e40c86544a\">Suspend</a> 方法。"
+  },
+  {
+    "id": 9,
+    "html": "下面给出一种可能的实现代码。请注意，创建线程的代码只是示意，因为不同目标操作系统的实现各不相同。"
+  },
+  {
+    "id": 10,
+    "html": "请注意，即使 AngelScript 库构建时未启用<a class=\"el\" href=\"doc_adv_multithread.html\">多线程支持</a>，这种做法仍然是安全的。 "
+  }
+]

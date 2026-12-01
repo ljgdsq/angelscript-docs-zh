@@ -1,0 +1,46 @@
+[
+  {
+    "id": 0,
+    "html": "示例 "
+  },
+  {
+    "id": 1,
+    "html": "本页简要介绍 /sdk/samples/ 文件夹中提供的示例。"
+  },
+  {
+    "id": 2,
+    "html": "<a class=\"el\" href=\"doc_samples_tutorial.html\">入门教程</a>"
+  },
+  {
+    "id": 3,
+    "html": "<a class=\"el\" href=\"doc_samples_concurrent.html\">并发脚本</a>"
+  },
+  {
+    "id": 4,
+    "html": "<a class=\"el\" href=\"doc_samples_console.html\">控制台</a>"
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"el\" href=\"doc_samples_corout.html\">协程</a>"
+  },
+  {
+    "id": 6,
+    "html": "<a class=\"el\" href=\"doc_samples_events.html\">事件</a>"
+  },
+  {
+    "id": 7,
+    "html": "<a class=\"el\" href=\"doc_samples_incl.html\">include 指令</a>"
+  },
+  {
+    "id": 8,
+    "html": "<a class=\"el\" href=\"doc_samples_asbuild.html\">通用编译器</a>"
+  },
+  {
+    "id": 9,
+    "html": "<a class=\"el\" href=\"doc_samples_game.html\">游戏</a>"
+  },
+  {
+    "id": 10,
+    "html": "<a class=\"el\" href=\"doc_samples_asrun.html\">命令行运行器</a> "
+  }
+]

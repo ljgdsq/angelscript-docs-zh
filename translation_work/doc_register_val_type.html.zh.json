@@ -1,0 +1,246 @@
+[
+  {
+    "id": 0,
+    "html": "注册值类型 "
+  },
+  {
+    "id": 1,
+    "html": "注册值类型时，必须提供类型大小，使 AngelScript 知道需要为其分配多少空间。如果类型不需要特殊处理，即不包含需要维护的指针或其他资源引用，就可以使用 <a class=\"el\" href=\"angelscript_8h.html#a9b57110d25931a3d200db71615eaf45ca8ad017ddf25368870b28ee0fba96495a\">asOBJ_POD</a> 标志注册。此时，AngelScript 不要求提供默认构造函数、赋值行为或析构函数，因为它可以像处理内置基本类型那样自动处理这些操作。"
+  },
+  {
+    "id": 2,
+    "html": "如果打算通过原生调用约定，向已注册函数按值传入此类型或从中按值返回，还需要说明<a class=\"el\" href=\"#doc_reg_val_2\">该类型在宿主应用程序中的实现方式</a>。如果只使用通用调用约定，或不按值传递这些类型，则无须考虑这一点。"
+  },
+  {
+    "id": 3,
+    "html": "另请参阅"
+  },
+  {
+    "id": 4,
+    "html": "值类型的示例包括 <a class=\"el\" href=\"doc_addon_std_string.html\">string 对象</a>和<a class=\"el\" href=\"doc_addon_math.html\">数学扩展库中的 complex 类型</a>。 "
+  },
+  {
+    "id": 5,
+    "html": "\n更具体的值类型示例，请参阅<a class=\"el\" href=\"doc_adv_generic_handle.html\">注册通用句柄类型</a>。 "
+  },
+  {
+    "id": 6,
+    "html": "\n如果类型作为其他类型的成员时可能形成循环引用，请参阅<a class=\"el\" href=\"doc_gc_object.html\">支持垃圾回收的对象</a>。"
+  },
+  {
+    "id": 7,
+    "html": "<a class=\"anchor\" id=\"doc_reg_val_1\"></a>\n构造函数与析构函数"
+  },
+  {
+    "id": 8,
+    "html": "如果需要构造函数或析构函数，应按以下方式注册："
+  },
+  {
+    "id": 9,
+    "html": "即使使用模板实现，也请为包装函数使用唯一的名称或命名空间。否则，向 AngelScript 注册包装函数时，链接器可能取得错误函数的地址，这必然导致意外行为。"
+  },
+  {
+    "id": 10,
+    "html": "请注意，可能需要包含 <new> 头文件，以声明用于初始化预分配内存块的定位 new 运算符。"
+  },
+  {
+    "id": 11,
+    "html": "<a class=\"anchor\" id=\"doc_reg_val_3\"></a>\n列表构造函数"
+  },
+  {
+    "id": 12,
+    "html": "列表构造函数类似于引用类型的<a class=\"el\" href=\"doc_reg_basicref.html#doc_reg_basicref_4\">列表工厂函数</a>。构造函数以完全相同的方式接收初始化列表缓冲区指针，所需的列表模式也以相同方式注册。区别是，列表构造函数应像方法一样注册，与其他<a class=\"el\" href=\"#doc_reg_val_1\">构造函数</a>相同。"
+  },
+  {
+    "id": 13,
+    "html": "注册列表构造函数的示例："
+  },
+  {
+    "id": 14,
+    "html": "另请参阅"
+  },
+  {
+    "id": 15,
+    "html": "<a class=\"el\" href=\"doc_addon_math.html\">复数数学扩展库</a>提供了具有列表构造函数的值类型示例。"
+  },
+  {
+    "id": 16,
+    "html": "<a class=\"anchor\" id=\"doc_reg_val_2\"></a>\n值类型与原生调用约定"
+  },
+  {
+    "id": 17,
+    "html": "如果使用原生调用约定，在宿主应用程序与脚本之间按值传递此类型，就必须告知 AngelScript 它在 C++ 中的实际类型，否则 AngelScript 无法准确确定 C++ 如何处理参数或返回值中的该类型。"
+  },
+  {
+    "id": 18,
+    "html": "如果未提供说明实际类型的标志，而 AngelScript 在当前平台上需要这些信息，就会收到类似这样的错误信息：“此平台的原生调用约定不支持向宿主应用程序按值传递类型 MyType，或从其按值返回该类型”。"
+  },
+  {
+    "id": 19,
+    "html": "告知 AngelScript 实际 C++ 类型时，建议优先使用模板函数 <a class=\"el\" href=\"group__api__principal__functions.html#ga863f2a1e60e6c19eea9c6b34690dcc00\">asGetTypeTraits</a>，因为它会自动确定大多数标志，这些标志需要与 asOBJ_VALUE 一同传给 <a class=\"el\" href=\"classas_i_script_engine.html#a576000fd0bb13ab795e8d2bb1f18a7a3\">RegisterObjectType</a>。"
+  },
+  {
+    "id": 20,
+    "html": "asGetTypeTraits 涵盖以下标志："
+  },
+  {
+    "id": 21,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a9b57110d25931a3d200db71615eaf45ca103297ed88696a3c30ec12e533d902c3\">asOBJ_APP_CLASS</a>   "
+  },
+  {
+    "id": 22,
+    "html": "C++ 类型是类、结构体或联合体"
+  },
+  {
+    "id": 23,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a9b57110d25931a3d200db71615eaf45cafd799c0705cee720a12ceb2838796024\">asOBJ_APP_CLASS_CONSTRUCTOR</a>   "
+  },
+  {
+    "id": 24,
+    "html": "C++ 类型具有默认构造函数"
+  },
+  {
+    "id": 25,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a9b57110d25931a3d200db71615eaf45ca18d80c6d92e4bc104955da393c966917\">asOBJ_APP_CLASS_DESTRUCTOR</a>   "
+  },
+  {
+    "id": 26,
+    "html": "C++ 类型具有析构函数"
+  },
+  {
+    "id": 27,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a9b57110d25931a3d200db71615eaf45ca6bf9b7bead31a40e7983538d8cecc3a4\">asOBJ_APP_CLASS_ASSIGNMENT</a>   "
+  },
+  {
+    "id": 28,
+    "html": "C++ 类型具有复制赋值运算符"
+  },
+  {
+    "id": 29,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a9b57110d25931a3d200db71615eaf45ca925febfd30b150d97a84b7c6ee6a8677\">asOBJ_APP_CLASS_COPY_CONSTRUCTOR</a>   "
+  },
+  {
+    "id": 30,
+    "html": "C++ 类型具有复制构造函数"
+  },
+  {
+    "id": 31,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a9b57110d25931a3d200db71615eaf45ca539ede421d313b03464c88cb15f08c75\">asOBJ_APP_PRIMITIVE</a>   "
+  },
+  {
+    "id": 32,
+    "html": "C++ 类型是基本类型，但不是 float 或 double"
+  },
+  {
+    "id": 33,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a9b57110d25931a3d200db71615eaf45ca7f7690d53d9bfc580e09ac7bf5868175\">asOBJ_APP_FLOAT</a>   "
+  },
+  {
+    "id": 34,
+    "html": "C++ 类型是 float 或 double"
+  },
+  {
+    "id": 35,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a9b57110d25931a3d200db71615eaf45ca84a949c5cc6d4d872054baac1a085419\">asOBJ_APP_ARRAY</a>   "
+  },
+  {
+    "id": 36,
+    "html": "C++ 类型是数组"
+  },
+  {
+    "id": 37,
+    "html": "如果 C++ 类中的构造函数、析构函数、赋值运算符和／或复制构造函数声明为 = default，则不要包含对应标志。"
+  },
+  {
+    "id": 38,
+    "html": "注意"
+  },
+  {
+    "id": 39,
+    "html": "遗憾的是，原生调用约定有时会区分用户定义的构造函数和编译器生成的隐式构造函数，但 asGetTypeTraits 无法区分二者。例如下面这样的类： "
+  },
+  {
+    "id": 40,
+    "html": "在某些平台上，原生调用约定要正常工作，还需要了解类及其成员的其他信息，而 <a class=\"el\" href=\"group__api__principal__functions.html#ga863f2a1e60e6c19eea9c6b34690dcc00\">asGetTypeTraits</a> 无法确定这些信息。是否需要相应标志取决于编译器和目标平台；如果不需要，AngelScript 会直接忽略它们，因此提供这些标志也无妨。"
+  },
+  {
+    "id": 41,
+    "html": "请务必提供正确的标志，否则调用按值传入或返回这些类型的已注册函数时，可能发生意外行为。常见问题包括栈损坏或无效内存访问。有时还会出现不易察觉、难以检测的错误，例如函数未返回预期值。"
+  },
+  {
+    "id": 42,
+    "html": "AngelScript 允许宿主应用程序提供信息，以涵盖最常见的情况，例如将类视为其所有成员都是整数（或非浮点基本类型），或视为所有成员都是浮点数。还可以说明类是否具有默认构造函数和复制构造函数之外的其他构造函数。最后这一信息通常仅在默认构造函数和复制构造函数采用默认实现时才有意义。"
+  },
+  {
+    "id": 43,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a8be59419b60065b1083c081927314c5e\">asOBJ_APP_CLASS_MORE_CONSTRUCTORS</a>   "
+  },
+  {
+    "id": 44,
+    "html": "C++ 类除默认构造函数和复制构造函数外，还具有其他构造函数"
+  },
+  {
+    "id": 45,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a9b57110d25931a3d200db71615eaf45ca5b8de58c5be3145aaa3e54008fb2edeb\">asOBJ_APP_CLASS_ALLINTS</a>   "
+  },
+  {
+    "id": 46,
+    "html": "C++ 类的成员可全部视为整数"
+  },
+  {
+    "id": 47,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a9b57110d25931a3d200db71615eaf45ca12afb6a0fa4ac874ce89815d3611823d\">asOBJ_APP_CLASS_ALLFLOATS</a>   "
+  },
+  {
+    "id": 48,
+    "html": "C++ 类的成员可全部视为 float 或 double"
+  },
+  {
+    "id": 49,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a9b57110d25931a3d200db71615eaf45ca244efb813b401b3a6d087c3add802818\">asOBJ_APP_CLASS_ALIGN8</a>   "
+  },
+  {
+    "id": 50,
+    "html": "C++ 类包含可能要求 8 字节对齐的成员，例如 double。"
+  },
+  {
+    "id": 51,
+    "html": "<a class=\"el\" href=\"angelscript_8h.html#a5e636dadabcee64766b27091ef8314f1\">asOBJ_APP_CLASS_UNION</a>   "
+  },
+  {
+    "id": 52,
+    "html": "C++ 类包含联合体成员。"
+  },
+  {
+    "id": 53,
+    "html": "下面通过几个示例进一步说明这些标志的用法："
+  },
+  {
+    "id": 54,
+    "html": "很难确切说明何时应使用哪种标志，因为这需要深入了解相应系统的 ABI。因此，如果确实需要这些标志，请充分测试，确保脚本引擎正确调用您的函数。如果这些标志均无法奏效，且无法修改类以避免依赖它们，那么只能改用通用调用约定，最好配合<a class=\"el\" href=\"doc_addon_autowrap.html\">自动包装函数</a>使用。"
+  },
+  {
+    "id": 55,
+    "html": "<a class=\"anchor\" id=\"doc_reg_val_2_nocpp11\"></a>\n不支持 C++11 和 asGetTypeTraits 的编译器"
+  },
+  {
+    "id": 56,
+    "html": "如果编译器不支持 C++11 特性，就无法使用 <a class=\"el\" href=\"group__api__principal__functions.html#ga863f2a1e60e6c19eea9c6b34690dcc00\">asGetTypeTraits</a> 函数。此时只能手动提供正确的标志。"
+  },
+  {
+    "id": 57,
+    "html": "请注意，这些标志不表示类型在脚本语言中的行为，只说明其在宿主应用程序中的实际类型。因此，即使希望将某个 C++ 类在脚本语言中作为基本类型使用，注册时仍应使用 <a class=\"el\" href=\"angelscript_8h.html#a9b57110d25931a3d200db71615eaf45ca103297ed88696a3c30ec12e533d902c3\">asOBJ_APP_CLASS</a> 标志。用于说明类具有构造函数、析构函数、赋值运算符或复制构造函数的标志也是如此：它们只是告诉 AngelScript，C++ 类具有相应函数，并不表示脚本语言中的该类型也应具备这些行为。"
+  },
+  {
+    "id": 58,
+    "html": "请注意，如果类的某个成员的类型需要某些函数，C++ 编译器可能自动提供这些函数。因此，即使要注册的类型没有显式声明默认构造函数，仍可能需要使用 asOBJ_APP_CLASS_CONSTRUCTOR 标志注册。其他函数也同理。"
+  },
+  {
+    "id": 59,
+    "html": "对于类类型，这 5 个标志的各种组合还有简写形式，例如 <a class=\"el\" href=\"angelscript_8h.html#a9b57110d25931a3d200db71615eaf45ca12d358962300537f2b0da20106eb270c\">asOBJ_APP_CLASS_CDAK</a>，末尾字母表示是否具有相应的构造函数、析构函数、赋值行为和／或复制构造函数。例如，<a class=\"el\" href=\"angelscript_8h.html#a9b57110d25931a3d200db71615eaf45ca12d358962300537f2b0da20106eb270c\">asOBJ_APP_CLASS_CDAK</a> 定义为 <a class=\"el\" href=\"angelscript_8h.html#a9b57110d25931a3d200db71615eaf45ca103297ed88696a3c30ec12e533d902c3\">asOBJ_APP_CLASS</a> | <a class=\"el\" href=\"angelscript_8h.html#a9b57110d25931a3d200db71615eaf45cafd799c0705cee720a12ceb2838796024\">asOBJ_APP_CLASS_CONSTRUCTOR</a> | <a class=\"el\" href=\"angelscript_8h.html#a9b57110d25931a3d200db71615eaf45ca18d80c6d92e4bc104955da393c966917\">asOBJ_APP_CLASS_DESTRUCTOR</a> | <a class=\"el\" href=\"angelscript_8h.html#a9b57110d25931a3d200db71615eaf45ca6bf9b7bead31a40e7983538d8cecc3a4\">asOBJ_APP_CLASS_ASSIGNMENT</a> | <a class=\"el\" href=\"angelscript_8h.html#a9b57110d25931a3d200db71615eaf45ca925febfd30b150d97a84b7c6ee6a8677\">asOBJ_APP_CLASS_COPY_CONSTRUCTOR</a>。"
+  },
+  {
+    "id": 60,
+    "html": "其成员带有初始化表达式，却没有显式定义构造函数时，asGetTypeTraits 会判断该类具有构造函数，但 ABI 却按没有构造函数处理。因此，在这种情况下不能使用 asGetTypeTraits。"
+  }
+]

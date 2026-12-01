@@ -1,0 +1,86 @@
+[
+  {
+    "id": 0,
+    "html": "调试脚本 "
+  },
+  {
+    "id": 1,
+    "html": "AngelScript 提供了丰富的接口来支持脚本调试。借助这些接口，可以轻松构建嵌入式调试器，实现设置断点、查看或修改函数中的变量、显示调用栈等功能。"
+  },
+  {
+    "id": 2,
+    "html": "请注意，以下示例使用的 CDebugMgr 类并不存在。它只是一个抽象占位，用来避免编写虚构的调试例程。"
+  },
+  {
+    "id": 3,
+    "html": "另请参阅"
+  },
+  {
+    "id": 4,
+    "html": "<a class=\"el\" href=\"doc_addon_debugger.html\">调试器</a>扩展库提供了标准实现"
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"anchor\" id=\"doc_debug_1\"></a>\n设置行断点"
+  },
+  {
+    "id": 6,
+    "html": "要在代码的指定行中断，调试器可以在脚本上下文中设置行回调函数。虚拟机随后会在每条语句执行时调用该回调，使调试器能够决定是否继续执行下一条语句。"
+  },
+  {
+    "id": 7,
+    "html": "通过以下调用为上下文设置行回调："
+  },
+  {
+    "id": 8,
+    "html": "行回调挂起执行后，上下文的 <a class=\"el\" href=\"classas_i_script_context.html#a8e52894432737acac2e1a422e496bf84\">Execute</a> 函数会返回状态码 <a class=\"el\" href=\"angelscript_8h.html#a867f14b4137dd4602fda1e616b217a69a7b5644be315c46f2fa44f032731242c7\">asEXECUTION_SUSPENDED</a>。宿主应用程序随后可以进入一个专门的消息循环，在其中处理调试操作，例如<a class=\"el\" href=\"#doc_debug_2\">查看调用栈</a>、<a class=\"el\" href=\"#doc_debug_3\">检查变量</a>等。需要继续执行时，只需再次调用 Execute 方法即可恢复。"
+  },
+  {
+    "id": 9,
+    "html": "除了挂起脚本执行，也可以直接在行回调内部启动消息循环。在这种情况下，只需从行回调函数返回即可恢复执行。哪种方式更容易实现，取决于宿主应用程序本身的实现方式。"
+  },
+  {
+    "id": 10,
+    "html": "<a class=\"anchor\" id=\"doc_debug_2\"></a>\n查看调用栈"
+  },
+  {
+    "id": 11,
+    "html": "<a class=\"el\" href=\"classas_i_script_context.html\" title=\"The interface to the virtual machine.\">asIScriptContext</a> 提供了用于查看调用栈的接口，可以轻松追踪调用的来源。还可以在调用栈的每一层<a class=\"el\" href=\"#doc_debug_3\">打印变量的值</a>。"
+  },
+  {
+    "id": 12,
+    "html": "下面的示例展示了如何打印整个调用栈："
+  },
+  {
+    "id": 13,
+    "html": "<a class=\"anchor\" id=\"doc_debug_3\"></a>\n检查变量"
+  },
+  {
+    "id": 14,
+    "html": "通过上下文接口，可以查看乃至修改栈上局部变量的值。调用栈的每一层都可以这样处理，而不仅限于当前正在执行的函数。"
+  },
+  {
+    "id": 15,
+    "html": "下面是打印变量的示例："
+  },
+  {
+    "id": 16,
+    "html": "以上代码只是一个示例，用于说明实现思路。它并不完整，只能识别少数几种类型。要使其真正实用，需要扩展到能够识别所有类型，并且可能还需要增加某种通用方式，将对象转换为便于人类阅读的字符串，以供打印。"
+  },
+  {
+    "id": 17,
+    "html": "对于脚本对象，可以通过 <a class=\"el\" href=\"classas_i_script_object.html\">asIScriptObject</a> 接口枚举对象成员来完成这种转换。"
+  },
+  {
+    "id": 18,
+    "html": "调试器可能还需要检查函数访问的全局变量。由于全局变量存储在模块中，因此应在模块中查找。可以先从函数查询模块名称，再从引擎获取模块指针，从而取得 <a class=\"el\" href=\"classas_i_script_module.html\">asIScriptModule</a> 接口。确定模块后，全局变量的枚举方式与上面的示例基本相同，只是改用 <a class=\"el\" href=\"classas_i_script_module.html\" title=\"The interface to the script modules.\">asIScriptModule</a> 接口中对应的方法。"
+  },
+  {
+    "id": 19,
+    "html": "<a class=\"anchor\" id=\"doc_debug_4\"></a>\n调试引擎内部执行的脚本"
+  },
+  {
+    "id": 20,
+    "html": "某些脚本执行并非由宿主应用程序直接发起，例如初始化全局变量，或垃圾回收器销毁对象时调用脚本类的析构函数。如果需要调试这些执行过程，宿主应用程序必须调用 <a class=\"el\" href=\"classas_i_script_engine.html#ae5ba9fe99b72c60392cdaeef164f2c65\">asIScriptEngine::SetContextCallbacks</a> 设置上下文回调函数。引擎准备在内部执行脚本时，会调用这些回调，向宿主应用程序请求上下文。宿主应用程序随后可以<br>\n 将调试器附加到提供给引擎的上下文上。 "
+  }
+]

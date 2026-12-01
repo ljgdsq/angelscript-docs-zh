@@ -1,0 +1,46 @@
+[
+  {
+    "id": 0,
+    "html": "Script classes "
+  },
+  {
+    "id": 1,
+    "html": "Script classes are declared globally and provides an easy way of grouping properties and methods into logical units. The syntax for classes is similar to C++ and Java."
+  },
+  {
+    "id": 2,
+    "html": "<a class=\"el\" href=\"doc_script_class_desc.html\">Script class overview</a>"
+  },
+  {
+    "id": 3,
+    "html": "<a class=\"el\" href=\"doc_script_class_construct.html\">Class constructors</a>"
+  },
+  {
+    "id": 4,
+    "html": "<a class=\"el\" href=\"doc_script_class_memberinit.html\">Initialization of class members</a>"
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"el\" href=\"doc_script_class_destruct.html\">Class destructor</a>"
+  },
+  {
+    "id": 6,
+    "html": "<a class=\"el\" href=\"doc_script_class_methods.html\">Class methods</a>"
+  },
+  {
+    "id": 7,
+    "html": "<a class=\"el\" href=\"doc_script_class_inheritance.html\">Inheritance and polymorphism</a>"
+  },
+  {
+    "id": 8,
+    "html": "<a class=\"el\" href=\"doc_script_class_private.html\">Protected and private class members</a>"
+  },
+  {
+    "id": 9,
+    "html": "<a class=\"el\" href=\"doc_script_class_ops.html\">Operator overloads</a>"
+  },
+  {
+    "id": 10,
+    "html": "<a class=\"el\" href=\"doc_script_class_prop.html\">Property accessors</a> "
+  }
+]

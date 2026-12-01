@@ -1,0 +1,26 @@
+[
+  {
+    "id": 0,
+    "html": "可变实参数量 "
+  },
+  {
+    "id": 1,
+    "html": "可以向引擎注册接收可变数量实参的函数，但该函数必须使用<a class=\"el\" href=\"doc_generic.html\">通用调用约定</a>实现。"
+  },
+  {
+    "id": 2,
+    "html": "当函数被注册为接收可变数量实参时，编译器会在栈上额外压入一个隐藏实参，保存传给该函数的实参数量。<a class=\"el\" href=\"classas_i_script_generic.html\">asIScriptGeneric</a> 接口据此确定有多少实参。宿主应用程序无需显式读取这个隐藏实参，只需照常使用 <a class=\"el\" href=\"classas_i_script_generic.html#aafdaf0ed1ff5023b2aaf4ae1adfa3714\">GetArgCount</a> 方法即可。传给可变实参部分的所有实参都使用相同的形参类型，即宿主应用程序注册时为其指定的类型。"
+  },
+  {
+    "id": 3,
+    "html": "一种常见写法是 <span class=\"tt\">const ?&amp;in ...</span>，用于接收一组<a class=\"el\" href=\"doc_adv_var_type.html\">可变类型实参</a>作为输入；也可以使用 <span class=\"tt\">?&amp;out ...</span>，接收一组可变类型的输出实参。当然，如果只需要一种固定类型，完全可以直接指定，例如 <span class=\"tt\">int ...</span>。"
+  },
+  {
+    "id": 4,
+    "html": "另请参阅"
+  },
+  {
+    "id": 5,
+    "html": "<span class=\"tt\">format</span> 和 <span class=\"tt\">scan</span> 的实现，位于<a class=\"el\" href=\"doc_addon_std_string.html\">字符串扩展库</a>中 "
+  }
+]

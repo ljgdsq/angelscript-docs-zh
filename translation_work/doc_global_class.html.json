@@ -1,0 +1,10 @@
+[
+  {
+    "id": 0,
+    "html": "Script classes "
+  },
+  {
+    "id": 1,
+    "html": "<a class=\"el\" href=\"doc_script_class.html\">Script classes</a> are normally used to group together functions with values that will be operated upon by those functions. Multiple instances of a class can exists where each instance has different values."
+  }
+]

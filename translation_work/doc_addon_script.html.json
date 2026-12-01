@@ -1,0 +1,58 @@
+[
+  {
+    "id": 0,
+    "html": "Script extensions "
+  },
+  {
+    "id": 1,
+    "html": "<a class=\"el\" href=\"doc_addon_std_string.html\">string object</a>"
+  },
+  {
+    "id": 2,
+    "html": "<a class=\"el\" href=\"doc_addon_array.html\">array template object</a>"
+  },
+  {
+    "id": 3,
+    "html": "<a class=\"el\" href=\"doc_addon_any.html\">any object</a>"
+  },
+  {
+    "id": 4,
+    "html": "<a class=\"el\" href=\"doc_addon_handle.html\">ref object</a>"
+  },
+  {
+    "id": 5,
+    "html": "<a class=\"el\" href=\"doc_addon_weakref.html\">weakref object</a>"
+  },
+  {
+    "id": 6,
+    "html": "<a class=\"el\" href=\"doc_addon_dict.html\">dictionary object</a>"
+  },
+  {
+    "id": 7,
+    "html": "<a class=\"el\" href=\"doc_addon_file.html\">file object</a>"
+  },
+  {
+    "id": 8,
+    "html": "<a class=\"el\" href=\"doc_addon_filesystem.html\">filesystem object</a>"
+  },
+  {
+    "id": 9,
+    "html": "<a class=\"el\" href=\"doc_addon_math.html\">math functions</a>"
+  },
+  {
+    "id": 10,
+    "html": "<a class=\"el\" href=\"doc_addon_grid.html\">grid template object</a>"
+  },
+  {
+    "id": 11,
+    "html": "<a class=\"el\" href=\"doc_addon_datetime.html\">datetime object</a>"
+  },
+  {
+    "id": 12,
+    "html": "<a class=\"el\" href=\"doc_addon_socket.html\">socket object</a>"
+  },
+  {
+    "id": 13,
+    "html": "<a class=\"el\" href=\"doc_addon_helpers_try.html\">Exception routines</a> "
+  }
+]

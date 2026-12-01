@@ -1,0 +1,54 @@
+[
+  {
+    "id": 0,
+    "html": "The variable parameter type "
+  },
+  {
+    "id": 1,
+    "html": "The application can register functions that take a reference to a variable type, which means that the function can receive a reference to a variable of any type. This is useful when making generic containers."
+  },
+  {
+    "id": 2,
+    "html": "When a function is registered with this special parameter type, the function will receive both the reference and an extra argument with the <a class=\"el\" href=\"doc_typeid.html\">type id</a> of the variable type. The reference refers to the actual value that the caller sent, i.e. if the expression is an object handle then the reference will refer to the handle, not the actual object."
+  },
+  {
+    "id": 3,
+    "html": "The variable type can also be used with <code>out</code> references, but not with <code>inout</code> references. Currently it can only be used with global functions, object constructors, and object methods. It cannot be used with other behaviours and operators."
+  },
+  {
+    "id": 4,
+    "html": "The variable type is not available within scripts, so it can only be used to register application functions."
+  },
+  {
+    "id": 5,
+    "html": "See also"
+  },
+  {
+    "id": 6,
+    "html": "<a class=\"el\" href=\"doc_addon_any.html\">any object</a> and <a class=\"el\" href=\"doc_addon_dict.html\">dictionary object</a> for examples. <a class=\"el\" href=\"doc_typeid.html\">Structure of the typeid</a> for information on how to interpret the type id."
+  },
+  {
+    "id": 7,
+    "html": "<a class=\"anchor\" id=\"doc_adv_var_type_1\"></a>\nVariable conversion operators"
+  },
+  {
+    "id": 8,
+    "html": "The variable parameter type can also be used in special versions of <a class=\"el\" href=\"doc_script_class_ops.html#doc_script_class_conv\">the opConv and opCast</a> operator overloads. This is especially useful for generic container types that need to be able to hold any type of content."
+  },
+  {
+    "id": 9,
+    "html": "void opCast(?&out)"
+  },
+  {
+    "id": 10,
+    "html": "void opConv(?&out)"
+  },
+  {
+    "id": 11,
+    "html": "See also"
+  },
+  {
+    "id": 12,
+    "html": "<a class=\"el\" href=\"doc_addon_handle.html\">ref object</a> and <a class=\"el\" href=\"doc_addon_dict.html\">dictionary object</a> for examples "
+  }
+]

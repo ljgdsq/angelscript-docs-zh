@@ -1,0 +1,54 @@
+[
+  {
+    "id": 0,
+    "html": "Co-routines "
+  },
+  {
+    "id": 1,
+    "html": "Co-routines is a way to allow multiple execution paths in parallel, but without the hazards of pre-emptive scheduling in <a class=\"el\" href=\"doc_adv_concurrent.html\">multithreading</a> where one thread can be suspended at any moment so another can resume. Because co-routines always voluntarily suspend themselves in favor of the next co-routine, there is no need to worry about atomic instructions and critical sections."
+  },
+  {
+    "id": 2,
+    "html": "Co-routines are not natively built-into the AngelScript library, but it can easily be implemented from the application side. In fact, the <a class=\"el\" href=\"doc_addon_ctxmgr.html\">Context manager</a> add-on already provides a default implementation for this."
+  },
+  {
+    "id": 3,
+    "html": "To implement your own version of co-routines you will need a couple of pieces:"
+  },
+  {
+    "id": 4,
+    "html": "The co-routine itself, which is just an instance of the <a class=\"el\" href=\"classas_i_script_context.html\">asIScriptContext</a> object. Each co-routine will have its own context object that holds the callstack of the co-routine."
+  },
+  {
+    "id": 5,
+    "html": "A function that will permit the script to create, or spawn, new co-routines. This function will need to be able to refer to starting function of the new co-routine. This reference can be done by name, or perhaps more elegantly with a <a class=\"el\" href=\"doc_datatypes_funcptr.html\">function pointer</a>. Once invoked this function will instanciate the new context, and prepare it with the starting function."
+  },
+  {
+    "id": 6,
+    "html": "A function that will permit a co-routine to yield control to the next co-routine. This function will simply suspend the current context so the next co-routine can be resumed."
+  },
+  {
+    "id": 7,
+    "html": "A simple control algorithm for the co-routines. This can just be a loop that will iterate over an array of co-routines, i.e. contexts, until all of them have finished executing. When a new co-routine is created it is simply appended to the array to be picked up when the current co-routine yields the control."
+  },
+  {
+    "id": 8,
+    "html": "A simple implementation of the function that spawns a new co-routine may look like this:"
+  },
+  {
+    "id": 9,
+    "html": "The yield function is even simpler:"
+  },
+  {
+    "id": 10,
+    "html": "A basic control algorithm might look like this:"
+  },
+  {
+    "id": 11,
+    "html": "See also"
+  },
+  {
+    "id": 12,
+    "html": "<a class=\"el\" href=\"doc_addon_ctxmgr.html\">Context manager</a>, <a class=\"el\" href=\"doc_samples_corout.html\">Co-routines</a>, <a class=\"el\" href=\"doc_adv_concurrent.html\">Concurrent scripts</a> "
+  }
+]

@@ -1,0 +1,10 @@
+[
+  {"id":0,"html":"异常处理 "},
+  {"id":1,"html":"注意"},
+  {"id":2,"html":"标准函数 <span class=\"tt\">throw</span> 和 <span class=\"tt\">getExceptionInfo</span> 只有在应用程序<a class=\"el\" href=\"doc_addon_helpers_try.html\">注册后</a>才能在脚本中使用。"},
+  {"id":3,"html":"<a class=\"anchor\" id=\"try_func\"></a>\n函数"},
+  {"id":4,"html":"<b>void throw(const string &amp;in exception)</b>"},
+  {"id":5,"html":"显式抛出异常。该字符串应标识异常类型，以便记录日志或进行处理。"},
+  {"id":6,"html":"<b>string getExceptionInfo()</b>"},
+  {"id":7,"html":"获取最近一次抛出的异常所对应的异常字符串。 "}
+]
